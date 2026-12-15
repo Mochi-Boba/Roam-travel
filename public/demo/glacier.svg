@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1a28"/>
+      <stop offset="52%" stop-color="#1d354a"/>
+      <stop offset="100%" stop-color="#10212e"/>
+    </linearGradient>
+    <linearGradient id="aurora" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#6cd9b8" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#6cd9b8" stop-opacity="0.32"/>
+      <stop offset="75%" stop-color="#4ea8de" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#6cd9b8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#sky)"/>
+  <path d="M0 160 Q320 60 640 160 T1200 120 L1200 280 Q860 220 580 270 T0 240 Z" fill="url(#aurora)"/>
+  <path d="M0 470 L210 290 L380 390 L610 230 L850 370 L1050 280 L1200 370 L1200 720 L0 720 Z" fill="#182b3a"/>
+  <path d="M120 470 L320 340 L520 460 L770 315 L980 440 L1200 410 L1200 720 L0 720 Z" fill="#243c4f" opacity="0.85"/>
+  <path d="M560 285 L610 230 L660 285 L625 275 L610 295 L590 272 Z" fill="#9bc5dc" opacity="0.6"/>
+  <rect y="490" width="1200" height="230" fill="#0d1e2b"/>
+  <path d="M320 535 L460 510 L590 545 L490 570 L350 560 Z" fill="#77adc9" opacity="0.7"/>
+  <path d="M680 560 L820 538 L910 568 L790 584 Z" fill="#5e93b0" opacity="0.55"/>
+</svg>

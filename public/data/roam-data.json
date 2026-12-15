@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "isDemo": true,
+  "profile": {
+    "brand": "ROAM",
+    "title": "在路上的故事",
+    "subtitle": "想留住的旅程和瞬间。",
+    "sectionHeading": "你的回忆，我们都替你好好收着",
+    "readOnly": false
+  },
+  "visitedCountries": [
+    "CN",
+    "JP",
+    "TH",
+    "ID",
+    "IS",
+    "NO",
+    "ES",
+    "IT",
+    "KE",
+    "US",
+    "BR",
+    "AU",
+    "HK"
+  ],
+  "trips": [
+    {
+      "id": "trip-2026-sa",
+      "title": "南美火山与雨林之旅",
+      "startDate": "2026-08-10",
+      "endDate": "2026-08-26",
+      "countryCodes": ["BR", "AR"],
+      "coverImage": "./demo/volcano.svg",
+      "summary": "从里约海岸到安第斯边缘，第一次近距离站在红色夜空与火山灰下。"
+    },
+    {
+      "id": "trip-2025-asia",
+      "title": "东亚山海与霓虹漫游",
+      "startDate": "2025-10-02",
+      "endDate": "2025-10-14",
+      "countryCodes": ["CN", "JP", "HK"],
+      "coverImage": "./demo/skyline.svg",
+      "summary": "沿着海岸线与都市天际线散步，收藏属于秋天的城市光影。"
+    },
+    {
+      "id": "trip-2024-nordic",
+      "title": "北欧峡湾与极光之冬",
+      "startDate": "2024-12-05",
+      "endDate": "2024-12-16",
+      "countryCodes": ["IS", "NO"],
+      "coverImage": "./demo/glacier.svg",
+      "summary": "在零下十度的蓝色暮光里等一场极光，世界安静得只剩风声。"
+    },
+    {
+      "id": "trip-2023-europe",
+      "title": "地中海古城建筑巡礼",
+      "startDate": "2023-06-14",
+      "endDate": "2023-06-28",
+      "countryCodes": ["ES", "IT"],
+      "coverImage": "./demo/arch.svg",
+      "summary": "穿过百年拱廊与彩色老街，阳光把石墙晒出温暖的琥珀色。"
+    }
+  ],
+  "memories": [
+    {
+      "id": "mem-2026-br",
+      "title": "夜幕下的火山微光",
+      "countryCode": "BR",
+      "city": "里约热内卢周边",
+      "date": "2026-08-18",
+      "tripId": "trip-2026-sa",
+      "story": "傍晚云层突然散开，远处的山脊在余晖和地平线的火光里显得格外震撼。这是今年最难忘的夜晚，站在山风里看了整整两个小时。",
+      "photos": ["./demo/volcano.svg"],
+      "tags": ["自然", "夜景"]
+    },
+    {
+      "id": "mem-2025-jp",
+      "title": "东京湾的蓝色暮色",
+      "countryCode": "JP",
+      "city": "东京",
+      "date": "2025-10-09",
+      "tripId": "trip-2025-asia",
+      "story": "从天桥上往下看，下班的车流与远方亮起灯光的摩天大楼连成一片。微凉的晚风吹过来，感觉一座城市的节奏突然慢了下来。",
+      "photos": ["./demo/skyline.svg"],
+      "tags": ["城市", "摄影"]
+    },
+    {
+      "id": "mem-2025-hk",
+      "title": "太平山顶的维港夜风",
+      "countryCode": "HK",
+      "city": "香港",
+      "date": "2025-05-03",
+      "tripId": "trip-2025-asia",
+      "story": "坐百年缆车上山，雾气刚散开的一瞬间，整片维多利亚港在脚下铺开。和朋友在观景台聊到深夜才下山吃夜宵。",
+      "photos": ["./demo/skyline.svg"],
+      "tags": ["城市", "散步"]
+    },
+    {
+      "id": "mem-2024-is",
+      "title": "冰河湖与第一道极光",
+      "countryCode": "IS",
+      "city": "维克",
+      "date": "2024-12-11",
+      "tripId": "trip-2024-nordic",
+      "story": "凌晨一点半气温降到零下十二度，原本以为今天要空手而归，结果湖面上突然浮起一条淡绿色的光带，所有人同时发出惊呼。",
+      "photos": ["./demo/glacier.svg"],
+      "tags": ["极光", "冰川"]
+    },
+    {
+      "id": "mem-2024-no",
+      "title": "特罗姆瑟的极夜蓝调",
+      "countryCode": "NO",
+      "city": "特罗姆瑟",
+      "date": "2024-12-07",
+      "tripId": "trip-2024-nordic",
+      "story": "十二月的北极圈每天只有两小时微光，整个峡湾都沉浸在深邃的靛蓝色里，像走进一张会呼吸的胶片。",
+      "photos": ["./demo/glacier.svg"],
+      "tags": ["极夜", "峡湾"]
+    },
+    {
+      "id": "mem-2023-it",
+      "title": "罗马阳光穿过百年拱廊",
+      "countryCode": "IT",
+      "city": "罗马",
+      "date": "2023-06-20",
+      "tripId": "trip-2023-europe",
+      "story": "午后三点躲进古老的拱形长廊乘凉，光线斜斜地切在斑驳石壁上，时间仿佛在这里静止了几个世纪。",
+      "photos": ["./demo/arch.svg"],
+      "tags": ["建筑", "历史"]
+    },
+    {
+      "id": "mem-2023-es",
+      "title": "塞维利亚彩色老街的午后",
+      "countryCode": "ES",
+      "city": "塞维利亚",
+      "date": "2023-06-16",
+      "tripId": "trip-2023-europe",
+      "story": "橘子树影晃动在赭红色和明黄色的墙面上，街角传来吉他声，随便找一家小店喝一杯冰镇橙汁就很幸福。",
+      "photos": ["./demo/street.svg"],
+      "tags": ["老街", "美食"]
+    },
+    {
+      "id": "mem-2022-us",
+      "title": "彩墙巷弄里的周末早晨",
+      "countryCode": "US",
+      "city": "旧金山",
+      "date": "2022-09-10",
+      "story": "斜坡尽头就是蓝色的海湾，清晨的阳光把两排彩色木屋照得透亮，空气里带着咖啡和海风的味道。",
+      "photos": ["./demo/street.svg"],
+      "tags": ["公路", "街拍"]
+    },
+    {
+      "id": "mem-2021-au",
+      "title": "大堡礁上空的翡翠泻湖",
+      "countryCode": "AU",
+      "city": "圣灵群岛",
+      "date": "2021-11-19",
+      "story": "从水上飞机往下望，浅海和深海的交界线像调色盘打翻在蓝宝石里，那一刻真正理解什么叫大自然的配色。",
+      "photos": ["./demo/lagoon.svg"],
+      "tags": ["海岛", "飞行"]
+    },
+    {
+      "id": "mem-2019-ke",
+      "title": "东非大草原的清晨日出",
+      "countryCode": "KE",
+      "city": "马赛马拉",
+      "date": "2019-07-24",
+      "story": "天还没亮就坐上越野车出发，第一缕金色阳光照在金合欢树冠上时，远处的地平线一眼望不到尽头。",
+      "photos": ["./demo/lagoon.svg"],
+      "tags": ["野生动物", "日出"]
+    }
+  ]
+}
