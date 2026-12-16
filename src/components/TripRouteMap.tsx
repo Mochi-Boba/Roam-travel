@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import L from 'leaflet'
-import { BedDouble, Bus, Compass, Maximize2, Minus, Plus, Repeat, TrainFront } from 'lucide-react'
+import { Compass, Maximize2, Minus, Plus } from 'lucide-react'
 import type { MapSegment, MapWaypoint, TravelTrip } from '../types/travel'
 
 interface TripRouteMapProps {
@@ -137,11 +137,6 @@ export function TripRouteMap({
   const sightLayerRef = useRef<L.LayerGroup | null>(null)
   const [zoomLevel, setZoomLevel] = useState<number>(6)
 
-  const hotels = useMemo(
-    () => (mapData?.waypoints ?? []).filter((w) => w.kind === 'hotel'),
-    [mapData]
-  )
-
   const activeDayObj = useMemo(
     () =>
       selectedDay !== null
@@ -213,24 +208,16 @@ export function TripRouteMap({
 
     routeLayer.clearLayers()
 
-    // Draw segments
+    // Draw segments with uniform solid terracotta line
     mapData.segments.forEach((seg: MapSegment) => {
       const isHighlighted = selectedDay === null || seg.day === selectedDay
-      const isTrain = seg.mode === 'train'
-      const isRoundTrip = Boolean(seg.roundTrip)
-
-      // Offset train curve slightly upward so Salzburg<->Vienna stays legible next to Vienna->Budapest
-      const curveSign = isTrain ? -1.4 : 1
+      const curveSign = seg.mode === 'train' ? -1.4 : 1
       const pts = buildCurvedLatLngs(seg.from, seg.to, curveSign)
 
-      const color = isTrain ? '#2B5B7D' : isRoundTrip ? '#B87A3D' : '#C65B3B'
-      const dashArray = isTrain ? '9 6' : isRoundTrip ? '5 6' : undefined
-
       const polyline = L.polyline(pts, {
-        color,
-        weight: isHighlighted ? (isTrain ? 3.5 : 3) : 2,
+        color: '#C65B3B',
+        weight: isHighlighted ? 3 : 2,
         opacity: isHighlighted ? 0.92 : 0.2,
-        dashArray,
         lineCap: 'round',
       })
 
@@ -463,67 +450,6 @@ export function TripRouteMap({
             <Maximize2 className="h-3.5 w-3.5" />
           </button>
         </div>
-      </div>
-
-      {/* Bottom Indicator Strip */}
-      <div className="border-t border-[#EAE3D7] bg-[#F6F3EC]/65 px-5 py-3.5 text-xs sm:px-6">
-        {activeDayObj ? (
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[#3A3530]">
-              <span className="font-semibold text-[#C65B3B]">
-                Day {String(activeDayObj.day).padStart(2, '0')} · {activeDayObj.date}
-              </span>
-              {activeDayObj.transport && (
-                <span className="inline-flex items-center gap-1.5">
-                  {activeDayObj.transport.includes('火车') ? (
-                    <TrainFront className="h-3.5 w-3.5 text-[#2B5B7D]" />
-                  ) : (
-                    <Bus className="h-3.5 w-3.5 text-[#C65B3B]" />
-                  )}
-                  <span>{activeDayObj.transport}</span>
-                </span>
-              )}
-              {activeDayObj.hotel && (
-                <span className="inline-flex items-center gap-1.5">
-                  <BedDouble className="h-3.5 w-3.5 text-[#1E1B18]" />
-                  <span>住宿：{activeDayObj.hotel}</span>
-                </span>
-              )}
-            </div>
-            {activeDaySights.length > 0 && (
-              <span className="tabular-nums text-[11px] text-[#6E665C]">
-                已标出当天 {activeDaySights.length} 个主要打卡点（悬停圆点查看名称）
-              </span>
-            )}
-          </div>
-        ) : (
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[#5B534A]">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="inline-block h-0.5 w-5 rounded-full bg-[#C65B3B]" />
-                <span>大巴直达</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="inline-block h-0.5 w-5 border-t-2 border-dashed border-[#B87A3D]" />
-                <Repeat className="h-3 w-3 text-[#B87A3D]" />
-                <span>当日往返（含巴德伊舍中转）</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="inline-block h-0.5 w-5 border-t-2 border-dashed border-[#2B5B7D]" />
-                <TrainFront className="h-3 w-3 text-[#2B5B7D]" />
-                <span>火车（萨尔茨堡 → 维也纳）</span>
-              </span>
-            </div>
-
-            {hotels.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#6E665C]">
-                <BedDouble className="h-3.5 w-3.5 text-[#1E1B18]" />
-                <span>住宿：</span>
-                <span>{hotels.map((h) => h.name).join(' · ')}</span>
-              </div>
-            )}
-          </div>
-        )}
       </div>
     </section>
   )

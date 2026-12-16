@@ -83,16 +83,6 @@ export const trip2024AustriaHungary: TravelTrip = {
         hasHotel: true,
       },
       {
-        id: 'city-wolfgang',
-        name: '圣沃尔夫冈',
-        coords: [47.7378, 13.4472],
-        kind: 'city',
-        subtitle: 'Day 06 奥地利湖区第一站',
-        dayNumbers: [6],
-        labelPos: 'top',
-        minLabelZoom: 9,
-      },
-      {
         id: 'city-hallstatt',
         name: '哈尔施塔特',
         coords: [47.5622, 13.6493],
@@ -117,7 +107,7 @@ export const trip2024AustriaHungary: TravelTrip = {
         name: '巴德伊舍（中转）',
         coords: [47.7111, 13.6219],
         kind: 'transfer',
-        subtitle: 'Day 06 萨尔茨堡往返圣沃尔夫冈 & 哈尔施塔特中转站',
+        subtitle: 'Day 06 萨尔茨堡往返哈尔施塔特中转站',
         dayNumbers: [6],
         labelPos: 'right',
         minLabelZoom: 9,
@@ -238,14 +228,6 @@ export const trip2024AustriaHungary: TravelTrip = {
         mode: 'bus',
         roundTrip: true,
         label: '大巴往返 · 萨尔茨堡 ⇄ 巴德伊舍（中转）',
-        day: 6,
-      },
-      {
-        from: [47.7111, 13.6219],
-        to: [47.7378, 13.4472],
-        mode: 'bus',
-        roundTrip: true,
-        label: '大巴往返 · 巴德伊舍 ⇄ 圣沃尔夫冈',
         day: 6,
       },
       {
@@ -401,16 +383,15 @@ export const trip2024AustriaHungary: TravelTrip = {
     {
       day: 6,
       date: '2025.01.02',
-      title: '奥地利湖区：经巴德伊舍中转，打卡圣沃尔夫冈与雪后哈尔施塔特',
-      transport: '大巴往返（萨尔茨堡 ⇄ 巴德伊舍中转 ⇄ 圣沃尔夫冈 & 哈尔施塔特）',
+      title: '奥地利湖区：经巴德伊舍中转，往返雪后哈尔施塔特',
+      transport: '大巴往返（萨尔茨堡 ⇄ 巴德伊舍中转 ⇄ 哈尔施塔特）',
       hotel: '萨尔茨堡假日酒店',
       mapFocusCoords: [
         [47.8095, 13.055],
         [47.7111, 13.6219],
-        [47.7378, 13.4472],
         [47.5622, 13.6493],
       ],
-      note: '从萨尔茨堡乘大巴出发，在巴德伊舍（Bad Ischl）换乘中转，一路游览圣沃尔夫冈和落雪后的哈尔施塔特。坐缆车上观景台俯瞰，白雪盖住尖顶木屋和教堂，墨蓝湖面被覆雪山壁紧紧抱住；傍晚蓝调时刻灯火亮起，水面上泛起一整片暖金色的倒影，晚间原路乘大巴返回萨尔茨堡。',
+      note: '从萨尔茨堡乘大巴出发，在巴德伊舍（Bad Ischl）换乘中转，一路来到落雪后的哈尔施塔特。坐缆车上观景台俯瞰，白雪盖住尖顶木屋和教堂，墨蓝湖面被覆雪山壁紧紧抱住；傍晚蓝调时刻灯火亮起，水面上泛起一整片暖金色的倒影，晚间原路乘大巴返回萨尔茨堡。',
       photos: [
         {
           src: './photos/2024-austria-hungary/day06-hallstatt-aerial.jpg',
