@@ -92,10 +92,6 @@ export function App() {
                 navigate('#/trips')
               }
             }}
-            onOpenAllTrips={() => {
-              setCountryFilter(null)
-              navigate('#/trips')
-            }}
             onOpenLightbox={setLightboxInput}
           />
         )}

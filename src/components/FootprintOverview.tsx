@@ -12,7 +12,6 @@ interface FootprintOverviewProps {
   trips: TravelTrip[]
   onOpenTrip: (tripId: string) => void
   onOpenTripsForCountry: (country: CountryInfo) => void
-  onOpenAllTrips: () => void
   onOpenLightbox: (input: LightboxInput) => void
 }
 
@@ -21,7 +20,6 @@ export function FootprintOverview({
   trips,
   onOpenTrip,
   onOpenTripsForCountry,
-  onOpenAllTrips,
   onOpenLightbox,
 }: FootprintOverviewProps) {
   const [selectedTripId, setSelectedTripId] = useState<string>(trips[0]?.id ?? '')
@@ -152,15 +150,6 @@ export function FootprintOverview({
                 </button>
               )
             })}
-
-            <button
-              type="button"
-              onClick={onOpenAllTrips}
-              className="flex items-center justify-between rounded-2xl border border-[#E5DFD3] bg-[#FBF9F4] px-5 py-3.5 text-sm font-medium text-[#3A3530] transition hover:border-[#C65B3B]/50 hover:text-[#C65B3B]"
-            >
-              <span>浏览全部历年旅程（{trips.length}）</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
           </div>
 
           {/* Right Column: Day-by-Day Editorial Preview Panel */}
