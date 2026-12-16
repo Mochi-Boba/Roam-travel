@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, MapPin } from 'lucide-react'
+import { ArrowRight, BedDouble, Bus, TrainFront } from 'lucide-react'
 import { COUNTRY_BY_CODE } from '../data/countries'
 import type { CountryInfo, TravelTrip } from '../types/travel'
 import type { TravelStats } from '../utils/travelStats'
@@ -203,7 +203,7 @@ export function FootprintOverview({
                   onClick={() => onOpenTrip(selectedTrip.id)}
                   className="inline-flex items-center gap-1 text-xs font-semibold text-[#C65B3B] transition hover:text-[#B04C2E]"
                 >
-                  <span>进入完整游记</span>
+                  <span>查看互动地图与完整游记</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
@@ -218,20 +218,24 @@ export function FootprintOverview({
                     Day {String(selectedDay.day).padStart(2, '0')} · {selectedDay.title}
                   </h2>
 
-                  {/* Route stops pills */}
-                  {selectedDay.stops.length > 0 && (
-                    <div className="mt-3.5 flex flex-wrap items-center gap-1.5 text-xs">
-                      {selectedDay.stops.map((stop, idx) => (
-                        <span key={stop} className="inline-flex items-center gap-1.5">
-                          <span className="inline-flex items-center gap-1 rounded-full border border-[#C65B3B]/20 bg-[#C65B3B]/[0.08] px-3 py-1 font-medium text-[#9A4026]">
-                            <MapPin className="h-3 w-3" />
-                            {stop}
-                          </span>
-                          {idx < selectedDay.stops.length - 1 && (
-                            <span className="text-[#B6ADA0]">→</span>
+                  {(selectedDay.transport || selectedDay.hotel) && (
+                    <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6E665C]">
+                      {selectedDay.transport && (
+                        <span className="inline-flex items-center gap-1.5">
+                          {selectedDay.transport.includes('火车') ? (
+                            <TrainFront className="h-3.5 w-3.5 text-[#2B5B7D]" />
+                          ) : (
+                            <Bus className="h-3.5 w-3.5 text-[#C65B3B]" />
                           )}
+                          <span>{selectedDay.transport}</span>
                         </span>
-                      ))}
+                      )}
+                      {selectedDay.hotel && (
+                        <span className="inline-flex items-center gap-1.5">
+                          <BedDouble className="h-3.5 w-3.5 text-[#1E1B18]" />
+                          <span>住宿：{selectedDay.hotel}</span>
+                        </span>
+                      )}
                     </div>
                   )}
 
@@ -274,7 +278,7 @@ export function FootprintOverview({
                                     photos: selectedDay.photos.map((p) => ({
                                       src: p.src,
                                       caption: p.caption || selectedDay.title,
-                                      location: p.location || selectedDay.stops[0] || '',
+                                      location: p.location || selectedDay.stops?.[0] || '',
                                       date: selectedDay.date,
                                       tripId: selectedTrip.id,
                                       tripTitle: selectedTrip.title,

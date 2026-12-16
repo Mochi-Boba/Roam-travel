@@ -124,7 +124,7 @@ export function computeTravelStats(
           caption: photo.caption || day.title,
           location:
             photo.location ||
-            day.stops[0] ||
+            day.stops?.[0] ||
             trip.countryCodes.map((c) => COUNTRY_BY_CODE[c]?.nameZh ?? c).join(' · '),
           date: day.date,
           year: trip.startDate.slice(0, 4),

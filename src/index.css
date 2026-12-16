@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
 
 @layer base {
   :root {
@@ -38,6 +39,36 @@
   background-color: #FBF9F4;
   border: 1px solid #E5DFD3;
   box-shadow: 0 2px 14px -4px rgba(30, 27, 24, 0.05);
+}
+
+/* Harmonize CartoDB Voyager basemap with warm paper palette */
+.roam-leaflet-map .leaflet-tile-pane {
+  filter: sepia(0.14) saturate(0.86) brightness(1.01);
+}
+
+.roam-leaflet-map .leaflet-control-attribution {
+  background: rgba(251, 249, 244, 0.85) !important;
+  color: #6E665C !important;
+  font-size: 10px !important;
+  border-top-left-radius: 6px;
+}
+
+.roam-leaflet-map .leaflet-control-attribution a {
+  color: #6E665C !important;
+}
+
+.roam-leaflet-tooltip {
+  background-color: #FBF9F4 !important;
+  border: 1px solid #E5DFD3 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 6px 20px rgba(30, 27, 24, 0.12) !important;
+  color: #1E1B18 !important;
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+}
+
+.roam-leaflet-tooltip::before {
+  display: none !important;
 }
 
 /* Subtle warm scrollbars */

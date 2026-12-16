@@ -40,11 +40,39 @@ export interface DayPhoto {
   aspect?: 'landscape' | 'portrait' | 'square'
 }
 
+export type TransportMode = 'bus' | 'train' | 'flight' | 'walk'
+
+export interface MapWaypoint {
+  id: string
+  name: string
+  coords: [number, number] // [latitude, longitude]
+  kind: 'city' | 'hotel' | 'transfer' | 'sight'
+  subtitle?: string
+  dayNumbers?: number[]
+}
+
+export interface MapSegment {
+  from: [number, number]
+  to: [number, number]
+  mode: TransportMode
+  roundTrip?: boolean
+  label: string
+  day: number
+}
+
+export interface TripMapData {
+  waypoints: MapWaypoint[]
+  segments: MapSegment[]
+}
+
 export interface TripDay {
   day: number
   date: string
   title: string
-  stops: string[]
+  stops?: string[]
+  transport?: string
+  hotel?: string
+  mapFocusCoords?: Array<[number, number]>
   note: string
   photos: DayPhoto[]
 }
@@ -60,5 +88,6 @@ export interface TravelTrip {
   routeSummary: string[]
   cover: string
   summary: string
+  mapData?: TripMapData
   days: TripDay[]
 }

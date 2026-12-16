@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeft, Calendar, MapPin } from 'lucide-react'
+import { ArrowLeft, BedDouble, Bus, Calendar, Compass, TrainFront } from 'lucide-react'
 import { COUNTRY_BY_CODE } from '../data/countries'
 import type { TravelTrip } from '../types/travel'
 import type { LightboxInput } from './PhotoLightbox'
+import { TripRouteMap } from './TripRouteMap'
 
 interface TripDetailViewProps {
   trip: TravelTrip | null
@@ -16,11 +17,13 @@ export function TripDetailView({
   onOpenLightbox,
 }: TripDetailViewProps) {
   const [activeDay, setActiveDay] = useState<number>(trip?.days[0]?.day ?? 1)
+  const [mapDay, setMapDay] = useState<number | null>(null)
 
   useEffect(() => {
     if (trip?.days[0]) {
       setActiveDay(trip.days[0].day)
     }
+    setMapDay(null)
     window.scrollTo({ top: 0, behavior: 'auto' })
   }, [trip?.id])
 
@@ -107,6 +110,17 @@ export function TripDetailView({
         </p>
       </div>
 
+      {/* Interactive Zoomable Route Map */}
+      {trip.mapData && (
+        <div className="mt-6">
+          <TripRouteMap
+            trip={trip}
+            selectedDay={mapDay}
+            onSelectDay={setMapDay}
+          />
+        </div>
+      )}
+
       {/* Day-by-Day Reading Layout */}
       <div className="mt-8 flex flex-col gap-7 lg:flex-row">
         {/* Sticky Sidebar Outline (Desktop) / Horizontal Pills (Mobile) */}
@@ -160,31 +174,53 @@ export function TripDetailView({
                 id={`trip-day-${day.day}`}
                 className="card-editorial scroll-mt-24 rounded-2xl p-6 sm:p-8"
               >
-                <div className="flex flex-wrap items-center gap-2.5 text-xs">
-                  <span className="tabular-nums rounded-full bg-[#C65B3B] px-3 py-0.5 font-semibold text-white">
-                    Day {String(day.day).padStart(2, '0')}
-                  </span>
-                  <span className="tabular-nums text-[#8E8579]">{day.date}</span>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="tabular-nums rounded-full bg-[#C65B3B] px-3 py-0.5 font-semibold text-white">
+                      Day {String(day.day).padStart(2, '0')}
+                    </span>
+                    <span className="tabular-nums text-[#8E8579]">{day.date}</span>
+                  </div>
+
+                  {trip.mapData && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMapDay(day.day)
+                        document
+                          .getElementById('trip-route-map')
+                          ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                      }}
+                      className="inline-flex items-center gap-1 rounded-full border border-[#E5DFD3] bg-[#F6F3EC] px-2.5 py-1 text-[11px] font-medium text-[#6E665C] transition hover:border-[#C65B3B]/45 hover:text-[#C65B3B]"
+                    >
+                      <Compass className="h-3 w-3" />
+                      <span>在地图中查看</span>
+                    </button>
+                  )}
                 </div>
 
                 <h2 className="mt-3 font-serif-editorial text-2xl font-bold text-[#1E1B18] sm:text-[26px]">
                   {day.title}
                 </h2>
 
-                {/* Route stops */}
-                {day.stops.length > 0 && (
-                  <div className="mt-3.5 flex flex-wrap items-center gap-1.5 text-xs">
-                    {day.stops.map((stop, idx) => (
-                      <span key={stop} className="inline-flex items-center gap-1.5">
-                        <span className="inline-flex items-center gap-1 rounded-full border border-[#C65B3B]/20 bg-[#C65B3B]/[0.08] px-3 py-1 font-medium text-[#9A4026]">
-                          <MapPin className="h-3 w-3" />
-                          {stop}
-                        </span>
-                        {idx < day.stops.length - 1 && (
-                          <span className="text-[#B6ADA0]">→</span>
+                {(day.transport || day.hotel) && (
+                  <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6E665C]">
+                    {day.transport && (
+                      <span className="inline-flex items-center gap-1.5">
+                        {day.transport.includes('火车') ? (
+                          <TrainFront className="h-3.5 w-3.5 text-[#2B5B7D]" />
+                        ) : (
+                          <Bus className="h-3.5 w-3.5 text-[#C65B3B]" />
                         )}
+                        <span>{day.transport}</span>
                       </span>
-                    ))}
+                    )}
+                    {day.hotel && (
+                      <span className="inline-flex items-center gap-1.5">
+                        <BedDouble className="h-3.5 w-3.5 text-[#1E1B18]" />
+                        <span>住宿：{day.hotel}</span>
+                      </span>
+                    )}
                   </div>
                 )}
 
@@ -239,7 +275,7 @@ export function TripDetailView({
                                 photos: day.photos.map((p) => ({
                                   src: p.src,
                                   caption: p.caption || day.title,
-                                  location: p.location || day.stops[0] || '',
+                                  location: p.location || day.stops?.[0] || '',
                                   date: day.date,
                                   tripId: trip.id,
                                   tripTitle: trip.title,
