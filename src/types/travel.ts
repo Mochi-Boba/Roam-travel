@@ -37,6 +37,7 @@ export interface DayPhoto {
   src: string
   caption?: string
   location?: string
+  aspect?: 'landscape' | 'portrait' | 'square'
 }
 
 export interface TripDay {

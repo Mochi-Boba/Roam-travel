@@ -123,7 +123,9 @@ export function FootprintOverview({
                   key={trip.id}
                   type="button"
                   onClick={() => setSelectedTripId(trip.id)}
-                  className={`group relative h-44 w-full overflow-hidden rounded-2xl text-left transition duration-300 ${
+                  className={`group relative w-full overflow-hidden rounded-2xl text-left transition duration-300 ${
+                    trips.length === 1 ? 'h-56' : 'h-44'
+                  } ${
                     isSelected
                       ? 'ring-2 ring-[#C65B3B] ring-offset-2 ring-offset-[#F6F3EC]'
                       : 'border border-[#E5DFD3] opacity-90 hover:opacity-100'
@@ -149,6 +151,20 @@ export function FootprintOverview({
                 </button>
               )
             })}
+
+            {trips.length === 1 && (
+              <div className="card-editorial rounded-2xl p-5">
+                <div className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#8E8579]">
+                  Route Overview
+                </div>
+                <div className="mt-2 text-xs font-medium leading-6 text-[#9A4026]">
+                  {selectedTrip.routeSummary.join(' → ')}
+                </div>
+                <p className="mt-2 text-xs leading-6 text-[#5B534A]">
+                  {selectedTrip.summary}
+                </p>
+              </div>
+            )}
 
             <button
               type="button"
@@ -226,45 +242,73 @@ export function FootprintOverview({
 
                   {/* Photos strip */}
                   {selectedDay.photos.length > 0 && (
-                    <div
-                      className={`mt-6 grid gap-4 ${
-                        selectedDay.photos.length === 1
-                          ? 'grid-cols-1'
-                          : 'grid-cols-1 sm:grid-cols-2'
-                      }`}
-                    >
-                      {selectedDay.photos.slice(0, 2).map((photo, idx) => (
-                        <figure key={idx} className="group">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              onOpenLightbox({
-                                photos: selectedDay.photos.map((p) => ({
-                                  src: p.src,
-                                  caption: p.caption || selectedDay.title,
-                                  location: p.location || selectedDay.stops[0] || '',
-                                  date: selectedDay.date,
-                                  tripId: selectedTrip.id,
-                                  tripTitle: selectedTrip.title,
-                                })),
-                                initialIndex: idx,
-                              })
-                            }
-                            className="block w-full overflow-hidden rounded-xl border border-[#E5DFD3] bg-[#EAE3D7]"
-                          >
-                            <img
-                              src={photo.src}
-                              alt={photo.caption || selectedDay.title}
-                              className="h-48 w-full object-cover transition duration-500 group-hover:scale-[1.03] sm:h-52"
-                            />
-                          </button>
-                          {photo.caption && (
-                            <figcaption className="mt-2 text-xs text-[#6E665C]">
-                              {photo.caption}
-                            </figcaption>
-                          )}
-                        </figure>
-                      ))}
+                    <div className="mt-6">
+                      <div
+                        className={`grid gap-4 ${
+                          selectedDay.photos.length === 1
+                            ? 'grid-cols-1'
+                            : 'grid-cols-1 sm:grid-cols-2'
+                        }`}
+                      >
+                        {selectedDay.photos.slice(0, 2).map((photo, idx) => {
+                          const aspect = photo.aspect ?? 'landscape'
+                          const aspectClass =
+                            aspect === 'portrait'
+                              ? 'aspect-[3/4]'
+                              : aspect === 'square'
+                                ? 'aspect-square'
+                                : 'aspect-[4/3]'
+                          const singleWidthClass =
+                            selectedDay.photos.length === 1 && aspect === 'portrait'
+                              ? 'max-w-sm'
+                              : selectedDay.photos.length === 1 && aspect === 'square'
+                                ? 'max-w-md'
+                                : ''
+
+                          return (
+                            <figure key={idx} className={`group ${singleWidthClass}`}>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  onOpenLightbox({
+                                    photos: selectedDay.photos.map((p) => ({
+                                      src: p.src,
+                                      caption: p.caption || selectedDay.title,
+                                      location: p.location || selectedDay.stops[0] || '',
+                                      date: selectedDay.date,
+                                      tripId: selectedTrip.id,
+                                      tripTitle: selectedTrip.title,
+                                    })),
+                                    initialIndex: idx,
+                                  })
+                                }
+                                className="block w-full overflow-hidden rounded-xl border border-[#E5DFD3] bg-[#EAE3D7]"
+                              >
+                                <img
+                                  src={photo.src}
+                                  alt={photo.caption || selectedDay.title}
+                                  className={`w-full object-cover transition duration-500 group-hover:scale-[1.03] ${aspectClass}`}
+                                />
+                              </button>
+                              {photo.caption && (
+                                <figcaption className="mt-2 text-xs text-[#6E665C]">
+                                  {photo.caption}
+                                </figcaption>
+                              )}
+                            </figure>
+                          )
+                        })}
+                      </div>
+
+                      {selectedDay.photos.length > 2 && (
+                        <button
+                          type="button"
+                          onClick={() => onOpenTrip(selectedTrip.id)}
+                          className="mt-3 text-xs font-medium text-[#C65B3B] transition hover:text-[#B04C2E]"
+                        >
+                          当天共 {selectedDay.photos.length} 张精选照片，点击进入完整游记查看全部 →
+                        </button>
+                      )}
                     </div>
                   )}
                 </div>

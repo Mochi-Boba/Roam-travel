@@ -1,10 +1,6 @@
 import type { TravelTrip } from '../../types/travel'
-import { trip2024Italy } from './2024-italy'
-import { trip2024Japan } from './2024-japan'
-import { trip2025Iceland } from './2025-iceland'
+import { trip2024AustriaHungary } from './2024-austria-hungary'
 
-export const ALL_TRIPS: TravelTrip[] = [
-  trip2025Iceland,
-  trip2024Japan,
-  trip2024Italy,
-].sort((a, b) => b.startDate.localeCompare(a.startDate))
+export const ALL_TRIPS: TravelTrip[] = [trip2024AustriaHungary].sort((a, b) =>
+  b.startDate.localeCompare(a.startDate)
+)

@@ -117,7 +117,7 @@ export function MomentsGalleryView({
           暂无符合筛选条件的照片。
         </div>
       ) : (
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 columns-1 gap-5 sm:columns-2 lg:columns-3">
           {filteredPhotos.map((item, idx) => (
             <button
               key={item.id}
@@ -135,13 +135,13 @@ export function MomentsGalleryView({
                   initialIndex: idx,
                 })
               }
-              className="card-editorial group overflow-hidden rounded-2xl text-left transition duration-300 hover:-translate-y-0.5 hover:border-[#C65B3B]/45"
+              className="card-editorial group mb-5 block w-full break-inside-avoid overflow-hidden rounded-2xl text-left transition duration-300 hover:-translate-y-0.5 hover:border-[#C65B3B]/45"
             >
-              <div className="relative h-60 w-full overflow-hidden bg-[#EAE3D7]">
+              <div className="relative w-full overflow-hidden bg-[#EAE3D7]">
                 <img
                   src={item.src}
                   alt={item.caption}
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  className="block h-auto w-full transition duration-500 group-hover:scale-[1.03]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
                 <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-[11px] text-white opacity-0 transition duration-300 group-hover:opacity-100">

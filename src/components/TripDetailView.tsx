@@ -203,13 +203,31 @@ export function TripDetailView({
                     }`}
                   >
                     {day.photos.map((photo, idx) => {
-                      const isFeaturedWide = photoCount >= 3 && idx === 0
+                      const aspect = photo.aspect ?? 'landscape'
+                      const isFeaturedWide =
+                        photoCount === 3 && idx === 0 && aspect === 'landscape'
+                      const aspectClass = isFeaturedWide
+                        ? 'aspect-[16/10]'
+                        : aspect === 'portrait'
+                          ? 'aspect-[3/4]'
+                          : aspect === 'square'
+                            ? 'aspect-square'
+                            : 'aspect-[4/3]'
+                      const singleWidthClass =
+                        photoCount === 1
+                          ? aspect === 'portrait'
+                            ? 'max-w-md'
+                            : aspect === 'square'
+                              ? 'max-w-lg'
+                              : ''
+                          : ''
+
                       return (
                         <figure
                           key={idx}
                           className={`group ${
                             isFeaturedWide ? 'sm:col-span-2' : ''
-                          }`}
+                          } ${singleWidthClass}`}
                         >
                           <button
                             type="button"
@@ -231,11 +249,7 @@ export function TripDetailView({
                             <img
                               src={photo.src}
                               alt={photo.caption || day.title}
-                              className={`w-full object-cover transition duration-500 group-hover:scale-[1.02] ${
-                                photoCount === 1 || isFeaturedWide
-                                  ? 'h-64 sm:h-80'
-                                  : 'h-52 sm:h-60'
-                              }`}
+                              className={`w-full object-cover transition duration-500 group-hover:scale-[1.02] ${aspectClass}`}
                             />
                           </button>
                           {(photo.caption || photo.location) && (
