@@ -30,20 +30,19 @@ export function TripDetailView({
   const [selectedDay, setSelectedDay] = useState<number | null>(
     trip?.mapData ? null : (trip?.days[0]?.day ?? null)
   )
+  const heroRef = useRef<HTMLDivElement | null>(null)
   const dayBarRefs = useRef<Record<number, HTMLButtonElement | null>>({})
   const dayArticleRefs = useRef<Record<number, HTMLElement | null>>({})
-  const currentObservedDayRef = useRef<number | null>(trip?.days[0]?.day ?? null)
-  const overviewHoldDayRef = useRef<number | null>(
-    trip?.mapData ? (trip?.days[0]?.day ?? null) : null
-  )
+  const currentObservedDayRef = useRef<number | null>(null)
+  const overviewHoldDayRef = useRef<number | null>(null)
   const programmaticScrollUntilRef = useRef<number>(0)
 
   // Reset when switching trips
   useEffect(() => {
     const firstDay = trip?.days[0]?.day ?? null
     setSelectedDay(trip?.mapData ? null : firstDay)
-    currentObservedDayRef.current = firstDay
-    overviewHoldDayRef.current = trip?.mapData ? firstDay : null
+    currentObservedDayRef.current = null
+    overviewHoldDayRef.current = null
     programmaticScrollUntilRef.current = 0
     window.scrollTo({ top: 0, behavior: 'auto' })
   }, [trip?.id, trip?.mapData])
@@ -57,47 +56,64 @@ export function TripDetailView({
     }
   }, [selectedDay])
 
-  // Bidirectional Scroll-Spy syncing reading position -> selectedDay & pinned map
+  // Scroll-position sync: top hero keeps overview mode, scrolling into Day 01+ syncs map immediately
   useEffect(() => {
     if (!trip || trip.days.length === 0) return
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const now = Date.now()
-        if (now < programmaticScrollUntilRef.current) return
+    let rafId: number | null = null
 
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+    const syncWithScroll = () => {
+      rafId = null
+      if (Date.now() < programmaticScrollUntilRef.current) return
 
-        if (visible.length === 0) return
-        const dayAttr = visible[0].target.getAttribute('data-day')
-        const visibleDay = dayAttr ? Number(dayAttr) : null
-        if (!visibleDay || !Number.isFinite(visibleDay)) return
-
-        currentObservedDayRef.current = visibleDay
-
-        if (overviewHoldDayRef.current !== null) {
-          if (visibleDay === overviewHoldDayRef.current) {
-            return
-          }
-          overviewHoldDayRef.current = null
-        }
-
-        setSelectedDay(visibleDay)
-      },
-      {
-        rootMargin: '-22% 0px -55% 0px',
-        threshold: 0.01,
+      const heroRect = heroRef.current?.getBoundingClientRect()
+      if (
+        trip.mapData &&
+        heroRect &&
+        heroRect.bottom > 220 &&
+        window.scrollY < 140
+      ) {
+        overviewHoldDayRef.current = null
+        currentObservedDayRef.current = null
+        setSelectedDay(null)
+        return
       }
-    )
 
-    trip.days.forEach((d) => {
-      const el = dayArticleRefs.current[d.day]
-      if (el) observer.observe(el)
-    })
+      let visibleDay = trip.days[0].day
+      for (const d of trip.days) {
+        const el = dayArticleRefs.current[d.day]
+        if (el && el.getBoundingClientRect().top <= 240) {
+          visibleDay = d.day
+        }
+      }
 
-    return () => observer.disconnect()
+      currentObservedDayRef.current = visibleDay
+
+      if (overviewHoldDayRef.current !== null) {
+        if (visibleDay === overviewHoldDayRef.current) {
+          return
+        }
+        overviewHoldDayRef.current = null
+      }
+
+      setSelectedDay(visibleDay)
+    }
+
+    const onScrollOrResize = () => {
+      if (rafId !== null) return
+      rafId = window.requestAnimationFrame(syncWithScroll)
+    }
+
+    window.addEventListener('scroll', onScrollOrResize, { passive: true })
+    window.addEventListener('resize', onScrollOrResize, { passive: true })
+
+    return () => {
+      window.removeEventListener('scroll', onScrollOrResize)
+      window.removeEventListener('resize', onScrollOrResize)
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId)
+      }
+    }
   }, [trip])
 
   const handleJumpToDay = useCallback((dayNumber: number) => {
@@ -162,7 +178,10 @@ export function TripDetailView({
       </button>
 
       {/* Compact Editorial Hero Banner */}
-      <div className="relative mt-3.5 h-56 overflow-hidden rounded-3xl border border-[#E5DFD3] bg-[#EAE3D7] sm:h-[320px] lg:h-[380px]">
+      <div
+        ref={heroRef}
+        className="relative mt-3.5 h-56 overflow-hidden rounded-3xl border border-[#E5DFD3] bg-[#EAE3D7] sm:h-[320px] lg:h-[380px]"
+      >
         <SmartImage
           src={trip.heroCover || trip.cover}
           alt={trip.title}
