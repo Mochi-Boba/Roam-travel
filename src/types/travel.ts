@@ -49,6 +49,9 @@ export interface MapWaypoint {
   kind: 'city' | 'hotel' | 'transfer' | 'sight'
   subtitle?: string
   dayNumbers?: number[]
+  labelPos?: 'right' | 'left' | 'top' | 'bottom'
+  minLabelZoom?: number
+  hasHotel?: boolean
 }
 
 export interface MapSegment {

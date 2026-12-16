@@ -39,24 +39,55 @@ function buildCurvedLatLngs(
   return pts
 }
 
-function createWaypointIcon(wp: MapWaypoint, sightIndex?: number): L.DivIcon {
+function getLabelPositionStyle(pos: MapWaypoint['labelPos'] = 'right'): string {
+  switch (pos) {
+    case 'left':
+      return 'right:18px;top:50%;transform:translateY(-50%);'
+    case 'top':
+      return 'bottom:18px;left:50%;transform:translateX(-50%);'
+    case 'bottom':
+      return 'top:18px;left:50%;transform:translateX(-50%);'
+    case 'right':
+    default:
+      return 'left:18px;top:50%;transform:translateY(-50%);'
+  }
+}
+
+function createWaypointIcon(
+  wp: MapWaypoint,
+  options: { showLabel?: boolean; showHotelBadge?: boolean; sightIndex?: number } = {}
+): L.DivIcon {
+  const { showLabel = true, showHotelBadge = false, sightIndex } = options
+
   if (wp.kind === 'hotel') {
     return L.divIcon({
       className: '',
       iconSize: [26, 26],
       iconAnchor: [13, 13],
-      html: `<div style="width:26px;height:26px;border-radius:9999px;background:#1E1B18;color:#FBF9F4;border:2px solid #FBF9F4;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;box-shadow:0 2px 8px rgba(30,27,24,0.28);">宿</div>`,
+      html: `<div style="position:relative;width:26px;height:26px;">
+        <div style="width:26px;height:26px;border-radius:9999px;background:#1E1B18;color:#FBF9F4;border:2px solid #FBF9F4;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;box-shadow:0 2px 8px rgba(30,27,24,0.28);">宿</div>
+        ${
+          showLabel
+            ? `<span style="position:absolute;left:30px;top:50%;transform:translateY(-50%);white-space:nowrap;background:rgba(30,27,24,0.92);color:#FBF9F4;border-radius:9999px;padding:1px 7px;font-size:11px;font-weight:500;box-shadow:0 2px 6px rgba(30,27,24,0.16);">${wp.name}</span>`
+            : ''
+        }
+      </div>`,
     })
   }
 
   if (wp.kind === 'transfer') {
+    const posStyle = getLabelPositionStyle(wp.labelPos ?? 'right')
     return L.divIcon({
       className: '',
-      iconSize: [94, 24],
-      iconAnchor: [10, 12],
-      html: `<div style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap;pointer-events:auto;">
-        <span style="width:14px;height:14px;border-radius:9999px;background:#FBF9F4;border:3px solid #B87A3D;box-shadow:0 2px 6px rgba(30,27,24,0.22);display:inline-block;"></span>
-        <span style="background:rgba(251,249,244,0.94);color:#8A5622;border:1px solid #DFC7A9;border-radius:9999px;padding:1px 7px;font-size:11px;font-weight:600;box-shadow:0 2px 6px rgba(30,27,24,0.08);">${wp.name}</span>
+      iconSize: [14, 14],
+      iconAnchor: [7, 7],
+      html: `<div style="position:relative;width:14px;height:14px;">
+        <span style="width:14px;height:14px;border-radius:9999px;background:#FBF9F4;border:3px solid #B87A3D;box-shadow:0 2px 6px rgba(30,27,24,0.22);display:block;"></span>
+        ${
+          showLabel
+            ? `<span style="position:absolute;${posStyle}white-space:nowrap;background:rgba(251,249,244,0.95);color:#8A5622;border:1px solid #DFC7A9;border-radius:9999px;padding:1px 7px;font-size:11px;font-weight:600;box-shadow:0 2px 6px rgba(30,27,24,0.08);">${wp.name}</span>`
+            : ''
+        }
       </div>`,
     })
   }
@@ -72,13 +103,23 @@ function createWaypointIcon(wp: MapWaypoint, sightIndex?: number): L.DivIcon {
   }
 
   // City waypoint
+  const posStyle = getLabelPositionStyle(wp.labelPos ?? 'right')
+  const hotelTag =
+    showHotelBadge && wp.hasHotel
+      ? `<span style="margin-left:4px;background:#1E1B18;color:#FBF9F4;border-radius:9999px;padding:0 5px;font-size:9px;font-weight:700;line-height:15px;">宿</span>`
+      : ''
+
   return L.divIcon({
     className: '',
     iconSize: [12, 12],
     iconAnchor: [6, 6],
-    html: `<div style="position:relative;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;transform:translate(-4px,-4px);">
-      <span style="width:12px;height:12px;border-radius:9999px;background:#C65B3B;border:2.5px solid #FBF9F4;box-shadow:0 2px 6px rgba(30,27,24,0.28);display:inline-block;flex-shrink:0;"></span>
-      <span style="background:rgba(251,249,244,0.92);color:#1E1B18;border:1px solid #E5DFD3;border-radius:9999px;padding:1px 7px;font-size:11px;font-weight:600;box-shadow:0 2px 6px rgba(30,27,24,0.08);">${wp.name}</span>
+    html: `<div style="position:relative;width:12px;height:12px;">
+      <span style="width:12px;height:12px;border-radius:9999px;background:#C65B3B;border:2.5px solid #FBF9F4;box-shadow:0 2px 6px rgba(30,27,24,0.28);display:block;"></span>
+      ${
+        showLabel
+          ? `<span style="position:absolute;${posStyle}display:inline-flex;align-items:center;white-space:nowrap;background:rgba(251,249,244,0.94);color:#1E1B18;border:1px solid #E5DFD3;border-radius:9999px;padding:1px 7px;font-size:11px;font-weight:600;box-shadow:0 2px 6px rgba(30,27,24,0.08);">${wp.name}${hotelTag}</span>`
+          : ''
+      }
     </div>`,
   })
 }
@@ -92,6 +133,7 @@ export function TripRouteMap({
   const containerRef = useRef<HTMLDivElement | null>(null)
   const mapRef = useRef<L.Map | null>(null)
   const routeLayerRef = useRef<L.LayerGroup | null>(null)
+  const markerLayerRef = useRef<L.LayerGroup | null>(null)
   const sightLayerRef = useRef<L.LayerGroup | null>(null)
   const [zoomLevel, setZoomLevel] = useState<number>(6)
 
@@ -126,19 +168,21 @@ export function TripRouteMap({
     })
 
     L.tileLayer(
-      'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
       {
         maxZoom: 18,
         minZoom: 4,
-        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, OpenStreetMap contributors',
       }
     ).addTo(map)
 
     const routeLayer = L.layerGroup().addTo(map)
+    const markerLayer = L.layerGroup().addTo(map)
     const sightLayer = L.layerGroup().addTo(map)
 
     mapRef.current = map
     routeLayerRef.current = routeLayer
+    markerLayerRef.current = markerLayer
     sightLayerRef.current = sightLayer
 
     map.on('zoomend', () => {
@@ -156,11 +200,12 @@ export function TripRouteMap({
       map.remove()
       mapRef.current = null
       routeLayerRef.current = null
+      markerLayerRef.current = null
       sightLayerRef.current = null
     }
   }, [trip.id, mapData])
 
-  // Draw route segments & primary markers whenever selectedDay changes
+  // Draw route segments & fly camera when selectedDay changes
   useEffect(() => {
     const map = mapRef.current
     const routeLayer = routeLayerRef.current
@@ -196,33 +241,8 @@ export function TripRouteMap({
       polyline.addTo(routeLayer)
     })
 
-    // Draw city / transfer / hotel markers
-    const primaryWaypoints = mapData.waypoints.filter((w) => w.kind !== 'sight')
-    primaryWaypoints.forEach((wp) => {
-      const isActive =
-        selectedDay === null || (wp.dayNumbers?.includes(selectedDay) ?? false)
-      const marker = L.marker(wp.coords, {
-        icon: createWaypointIcon(wp),
-        opacity: isActive ? 1 : 0.32,
-        zIndexOffset: wp.kind === 'hotel' ? 300 : wp.kind === 'transfer' ? 200 : 100,
-      })
-
-      const dayInfo =
-        wp.dayNumbers && wp.dayNumbers.length > 0
-          ? `Day ${wp.dayNumbers.map((d) => String(d).padStart(2, '0')).join(' / ')}`
-          : ''
-      marker.bindTooltip(
-        `<div>
-          <div style="font-weight:700;color:#1E1B18;">${wp.name}</div>
-          ${wp.subtitle ? `<div style="color:#6E665C;font-size:11px;margin-top:2px;">${wp.subtitle}</div>` : ''}
-          ${dayInfo ? `<div style="color:#C65B3B;font-size:10px;margin-top:2px;font-weight:600;">${dayInfo}</div>` : ''}
-        </div>`,
-        { direction: 'top', offset: [0, -8], className: 'roam-leaflet-tooltip' }
-      )
-      marker.addTo(routeLayer)
-    })
-
     // Fit map bounds smoothly for selectedDay or overview
+    const primaryWaypoints = mapData.waypoints.filter((w) => w.kind !== 'sight')
     const focusCoords: Array<[number, number]> = []
     if (selectedDay === null) {
       primaryWaypoints.forEach((w) => focusCoords.push(w.coords))
@@ -254,6 +274,64 @@ export function TripRouteMap({
     }
   }, [mapData, selectedDay, activeDayObj, activeDaySights.length])
 
+  // Draw city / transfer / hotel markers cleanly without label overlap
+  useEffect(() => {
+    const markerLayer = markerLayerRef.current
+    if (!markerLayer || !mapData) return
+
+    markerLayer.clearLayers()
+
+    const showDetailedHotels = zoomLevel >= 11
+    const isCityWalkDay =
+      selectedDay !== null &&
+      activeDaySights.length > 0 &&
+      mapData.segments.filter((s) => s.day === selectedDay).length === 0
+
+    const primaryWaypoints = mapData.waypoints.filter((w) => w.kind !== 'sight')
+    primaryWaypoints.forEach((wp) => {
+      const isSelectedDayWp =
+        selectedDay !== null && (wp.dayNumbers?.includes(selectedDay) ?? false)
+
+      // Hide street-level hotel markers at overview zoom; city pills show a subtle "宿" tag instead
+      if (wp.kind === 'hotel' && !showDetailedHotels && !(isCityWalkDay && isSelectedDayWp)) {
+        return
+      }
+      // Hide city pin itself when zoomed into street-level city sights so hotel & sights stand out cleanly
+      if (wp.kind === 'city' && showDetailedHotels && wp.hasHotel) {
+        return
+      }
+
+      const isActive = selectedDay === null || isSelectedDayWp
+      const showLabel =
+        wp.minLabelZoom != null
+          ? zoomLevel >= wp.minLabelZoom || isSelectedDayWp
+          : true
+
+      const marker = L.marker(wp.coords, {
+        icon: createWaypointIcon(wp, {
+          showLabel,
+          showHotelBadge: !showDetailedHotels,
+        }),
+        opacity: isActive ? 1 : 0.32,
+        zIndexOffset: wp.kind === 'hotel' ? 300 : wp.kind === 'transfer' ? 200 : 100,
+      })
+
+      const dayInfo =
+        wp.dayNumbers && wp.dayNumbers.length > 0
+          ? `Day ${wp.dayNumbers.map((d) => String(d).padStart(2, '0')).join(' / ')}`
+          : ''
+      marker.bindTooltip(
+        `<div>
+          <div style="font-weight:700;color:#1E1B18;">${wp.name}</div>
+          ${wp.subtitle ? `<div style="color:#6E665C;font-size:11px;margin-top:2px;">${wp.subtitle}</div>` : ''}
+          ${dayInfo ? `<div style="color:#C65B3B;font-size:10px;margin-top:2px;font-weight:600;">${dayInfo}</div>` : ''}
+        </div>`,
+        { direction: 'top', offset: [0, -8], className: 'roam-leaflet-tooltip' }
+      )
+      marker.addTo(markerLayer)
+    })
+  }, [mapData, selectedDay, zoomLevel, activeDaySights.length])
+
   // Show city sight pins when a specific day with sights is selected OR zoomed in >= 12
   useEffect(() => {
     const sightLayer = sightLayerRef.current
@@ -270,7 +348,9 @@ export function TripRouteMap({
 
     sightWaypoints.forEach((wp, idx) => {
       const marker = L.marker(wp.coords, {
-        icon: createWaypointIcon(wp, selectedDay !== null ? idx + 1 : undefined),
+        icon: createWaypointIcon(wp, {
+          sightIndex: selectedDay !== null ? idx + 1 : undefined,
+        }),
         zIndexOffset: 400,
       })
       marker.bindTooltip(

@@ -29,8 +29,10 @@ export const trip2024AustriaHungary: TravelTrip = {
         name: '布达佩斯',
         coords: [47.4979, 19.0402],
         kind: 'city',
-        subtitle: '落地与返程城市 · 多瑙河两岸漫游',
+        subtitle: '落地与返程城市 · 宿 布达佩斯洲际酒店',
         dayNumbers: [1, 8, 9, 10],
+        labelPos: 'right',
+        hasHotel: true,
       },
       {
         id: 'city-bratislava',
@@ -39,22 +41,27 @@ export const trip2024AustriaHungary: TravelTrip = {
         kind: 'city',
         subtitle: 'Day 01 半日经停 · 蓝色教堂与城堡',
         dayNumbers: [1],
+        labelPos: 'right',
       },
       {
         id: 'city-vienna',
         name: '维也纳',
         coords: [48.2082, 16.3738],
         kind: 'city',
-        subtitle: 'Day 01–02 老城漫游 · Day 08 下午看《歌剧魅影》',
+        subtitle: 'Day 01–02 老城漫游 · Day 08 《歌剧魅影》 · 宿 维也纳洲际酒店',
         dayNumbers: [1, 2, 3, 8],
+        labelPos: 'top',
+        hasHotel: true,
       },
       {
         id: 'city-ljubljana',
         name: '卢布尔雅那',
         coords: [46.0569, 14.5058],
         kind: 'city',
-        subtitle: 'Day 03 市区漫步 · 布莱德湖往返大本营',
+        subtitle: 'Day 03 市区漫步 · 宿 卢布尔雅那洲际酒店',
         dayNumbers: [3, 4, 5],
+        labelPos: 'bottom',
+        hasHotel: true,
       },
       {
         id: 'city-bled',
@@ -63,14 +70,17 @@ export const trip2024AustriaHungary: TravelTrip = {
         kind: 'city',
         subtitle: 'Day 04 跨年夜 · 雪山与湖心小岛',
         dayNumbers: [4],
+        labelPos: 'top',
       },
       {
         id: 'city-salzburg',
         name: '萨尔茨堡',
         coords: [47.8095, 13.055],
         kind: 'city',
-        subtitle: 'Day 05–07 湖区与国王湖大本营',
+        subtitle: 'Day 05–07 湖区与国王湖大本营 · 宿 萨尔茨堡假日酒店',
         dayNumbers: [5, 6, 7, 8],
+        labelPos: 'top',
+        hasHotel: true,
       },
       {
         id: 'city-wolfgang',
@@ -79,6 +89,8 @@ export const trip2024AustriaHungary: TravelTrip = {
         kind: 'city',
         subtitle: 'Day 06 奥地利湖区第一站',
         dayNumbers: [6],
+        labelPos: 'top',
+        minLabelZoom: 9,
       },
       {
         id: 'city-hallstatt',
@@ -87,6 +99,7 @@ export const trip2024AustriaHungary: TravelTrip = {
         kind: 'city',
         subtitle: 'Day 06 雪后湖畔小镇',
         dayNumbers: [6],
+        labelPos: 'bottom',
       },
       {
         id: 'city-konigssee',
@@ -95,6 +108,7 @@ export const trip2024AustriaHungary: TravelTrip = {
         kind: 'city',
         subtitle: 'Day 07 德国巴伐利亚 · 红葱头教堂与冰洞方向雪林',
         dayNumbers: [7],
+        labelPos: 'left',
       },
 
       // Transfer Hub
@@ -105,6 +119,8 @@ export const trip2024AustriaHungary: TravelTrip = {
         kind: 'transfer',
         subtitle: 'Day 06 萨尔茨堡往返圣沃尔夫冈 & 哈尔施塔特中转站',
         dayNumbers: [6],
+        labelPos: 'right',
+        minLabelZoom: 9,
       },
 
       // Hotels
