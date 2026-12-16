@@ -96,6 +96,14 @@ export const trip2025EgyptUae: TravelTrip = {
 
       // Hotels
       {
+        id: 'hotel-aswan-guesthouse',
+        name: '阿斯旺民宿',
+        coords: [24.0822, 32.8919],
+        kind: 'hotel',
+        subtitle: 'Day 01 住宿（阿斯旺市区）',
+        dayNumbers: [1, 2],
+      },
+      {
         id: 'hotel-luxor-aracan',
         name: '卢克索阿拉坎伊塔贝酒店',
         coords: [25.7046, 32.6425],
