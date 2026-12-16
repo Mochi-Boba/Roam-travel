@@ -263,11 +263,6 @@ export function FootprintOverview({
                     <h3 className="mt-1.5 font-serif-editorial text-xl font-bold text-[#1E1B18] transition group-hover:text-[#C65B3B]">
                       {trip.title}
                     </h3>
-                    {trip.summary && (
-                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#6E665C]">
-                        {trip.summary}
-                      </p>
-                    )}
                   </div>
                 </button>
               )
