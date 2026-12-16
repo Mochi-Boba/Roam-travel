@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react'
 import { ArrowRight, Calendar, X } from 'lucide-react'
 import { CONTINENTS, COUNTRY_BY_CODE } from '../data/countries'
 import type { ContinentId, CountryInfo, TravelTrip } from '../types/travel'
+import { getThumbSrc } from '../utils/imageUrl'
 import type { TravelStats } from '../utils/travelStats'
+import { SmartImage } from './SmartImage'
 import { WorldMapCard } from './WorldMapCard'
 
 interface FootprintOverviewProps {
@@ -242,9 +244,12 @@ export function FootprintOverview({
                   className="card-editorial group flex flex-col overflow-hidden rounded-2xl text-left transition duration-300 hover:-translate-y-0.5 hover:border-[#C65B3B]/45"
                 >
                   <div className="relative h-52 w-full overflow-hidden bg-[#EAE3D7]">
-                    <img
-                      src={trip.cover}
+                    <SmartImage
+                      src={getThumbSrc(trip.cover)}
+                      fallbackSrc={trip.cover}
                       alt={trip.title}
+                      loading="eager"
+                      fetchPriority="high"
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />

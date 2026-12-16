@@ -1,8 +1,14 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin, X } from 'lucide-react'
+import {
+  isImageDecoded,
+  markImageDecoded,
+  preloadImage,
+} from '../utils/imageUrl'
 
 export interface LightboxPhoto {
   src: string
+  thumbSrc?: string
   caption: string
   location?: string
   date?: string
@@ -27,10 +33,27 @@ export function PhotoLightbox({
   onOpenTrip,
 }: PhotoLightboxProps) {
   const [index, setIndex] = useState(0)
+  const [fullLoaded, setFullLoaded] = useState(false)
 
   useEffect(() => {
     if (input) setIndex(input.initialIndex)
   }, [input])
+
+  const activePhotoSrc = input?.photos[index]?.src ?? input?.photos[0]?.src ?? ''
+
+  useEffect(() => {
+    if (!activePhotoSrc) return
+    setFullLoaded(isImageDecoded(activePhotoSrc))
+  }, [activePhotoSrc])
+
+  useEffect(() => {
+    if (!input || input.photos.length <= 1) return
+    const next = input.photos[(index + 1) % input.photos.length]
+    const prev =
+      input.photos[(index - 1 + input.photos.length) % input.photos.length]
+    if (next?.src) preloadImage(next.src)
+    if (prev?.src) preloadImage(prev.src)
+  }, [input, index])
 
   useEffect(() => {
     if (!input) return
@@ -86,11 +109,30 @@ export function PhotoLightbox({
             </button>
           )}
 
-          <img
-            src={current.src}
-            alt={current.caption}
-            className="max-h-[70vh] w-auto max-w-full rounded-xl object-contain shadow-2xl"
-          />
+          <div className="relative flex max-h-[70vh] items-center justify-center">
+            {current.thumbSrc && !fullLoaded && (
+              <img
+                src={current.thumbSrc}
+                alt={current.caption}
+                className="max-h-[70vh] w-auto max-w-full rounded-xl object-contain shadow-2xl"
+              />
+            )}
+            <img
+              key={current.src}
+              src={current.src}
+              alt={current.caption}
+              decoding="async"
+              onLoad={() => {
+                markImageDecoded(current.src)
+                setFullLoaded(true)
+              }}
+              className={`max-h-[70vh] w-auto max-w-full rounded-xl object-contain shadow-2xl ${
+                current.thumbSrc && !fullLoaded
+                  ? 'pointer-events-none absolute inset-0 m-auto opacity-0'
+                  : 'opacity-100'
+              }`}
+            />
+          </div>
 
           {hasMultiple && (
             <button

@@ -9,8 +9,10 @@ import {
 } from 'lucide-react'
 import { COUNTRY_BY_CODE } from '../data/countries'
 import type { DayPhoto, TravelTrip, TripDay } from '../types/travel'
+import { getThumbSrc } from '../utils/imageUrl'
 import { HotelBadge } from './HotelBadge'
 import type { LightboxInput } from './PhotoLightbox'
+import { SmartImage } from './SmartImage'
 import { TripRouteMap } from './TripRouteMap'
 
 interface TripDetailViewProps {
@@ -159,10 +161,12 @@ export function TripDetailView({
       </button>
 
       {/* Compact Editorial Hero Banner */}
-      <div className="relative mt-3.5 h-56 overflow-hidden rounded-3xl border border-[#E5DFD3] sm:h-[320px] lg:h-[380px]">
-        <img
+      <div className="relative mt-3.5 h-56 overflow-hidden rounded-3xl border border-[#E5DFD3] bg-[#EAE3D7] sm:h-[320px] lg:h-[380px]">
+        <SmartImage
           src={trip.heroCover || trip.cover}
           alt={trip.title}
+          loading="eager"
+          fetchPriority="high"
           className="h-full w-full object-cover object-[50%_68%]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
@@ -371,6 +375,7 @@ function EditorialPhotoGrid({
     onOpenLightbox({
       photos: photos.map((p) => ({
         src: p.src,
+        thumbSrc: getThumbSrc(p.src),
         caption: p.caption || day.title,
         location: p.location || day.stops?.[0] || '',
         date: day.date,
@@ -392,10 +397,11 @@ function EditorialPhotoGrid({
       onClick={() => openAt(idx)}
       className={`group relative block w-full overflow-hidden rounded-xl border border-[#E5DFD3] bg-[#EAE3D7] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B45309] ${extraClass}`}
     >
-      <img
-        src={photo.src}
+      <SmartImage
+        src={getThumbSrc(photo.src)}
+        fallbackSrc={photo.src}
         alt={photo.caption || day.title}
-        loading="lazy"
+        loading={day.day === 1 ? 'eager' : 'lazy'}
         className={`w-full object-cover transition duration-500 group-hover:scale-[1.03] ${aspectClass}`}
       />
       {(photo.caption || photo.location) && (

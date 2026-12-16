@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react'
 import { MapPin } from 'lucide-react'
 import { COUNTRY_BY_CODE } from '../data/countries'
+import { getThumbSrc } from '../utils/imageUrl'
 import type { MomentPhotoItem } from '../utils/travelStats'
 import type { LightboxInput } from './PhotoLightbox'
+import { SmartImage } from './SmartImage'
 
 interface MomentsGalleryViewProps {
   photos: MomentPhotoItem[]
@@ -126,6 +128,7 @@ export function MomentsGalleryView({
                 onOpenLightbox({
                   photos: filteredPhotos.map((p) => ({
                     src: p.src,
+                    thumbSrc: getThumbSrc(p.src),
                     caption: p.caption,
                     location: p.location,
                     date: p.date,
@@ -137,11 +140,21 @@ export function MomentsGalleryView({
               }
               className="card-editorial group mb-5 block w-full break-inside-avoid overflow-hidden rounded-2xl text-left transition duration-300 hover:-translate-y-0.5 hover:border-[#C65B3B]/45"
             >
-              <div className="relative w-full overflow-hidden bg-[#EAE3D7]">
-                <img
-                  src={item.src}
+              <div
+                className={`relative w-full overflow-hidden bg-[#EAE3D7] ${
+                  item.aspect === 'portrait'
+                    ? 'aspect-[3/4]'
+                    : item.aspect === 'square'
+                      ? 'aspect-square'
+                      : 'aspect-[4/3]'
+                }`}
+              >
+                <SmartImage
+                  src={getThumbSrc(item.src)}
+                  fallbackSrc={item.src}
                   alt={item.caption}
-                  className="block h-auto w-full transition duration-500 group-hover:scale-[1.03]"
+                  loading={idx < 6 ? 'eager' : 'lazy'}
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
                 <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-[11px] text-white opacity-0 transition duration-300 group-hover:opacity-100">

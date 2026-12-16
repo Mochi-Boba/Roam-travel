@@ -1,13 +1,22 @@
-import { useEffect, useMemo, useState } from 'react'
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
 import { BrandMark } from './components/BrandMark'
 import { FootprintOverview } from './components/FootprintOverview'
-import { MomentsGalleryView } from './components/MomentsGalleryView'
 import { Navbar, type NavRoute } from './components/Navbar'
 import { PhotoLightbox, type LightboxInput } from './components/PhotoLightbox'
-import { TripDetailView } from './components/TripDetailView'
 import { SITE_CONFIG } from './content/site'
 import { ALL_TRIPS } from './content/trips'
 import { computeTravelStats } from './utils/travelStats'
+
+const TripDetailView = lazy(() =>
+  import('./components/TripDetailView').then((m) => ({
+    default: m.TripDetailView,
+  }))
+)
+const MomentsGalleryView = lazy(() =>
+  import('./components/MomentsGalleryView').then((m) => ({
+    default: m.MomentsGalleryView,
+  }))
+)
 
 type AppRoute =
   | { view: 'footprint' }
@@ -68,43 +77,51 @@ export function App() {
       />
 
       <main className="flex-1">
-        {route.view === 'footprint' && (
-          <FootprintOverview
-            stats={stats}
-            trips={ALL_TRIPS}
-            years={stats.years}
-            countryFilter={countryFilter}
-            onClearCountryFilter={() => setCountryFilter(null)}
-            onOpenTrip={(tripId) => navigate(`#/trip/${encodeURIComponent(tripId)}`)}
-            onOpenTripsForCountry={(country) => {
-              const relatedTrips = stats.tripsByCountry.get(country.code) ?? []
-              if (relatedTrips.length === 1) {
-                navigate(`#/trip/${encodeURIComponent(relatedTrips[0].id)}`)
-              } else {
-                setCountryFilter(country.code)
-                document
-                  .getElementById('trips-section')
-                  ?.scrollIntoView({ behavior: 'smooth' })
-              }
-            }}
-          />
-        )}
+        <Suspense
+          fallback={
+            <div className="mx-auto max-w-[1240px] px-5 py-20 text-center text-xs text-[#8E8579]">
+              加载中…
+            </div>
+          }
+        >
+          {route.view === 'footprint' && (
+            <FootprintOverview
+              stats={stats}
+              trips={ALL_TRIPS}
+              years={stats.years}
+              countryFilter={countryFilter}
+              onClearCountryFilter={() => setCountryFilter(null)}
+              onOpenTrip={(tripId) => navigate(`#/trip/${encodeURIComponent(tripId)}`)}
+              onOpenTripsForCountry={(country) => {
+                const relatedTrips = stats.tripsByCountry.get(country.code) ?? []
+                if (relatedTrips.length === 1) {
+                  navigate(`#/trip/${encodeURIComponent(relatedTrips[0].id)}`)
+                } else {
+                  setCountryFilter(country.code)
+                  document
+                    .getElementById('trips-section')
+                    ?.scrollIntoView({ behavior: 'smooth' })
+                }
+              }}
+            />
+          )}
 
-        {route.view === 'trip' && (
-          <TripDetailView
-            trip={currentTrip}
-            onBack={() => navigate('#/')}
-            onOpenLightbox={setLightboxInput}
-          />
-        )}
+          {route.view === 'trip' && (
+            <TripDetailView
+              trip={currentTrip}
+              onBack={() => navigate('#/')}
+              onOpenLightbox={setLightboxInput}
+            />
+          )}
 
-        {route.view === 'moments' && (
-          <MomentsGalleryView
-            photos={stats.allPhotos}
-            years={stats.years}
-            onOpenLightbox={setLightboxInput}
-          />
-        )}
+          {route.view === 'moments' && (
+            <MomentsGalleryView
+              photos={stats.allPhotos}
+              years={stats.years}
+              onOpenLightbox={setLightboxInput}
+            />
+          )}
+        </Suspense>
       </main>
 
       <footer className="border-t border-[#E5DFD3] py-8 text-center text-xs text-[#6E665C]">

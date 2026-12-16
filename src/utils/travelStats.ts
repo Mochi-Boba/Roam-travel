@@ -1,5 +1,5 @@
 import { COUNTRY_BY_CODE, SIX_CONTINENTS, SOVEREIGN_TOTAL } from '../data/countries'
-import type { SiteConfig, SixContinentId, TravelTrip } from '../types/travel'
+import type { DayPhoto, SiteConfig, SixContinentId, TravelTrip } from '../types/travel'
 
 export interface ContinentBarStat {
   id: SixContinentId
@@ -13,6 +13,7 @@ export interface ContinentBarStat {
 export interface MomentPhotoItem {
   id: string
   src: string
+  aspect?: DayPhoto['aspect']
   caption: string
   location: string
   date: string
@@ -121,6 +122,7 @@ export function computeTravelStats(
         allPhotos.push({
           id: `${trip.id}-d${day.day}-p${idx}`,
           src: photo.src,
+          aspect: photo.aspect,
           caption: photo.caption || day.title,
           location:
             photo.location ||
