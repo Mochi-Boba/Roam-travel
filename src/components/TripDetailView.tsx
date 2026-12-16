@@ -1,5 +1,13 @@
-import { useEffect, useState } from 'react'
-import { ArrowLeft, BedDouble, Bus, Calendar, Compass, TrainFront } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import {
+  ArrowLeft,
+  BedDouble,
+  Bus,
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+  TrainFront,
+} from 'lucide-react'
 import { COUNTRY_BY_CODE } from '../data/countries'
 import type { TravelTrip } from '../types/travel'
 import type { LightboxInput } from './PhotoLightbox'
@@ -16,20 +24,97 @@ export function TripDetailView({
   onBack,
   onOpenLightbox,
 }: TripDetailViewProps) {
-  const [activeDay, setActiveDay] = useState<number>(trip?.days[0]?.day ?? 1)
-  const [mapDay, setMapDay] = useState<number | null>(null)
+  const [selectedDay, setSelectedDay] = useState<number | null>(
+    trip?.days[0]?.day ?? null
+  )
+  const dayBarRefs = useRef<Record<number, HTMLButtonElement | null>>({})
+  const dayArticleRefs = useRef<Record<number, HTMLElement | null>>({})
+  const currentObservedDayRef = useRef<number | null>(trip?.days[0]?.day ?? null)
+  const overviewHoldDayRef = useRef<number | null>(null)
+  const programmaticScrollUntilRef = useRef<number>(0)
 
+  // Reset when switching trips
   useEffect(() => {
-    if (trip?.days[0]) {
-      setActiveDay(trip.days[0].day)
-    }
-    setMapDay(null)
+    const firstDay = trip?.days[0]?.day ?? null
+    setSelectedDay(firstDay)
+    currentObservedDayRef.current = firstDay
+    overviewHoldDayRef.current = null
+    programmaticScrollUntilRef.current = 0
     window.scrollTo({ top: 0, behavior: 'auto' })
   }, [trip?.id])
 
+  // Keep active Day pill visible in horizontal scroll bar
+  useEffect(() => {
+    if (selectedDay === null) return
+    const btn = dayBarRefs.current[selectedDay]
+    if (btn) {
+      btn.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' })
+    }
+  }, [selectedDay])
+
+  // Bidirectional Scroll-Spy syncing reading position -> selectedDay & pinned map
+  useEffect(() => {
+    if (!trip || trip.days.length === 0) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const now = Date.now()
+        if (now < programmaticScrollUntilRef.current) return
+
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+
+        if (visible.length === 0) return
+        const dayAttr = visible[0].target.getAttribute('data-day')
+        const visibleDay = dayAttr ? Number(dayAttr) : null
+        if (!visibleDay || !Number.isFinite(visibleDay)) return
+
+        currentObservedDayRef.current = visibleDay
+
+        if (overviewHoldDayRef.current !== null) {
+          if (visibleDay === overviewHoldDayRef.current) {
+            return
+          }
+          overviewHoldDayRef.current = null
+        }
+
+        setSelectedDay(visibleDay)
+      },
+      {
+        rootMargin: '-22% 0px -55% 0px',
+        threshold: 0.01,
+      }
+    )
+
+    trip.days.forEach((d) => {
+      const el = dayArticleRefs.current[d.day]
+      if (el) observer.observe(el)
+    })
+
+    return () => observer.disconnect()
+  }, [trip])
+
+  const handleJumpToDay = useCallback((dayNumber: number) => {
+    overviewHoldDayRef.current = null
+    programmaticScrollUntilRef.current = Date.now() + 850
+    setSelectedDay(dayNumber)
+    currentObservedDayRef.current = dayNumber
+
+    const el = dayArticleRefs.current[dayNumber]
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }, [])
+
+  const handleOverviewMode = useCallback(() => {
+    overviewHoldDayRef.current = currentObservedDayRef.current
+    setSelectedDay(null)
+  }, [])
+
   if (!trip) {
     return (
-      <div className="mx-auto max-w-[1240px] px-5 py-20 text-center sm:px-8">
+      <div className="mx-auto max-w-[1360px] px-5 py-20 text-center sm:px-8">
         <p className="text-sm text-[#6E665C]">没有找到这趟旅程的记录。</p>
         <button
           type="button"
@@ -47,16 +132,21 @@ export function TripDetailView({
     .map((c) => COUNTRY_BY_CODE[c]?.nameZh ?? c)
     .join(' · ')
 
-  const jumpToDay = (dayNumber: number) => {
-    setActiveDay(dayNumber)
-    const el = document.getElementById(`trip-day-${dayNumber}`)
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
-  }
+  const currentIdx =
+    selectedDay !== null
+      ? trip.days.findIndex((d) => d.day === selectedDay)
+      : -1
+  const prevDay =
+    currentIdx > 0 ? trip.days[currentIdx - 1].day : null
+  const nextDay =
+    currentIdx >= 0 && currentIdx < trip.days.length - 1
+      ? trip.days[currentIdx + 1].day
+      : currentIdx === -1 && trip.days.length > 0
+        ? trip.days[0].day
+        : null
 
   return (
-    <div className="mx-auto max-w-[1240px] px-5 pb-24 pt-7 sm:px-8">
+    <div className="mx-auto max-w-[1360px] px-5 pb-24 pt-6 sm:px-8">
       <button
         type="button"
         onClick={onBack}
@@ -66,16 +156,16 @@ export function TripDetailView({
         <span>返回旅程档案</span>
       </button>
 
-      {/* Atmospheric Full-Bleed Hero Banner */}
-      <div className="relative mt-4 h-72 overflow-hidden rounded-3xl border border-[#E5DFD3] sm:h-96">
+      {/* Compact Editorial Hero Banner */}
+      <div className="relative mt-3.5 h-48 overflow-hidden rounded-3xl border border-[#E5DFD3] sm:h-60">
         <img
           src={trip.cover}
           alt={trip.title}
           className="h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/15" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/32 to-black/15" />
 
-        <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
+        <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
           <div className="flex flex-wrap items-center gap-2 text-xs text-white/85">
             <span className="rounded-full bg-[#C65B3B] px-3 py-0.5 font-medium text-white">
               {countriesText}
@@ -86,125 +176,162 @@ export function TripDetailView({
             </span>
           </div>
 
-          <h1 className="mt-3 font-serif-editorial text-3xl font-bold text-white sm:text-5xl">
+          <h1 className="mt-2.5 font-serif-editorial text-2xl font-bold text-white sm:text-4xl">
             {trip.title}
           </h1>
         </div>
       </div>
 
-      {/* Interactive Zoomable Route Map */}
-      {trip.mapData && (
-        <div className="mt-6">
-          <TripRouteMap
-            trip={trip}
-            selectedDay={mapDay}
-            onSelectDay={setMapDay}
-          />
+      {/* Single Unified Sticky Day Switcher Bar */}
+      <div className="sticky top-16 z-20 -mx-5 mt-5 border-b border-[#E5DFD3] bg-[#F6F3EC]/92 px-5 py-3 backdrop-blur-md sm:-mx-8 sm:px-8">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto pb-0.5">
+            {trip.mapData && (
+              <button
+                type="button"
+                onClick={handleOverviewMode}
+                className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                  selectedDay === null
+                    ? 'bg-[#1E1B18] text-[#F6F3EC]'
+                    : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
+                }`}
+              >
+                全景
+              </button>
+            )}
+
+            {trip.days.map((d) => {
+              const isSelected = selectedDay === d.day
+              return (
+                <button
+                  key={d.day}
+                  ref={(el) => {
+                    dayBarRefs.current[d.day] = el
+                  }}
+                  type="button"
+                  title={`${d.date} · ${d.title}`}
+                  onClick={() => handleJumpToDay(d.day)}
+                  className={`tabular-nums shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                    isSelected
+                      ? 'bg-[#C65B3B] text-white shadow-sm'
+                      : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:border-[#C65B3B]/40 hover:text-[#1E1B18]'
+                  }`}
+                >
+                  Day {String(d.day).padStart(2, '0')}
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="hidden shrink-0 items-center gap-1 sm:flex">
+            <button
+              type="button"
+              disabled={prevDay === null}
+              onClick={() => prevDay !== null && handleJumpToDay(prevDay)}
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5DFD3] bg-[#FBF9F4] text-[#3A3530] transition hover:border-[#C65B3B]/50 hover:text-[#C65B3B] disabled:opacity-35 disabled:hover:border-[#E5DFD3] disabled:hover:text-[#3A3530]"
+              title="上一天"
+              aria-label="上一天"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              disabled={nextDay === null}
+              onClick={() => nextDay !== null && handleJumpToDay(nextDay)}
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5DFD3] bg-[#FBF9F4] text-[#3A3530] transition hover:border-[#C65B3B]/50 hover:text-[#C65B3B] disabled:opacity-35 disabled:hover:border-[#E5DFD3] disabled:hover:text-[#3A3530]"
+              title="下一天"
+              aria-label="下一天"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
         </div>
-      )}
+      </div>
 
-      {/* Day-by-Day Reading Layout */}
-      <div className="mt-8 flex flex-col gap-7 lg:flex-row">
-        {/* Sticky Sidebar Outline (Desktop) / Horizontal Pills (Mobile) */}
-        <aside className="lg:w-64 lg:shrink-0">
-          <div className="lg:sticky lg:top-24">
-            <div className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6E665C]">
-              每日行程目录
-            </div>
-
-            <div className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
-              {trip.days.map((d) => {
-                const isActive = activeDay === d.day
-                return (
-                  <button
-                    key={d.day}
-                    type="button"
-                    onClick={() => jumpToDay(d.day)}
-                    className={`shrink-0 rounded-xl border px-3.5 py-2.5 text-left transition ${
-                      isActive
-                        ? 'border-[#C65B3B]/40 bg-[#FBF9F4] text-[#1E1B18] shadow-sm'
-                        : 'border-transparent bg-transparent text-[#6E665C] hover:border-[#E5DFD3] hover:bg-[#FBF9F4]/60 hover:text-[#1E1B18]'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2 text-[11px] tabular-nums">
-                      <span
-                        className={`font-semibold ${
-                          isActive ? 'text-[#C65B3B]' : 'text-[#8E8579]'
-                        }`}
-                      >
-                        Day {String(d.day).padStart(2, '0')}
-                      </span>
-                      <span className="text-[#9E9589]">{d.date}</span>
-                    </div>
-                    <div className="mt-0.5 line-clamp-1 text-xs font-medium">
-                      {d.title}
-                    </div>
-                  </button>
-                )
-              })}
+      {/* Organic Split-Stage Layout: Sticky Map on Left + Reading Stream on Right */}
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        {trip.mapData && (
+          <div className="lg:col-span-5">
+            <div className="h-[320px] lg:sticky lg:top-[132px] lg:h-[calc(100vh-156px)] lg:min-h-[480px]">
+              <TripRouteMap
+                trip={trip}
+                selectedDay={selectedDay}
+                onResetOverview={handleOverviewMode}
+                onMapPickDay={handleJumpToDay}
+              />
             </div>
           </div>
-        </aside>
+        )}
 
-        {/* Main Day Cards */}
-        <div className="flex-1 space-y-6">
+        {/* Right Reading Stream */}
+        <div
+          className={`space-y-6 ${
+            trip.mapData ? 'lg:col-span-7' : 'lg:col-span-12'
+          }`}
+        >
           {trip.days.map((day) => {
             const photoCount = day.photos.length
+            const isActiveDay = selectedDay === day.day
+
             return (
               <article
                 key={day.day}
                 id={`trip-day-${day.day}`}
-                className="card-editorial scroll-mt-24 rounded-2xl p-6 sm:p-8"
+                data-day={day.day}
+                ref={(el) => {
+                  dayArticleRefs.current[day.day] = el
+                }}
+                className={`card-editorial scroll-mt-36 rounded-2xl p-6 transition duration-300 sm:p-8 ${
+                  isActiveDay
+                    ? 'border-[#C65B3B]/45 ring-1 ring-[#C65B3B]/15'
+                    : ''
+                }`}
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="tabular-nums rounded-full bg-[#C65B3B] px-3 py-0.5 font-semibold text-white">
+                <div
+                  onClick={() => {
+                    overviewHoldDayRef.current = null
+                    setSelectedDay(day.day)
+                  }}
+                  className="cursor-pointer"
+                >
+                  <div className="flex flex-wrap items-center gap-2.5 text-xs">
+                    <span
+                      className={`tabular-nums rounded-full px-3 py-0.5 font-semibold transition ${
+                        isActiveDay
+                          ? 'bg-[#C65B3B] text-white'
+                          : 'bg-[#EFEAE0] text-[#6E665C]'
+                      }`}
+                    >
                       Day {String(day.day).padStart(2, '0')}
                     </span>
                     <span className="tabular-nums text-[#8E8579]">{day.date}</span>
                   </div>
 
-                  {trip.mapData && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMapDay(day.day)
-                        document
-                          .getElementById('trip-route-map')
-                          ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                      }}
-                      className="inline-flex items-center gap-1 rounded-full border border-[#E5DFD3] bg-[#F6F3EC] px-2.5 py-1 text-[11px] font-medium text-[#6E665C] transition hover:border-[#C65B3B]/45 hover:text-[#C65B3B]"
-                    >
-                      <Compass className="h-3 w-3" />
-                      <span>在地图中查看</span>
-                    </button>
+                  <h2 className="mt-3 font-serif-editorial text-2xl font-bold text-[#1E1B18] sm:text-[26px]">
+                    {day.title}
+                  </h2>
+
+                  {(day.transport || day.hotel) && (
+                    <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6E665C]">
+                      {day.transport && (
+                        <span className="inline-flex items-center gap-1.5">
+                          {day.transport.includes('火车') ? (
+                            <TrainFront className="h-3.5 w-3.5 text-[#2B5B7D]" />
+                          ) : (
+                            <Bus className="h-3.5 w-3.5 text-[#C65B3B]" />
+                          )}
+                          <span>{day.transport}</span>
+                        </span>
+                      )}
+                      {day.hotel && (
+                        <span className="inline-flex items-center gap-1.5">
+                          <BedDouble className="h-3.5 w-3.5 text-[#1E1B18]" />
+                          <span>住宿：{day.hotel}</span>
+                        </span>
+                      )}
+                    </div>
                   )}
                 </div>
-
-                <h2 className="mt-3 font-serif-editorial text-2xl font-bold text-[#1E1B18] sm:text-[26px]">
-                  {day.title}
-                </h2>
-
-                {(day.transport || day.hotel) && (
-                  <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6E665C]">
-                    {day.transport && (
-                      <span className="inline-flex items-center gap-1.5">
-                        {day.transport.includes('火车') ? (
-                          <TrainFront className="h-3.5 w-3.5 text-[#2B5B7D]" />
-                        ) : (
-                          <Bus className="h-3.5 w-3.5 text-[#C65B3B]" />
-                        )}
-                        <span>{day.transport}</span>
-                      </span>
-                    )}
-                    {day.hotel && (
-                      <span className="inline-flex items-center gap-1.5">
-                        <BedDouble className="h-3.5 w-3.5 text-[#1E1B18]" />
-                        <span>住宿：{day.hotel}</span>
-                      </span>
-                    )}
-                  </div>
-                )}
 
                 {/* Reflection Note */}
                 <p className="mt-4 whitespace-pre-line text-sm leading-7 text-[#3A3530] sm:text-[15px] sm:leading-8">

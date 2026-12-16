@@ -6,7 +6,9 @@ import type { MapSegment, MapWaypoint, TravelTrip } from '../types/travel'
 interface TripRouteMapProps {
   trip: TravelTrip
   selectedDay: number | null
-  onSelectDay: (day: number | null) => void
+  onResetOverview: () => void
+  onMapPickDay: (day: number) => void
+  className?: string
 }
 
 function buildCurvedLatLngs(
@@ -64,7 +66,7 @@ function createWaypointIcon(
       className: '',
       iconSize: [26, 26],
       iconAnchor: [13, 13],
-      html: `<div style="position:relative;width:26px;height:26px;">
+      html: `<div style="position:relative;width:26px;height:26px;cursor:pointer;">
         <div style="width:26px;height:26px;border-radius:9999px;background:#1E1B18;color:#FBF9F4;border:2px solid #FBF9F4;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;box-shadow:0 2px 8px rgba(30,27,24,0.28);">宿</div>
         ${
           showLabel
@@ -81,7 +83,7 @@ function createWaypointIcon(
       className: '',
       iconSize: [14, 14],
       iconAnchor: [7, 7],
-      html: `<div style="position:relative;width:14px;height:14px;">
+      html: `<div style="position:relative;width:14px;height:14px;cursor:pointer;">
         <span style="width:14px;height:14px;border-radius:9999px;background:#FBF9F4;border:3px solid #B87A3D;box-shadow:0 2px 6px rgba(30,27,24,0.22);display:block;"></span>
         ${
           showLabel
@@ -98,7 +100,7 @@ function createWaypointIcon(
       className: '',
       iconSize: [22, 22],
       iconAnchor: [11, 11],
-      html: `<div style="width:22px;height:22px;border-radius:9999px;background:#C65B3B;color:#FFFFFF;border:2px solid #FBF9F4;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;box-shadow:0 2px 6px rgba(30,27,24,0.25);">${label}</div>`,
+      html: `<div style="width:22px;height:22px;border-radius:9999px;background:#C65B3B;color:#FFFFFF;border:2px solid #FBF9F4;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;box-shadow:0 2px 6px rgba(30,27,24,0.25);cursor:pointer;">${label}</div>`,
     })
   }
 
@@ -113,7 +115,7 @@ function createWaypointIcon(
     className: '',
     iconSize: [12, 12],
     iconAnchor: [6, 6],
-    html: `<div style="position:relative;width:12px;height:12px;">
+    html: `<div style="position:relative;width:12px;height:12px;cursor:pointer;">
       <span style="width:12px;height:12px;border-radius:9999px;background:#C65B3B;border:2.5px solid #FBF9F4;box-shadow:0 2px 6px rgba(30,27,24,0.28);display:block;"></span>
       ${
         showLabel
@@ -127,14 +129,20 @@ function createWaypointIcon(
 export function TripRouteMap({
   trip,
   selectedDay,
-  onSelectDay,
+  onResetOverview,
+  onMapPickDay,
+  className = '',
 }: TripRouteMapProps) {
   const mapData = trip.mapData
+  const wrapperRef = useRef<HTMLDivElement | null>(null)
   const containerRef = useRef<HTMLDivElement | null>(null)
   const mapRef = useRef<L.Map | null>(null)
   const routeLayerRef = useRef<L.LayerGroup | null>(null)
   const markerLayerRef = useRef<L.LayerGroup | null>(null)
   const sightLayerRef = useRef<L.LayerGroup | null>(null)
+  const onMapPickDayRef = useRef(onMapPickDay)
+  onMapPickDayRef.current = onMapPickDay
+
   const [zoomLevel, setZoomLevel] = useState<number>(6)
 
   const activeDayObj = useMemo(
@@ -152,7 +160,7 @@ export function TripRouteMap({
     )
   }, [mapData, selectedDay])
 
-  // Initialize Leaflet map once
+  // Initialize Leaflet map + ResizeObserver
   useEffect(() => {
     if (!containerRef.current || !mapData) return
 
@@ -167,7 +175,8 @@ export function TripRouteMap({
       {
         maxZoom: 18,
         minZoom: 4,
-        attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, OpenStreetMap contributors',
+        attribution:
+          'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, OpenStreetMap contributors',
       }
     ).addTo(map)
 
@@ -191,7 +200,18 @@ export function TripRouteMap({
       map.fitBounds(L.latLngBounds(overviewCoords), { padding: [44, 44] })
     }
 
+    const observer =
+      typeof ResizeObserver !== 'undefined' && wrapperRef.current
+        ? new ResizeObserver(() => {
+            map.invalidateSize({ animate: false })
+          })
+        : null
+    if (observer && wrapperRef.current) {
+      observer.observe(wrapperRef.current)
+    }
+
     return () => {
+      observer?.disconnect()
       map.remove()
       mapRef.current = null
       routeLayerRef.current = null
@@ -200,7 +220,7 @@ export function TripRouteMap({
     }
   }, [trip.id, mapData])
 
-  // Draw route segments & fly camera when selectedDay changes
+  // Draw route segments & glide camera when selectedDay changes
   useEffect(() => {
     const map = mapRef.current
     const routeLayer = routeLayerRef.current
@@ -208,7 +228,6 @@ export function TripRouteMap({
 
     routeLayer.clearLayers()
 
-    // Draw segments with uniform solid terracotta line
     mapData.segments.forEach((seg: MapSegment) => {
       const isHighlighted = selectedDay === null || seg.day === selectedDay
       const curveSign = seg.mode === 'train' ? -1.4 : 1
@@ -216,7 +235,7 @@ export function TripRouteMap({
 
       const polyline = L.polyline(pts, {
         color: '#C65B3B',
-        weight: isHighlighted ? 3 : 2,
+        weight: isHighlighted ? 3.2 : 2,
         opacity: isHighlighted ? 0.92 : 0.2,
         lineCap: 'round',
       })
@@ -225,10 +244,12 @@ export function TripRouteMap({
         `<div style="font-weight:600;">Day ${String(seg.day).padStart(2, '0')} · ${seg.label}</div>`,
         { sticky: true, className: 'roam-leaflet-tooltip' }
       )
+      polyline.on('click', () => {
+        onMapPickDayRef.current(seg.day)
+      })
       polyline.addTo(routeLayer)
     })
 
-    // Fit map bounds smoothly for selectedDay or overview
     const primaryWaypoints = mapData.waypoints.filter((w) => w.kind !== 'sight')
     const focusCoords: Array<[number, number]> = []
     if (selectedDay === null) {
@@ -254,7 +275,7 @@ export function TripRouteMap({
         activeDaySights.length > 0 &&
         mapData.segments.filter((s) => s.day === selectedDay).length === 0
       map.flyToBounds(bounds, {
-        padding: [48, 48],
+        padding: [46, 46],
         maxZoom: hasSightsOnly ? 14 : selectedDay === null ? 7 : 10,
         duration: 0.65,
       })
@@ -274,16 +295,20 @@ export function TripRouteMap({
       activeDaySights.length > 0 &&
       mapData.segments.filter((s) => s.day === selectedDay).length === 0
 
+    const validTripDaySet = new Set(trip.days.map((d) => d.day))
+
     const primaryWaypoints = mapData.waypoints.filter((w) => w.kind !== 'sight')
     primaryWaypoints.forEach((wp) => {
       const isSelectedDayWp =
         selectedDay !== null && (wp.dayNumbers?.includes(selectedDay) ?? false)
 
-      // Hide street-level hotel markers at overview zoom; city pills show a subtle "宿" tag instead
-      if (wp.kind === 'hotel' && !showDetailedHotels && !(isCityWalkDay && isSelectedDayWp)) {
+      if (
+        wp.kind === 'hotel' &&
+        !showDetailedHotels &&
+        !(isCityWalkDay && isSelectedDayWp)
+      ) {
         return
       }
-      // Hide city pin itself when zoomed into street-level city sights so hotel & sights stand out cleanly
       if (wp.kind === 'city' && showDetailedHotels && wp.hasHotel) {
         return
       }
@@ -299,14 +324,16 @@ export function TripRouteMap({
           showLabel,
           showHotelBadge: !showDetailedHotels,
         }),
-        opacity: isActive ? 1 : 0.32,
+        opacity: isActive ? 1 : 0.34,
         zIndexOffset: wp.kind === 'hotel' ? 300 : wp.kind === 'transfer' ? 200 : 100,
       })
 
+      const usableDays = (wp.dayNumbers ?? []).filter((d) => validTripDaySet.has(d))
       const dayInfo =
-        wp.dayNumbers && wp.dayNumbers.length > 0
-          ? `Day ${wp.dayNumbers.map((d) => String(d).padStart(2, '0')).join(' / ')}`
+        usableDays.length > 0
+          ? `Day ${usableDays.map((d) => String(d).padStart(2, '0')).join(' / ')}（点击跳转）`
           : ''
+
       marker.bindTooltip(
         `<div>
           <div style="font-weight:700;color:#1E1B18;">${wp.name}</div>
@@ -315,11 +342,24 @@ export function TripRouteMap({
         </div>`,
         { direction: 'top', offset: [0, -8], className: 'roam-leaflet-tooltip' }
       )
+
+      if (usableDays.length > 0) {
+        marker.on('click', () => {
+          const currentIdx =
+            selectedDay !== null ? usableDays.indexOf(selectedDay) : -1
+          const nextDay =
+            currentIdx >= 0
+              ? usableDays[(currentIdx + 1) % usableDays.length]
+              : usableDays[0]
+          onMapPickDayRef.current(nextDay)
+        })
+      }
+
       marker.addTo(markerLayer)
     })
-  }, [mapData, selectedDay, zoomLevel, activeDaySights.length])
+  }, [mapData, selectedDay, zoomLevel, activeDaySights.length, trip.days])
 
-  // Show city sight pins when a specific day with sights is selected OR zoomed in >= 12
+  // Draw city sight pins when a specific day with sights is selected OR zoomed in >= 12
   useEffect(() => {
     const sightLayer = sightLayerRef.current
     if (!sightLayer || !mapData) return
@@ -347,6 +387,11 @@ export function TripRouteMap({
         </div>`,
         { direction: 'top', offset: [0, -8], className: 'roam-leaflet-tooltip' }
       )
+      if (wp.dayNumbers && wp.dayNumbers.length > 0) {
+        marker.on('click', () => {
+          onMapPickDayRef.current(wp.dayNumbers![0])
+        })
+      }
       marker.addTo(sightLayer)
     })
   }, [mapData, selectedDay, zoomLevel])
@@ -354,7 +399,7 @@ export function TripRouteMap({
   if (!mapData) return null
 
   const handleResetView = () => {
-    onSelectDay(null)
+    onResetOverview()
     const map = mapRef.current
     if (!map) return
     const coords = mapData.waypoints
@@ -366,91 +411,54 @@ export function TripRouteMap({
   }
 
   return (
-    <section
-      id="trip-route-map"
-      className="card-editorial scroll-mt-24 overflow-hidden rounded-2xl"
+    <div
+      ref={wrapperRef}
+      className={`relative h-full w-full overflow-hidden rounded-2xl border border-[#E5DFD3] bg-[#EFEAE0] shadow-sm ${className}`}
     >
-      {/* Top Bar: Title + Day Filter Pills */}
-      <div className="border-b border-[#EAE3D7] px-5 py-4 sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Compass className="h-4 w-4 text-[#C65B3B]" />
-            <h2 className="font-serif-editorial text-lg font-bold text-[#1E1B18]">
-              行程互动地图与交通住宿指示
-            </h2>
-          </div>
-          <span className="text-[11px] text-[#8E8579]">
-            滚轮或点击按钮可缩放拖动 · 放大城市可查看老城景点坐标
+      <div ref={containerRef} className="roam-leaflet-map z-0 h-full w-full" />
+
+      {/* Floating top-left synced status badge */}
+      <div className="pointer-events-none absolute left-3.5 top-3.5 z-[450] inline-flex items-center gap-1.5 rounded-full border border-[#E5DFD3] bg-[#FBF9F4]/92 px-3 py-1.5 text-xs font-medium text-[#1E1B18] shadow-sm backdrop-blur-sm">
+        <Compass className="h-3.5 w-3.5 text-[#C65B3B]" />
+        {activeDayObj ? (
+          <span className="tabular-nums">
+            Day {String(activeDayObj.day).padStart(2, '0')} · {activeDayObj.date}
           </span>
-        </div>
-
-        <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => onSelectDay(null)}
-            className={`rounded-full px-3 py-1 text-xs font-medium transition ${
-              selectedDay === null
-                ? 'bg-[#1E1B18] text-[#F6F3EC]'
-                : 'border border-[#E5DFD3] bg-[#F6F3EC] text-[#6E665C] hover:text-[#1E1B18]'
-            }`}
-          >
-            全景路线
-          </button>
-          {trip.days.map((d) => {
-            const isSelected = selectedDay === d.day
-            return (
-              <button
-                key={d.day}
-                type="button"
-                onClick={() => onSelectDay(isSelected ? null : d.day)}
-                className={`tabular-nums rounded-full px-2.5 py-1 text-xs font-medium transition ${
-                  isSelected
-                    ? 'bg-[#C65B3B] text-white'
-                    : 'border border-[#E5DFD3] bg-[#F6F3EC] text-[#6E665C] hover:text-[#1E1B18]'
-                }`}
-              >
-                Day {String(d.day).padStart(2, '0')}
-              </button>
-            )
-          })}
-        </div>
+        ) : (
+          <span>全景路线</span>
+        )}
       </div>
 
-      {/* Interactive Zoomable Map Canvas */}
-      <div className="relative h-[380px] w-full sm:h-[440px]">
-        <div ref={containerRef} className="roam-leaflet-map h-full w-full z-0" />
-
-        {/* Custom Warm Paper Zoom & Reset Controls */}
-        <div className="absolute right-3.5 top-3.5 z-[450] flex flex-col gap-1.5">
-          <button
-            type="button"
-            onClick={() => mapRef.current?.zoomIn()}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DFD3] bg-[#FBF9F4]/95 text-[#1E1B18] shadow-sm transition hover:bg-white"
-            title="放大"
-            aria-label="放大地图"
-          >
-            <Plus className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => mapRef.current?.zoomOut()}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DFD3] bg-[#FBF9F4]/95 text-[#1E1B18] shadow-sm transition hover:bg-white"
-            title="缩小"
-            aria-label="缩小地图"
-          >
-            <Minus className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={handleResetView}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DFD3] bg-[#FBF9F4]/95 text-[#C65B3B] shadow-sm transition hover:bg-white"
-            title="回到全景"
-            aria-label="回到全景路线"
-          >
-            <Maximize2 className="h-3.5 w-3.5" />
-          </button>
-        </div>
+      {/* Floating top-right zoom & reset controls */}
+      <div className="absolute right-3.5 top-3.5 z-[450] flex flex-col gap-1.5">
+        <button
+          type="button"
+          onClick={() => mapRef.current?.zoomIn()}
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DFD3] bg-[#FBF9F4]/95 text-[#1E1B18] shadow-sm transition hover:bg-white"
+          title="放大"
+          aria-label="放大地图"
+        >
+          <Plus className="h-4 w-4" />
+        </button>
+        <button
+          type="button"
+          onClick={() => mapRef.current?.zoomOut()}
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DFD3] bg-[#FBF9F4]/95 text-[#1E1B18] shadow-sm transition hover:bg-white"
+          title="缩小"
+          aria-label="缩小地图"
+        >
+          <Minus className="h-4 w-4" />
+        </button>
+        <button
+          type="button"
+          onClick={handleResetView}
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DFD3] bg-[#FBF9F4]/95 text-[#C65B3B] shadow-sm transition hover:bg-white"
+          title="回到全景"
+          aria-label="回到全景路线"
+        >
+          <Maximize2 className="h-3.5 w-3.5" />
+        </button>
       </div>
-    </section>
+    </div>
   )
 }
