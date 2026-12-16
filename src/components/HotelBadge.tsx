@@ -1,0 +1,138 @@
+import { BedDouble } from 'lucide-react'
+
+type HotelBrand =
+  | 'intercontinental'
+  | 'holiday_inn'
+  | 'marriott'
+  | 'hilton'
+  | 'hyatt'
+  | 'ritz'
+  | 'four_seasons'
+  | 'shangri_la'
+  | 'default'
+
+export function detectHotelBrand(name: string): HotelBrand {
+  const lower = name.toLowerCase()
+  if (lower.includes('洲际') || lower.includes('intercontinental')) return 'intercontinental'
+  if (lower.includes('假日') || lower.includes('holiday inn')) return 'holiday_inn'
+  if (lower.includes('丽思') || lower.includes('ritz')) return 'ritz'
+  if (lower.includes('万豪') || lower.includes('marriott')) return 'marriott'
+  if (lower.includes('希尔顿') || lower.includes('hilton')) return 'hilton'
+  if (lower.includes('凯悦') || lower.includes('君悦') || lower.includes('柏悦') || lower.includes('hyatt')) return 'hyatt'
+  if (lower.includes('四季') || lower.includes('four seasons')) return 'four_seasons'
+  if (lower.includes('香格里拉') || lower.includes('shangri')) return 'shangri_la'
+  return 'default'
+}
+
+function HotelBrandIcon({ brand }: { brand: HotelBrand }) {
+  if (brand === 'intercontinental') {
+    return (
+      <svg
+        viewBox="0 0 20 20"
+        className="h-[18px] w-[18px] shrink-0"
+        aria-hidden="true"
+      >
+        <circle cx="10" cy="10" r="9.5" fill="#231F1B" />
+        <circle
+          cx="10"
+          cy="10"
+          r="7.4"
+          fill="none"
+          stroke="#C9A462"
+          strokeWidth="1.05"
+        />
+        <path
+          d="M7.6 6.2 H12.4 M10 6.2 V13.8 M7.6 13.8 H12.4"
+          stroke="#C9A462"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+      </svg>
+    )
+  }
+
+  if (brand === 'holiday_inn') {
+    return (
+      <svg
+        viewBox="0 0 20 20"
+        className="h-[18px] w-[18px] shrink-0"
+        aria-hidden="true"
+      >
+        <rect x="0.5" y="0.5" width="19" height="19" rx="4.5" fill="#2E7D47" />
+        <path
+          d="M6.3 5.2 V14.8 M13.7 5.2 V14.8 M6.3 10.1 Q10 8.9 13.7 10.1"
+          fill="none"
+          stroke="#FFFFFF"
+          strokeWidth="1.85"
+          strokeLinecap="round"
+        />
+      </svg>
+    )
+  }
+
+  if (brand === 'marriott') {
+    return (
+      <svg viewBox="0 0 20 20" className="h-[18px] w-[18px] shrink-0" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="19" height="19" rx="4.5" fill="#9E2A2B" />
+        <path
+          d="M5.2 14.2 V6.2 L10 11.4 L14.8 6.2 V14.2"
+          fill="none"
+          stroke="#FFFFFF"
+          strokeWidth="1.65"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    )
+  }
+
+  if (brand === 'hilton') {
+    return (
+      <svg viewBox="0 0 20 20" className="h-[18px] w-[18px] shrink-0" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="19" height="19" rx="4.5" fill="#183F73" />
+        <path
+          d="M6.4 5.5 V14.5 M13.6 5.5 V14.5 M6.4 10 H13.6"
+          stroke="#FFFFFF"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+        />
+      </svg>
+    )
+  }
+
+  if (brand === 'hyatt') {
+    return (
+      <svg viewBox="0 0 20 20" className="h-[18px] w-[18px] shrink-0" aria-hidden="true">
+        <circle cx="10" cy="10" r="9.5" fill="#3D342F" />
+        <path
+          d="M6.5 5.8 V14.2 M13.5 5.8 V14.2 M6.5 10 H13.5"
+          stroke="#F3EAE0"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+      </svg>
+    )
+  }
+
+  if (brand === 'ritz' || brand === 'four_seasons' || brand === 'shangri_la') {
+    return (
+      <svg viewBox="0 0 20 20" className="h-[18px] w-[18px] shrink-0" aria-hidden="true">
+        <circle cx="10" cy="10" r="9.5" fill="#1F2B38" />
+        <circle cx="10" cy="10" r="6.8" fill="none" stroke="#D4B475" strokeWidth="1" />
+        <circle cx="10" cy="10" r="2.2" fill="#D4B475" />
+      </svg>
+    )
+  }
+
+  return <BedDouble className="h-3.5 w-3.5 shrink-0 text-[#1E1B18]" />
+}
+
+export function HotelBadge({ name }: { name: string }) {
+  const brand = detectHotelBrand(name)
+  return (
+    <span className="inline-flex items-center gap-1.5 font-medium text-[#2C2722]">
+      <HotelBrandIcon brand={brand} />
+      <span>{name}</span>
+    </span>
+  )
+}

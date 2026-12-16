@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft,
-  BedDouble,
   Bus,
   Calendar,
   ChevronLeft,
@@ -10,6 +9,7 @@ import {
 } from 'lucide-react'
 import { COUNTRY_BY_CODE } from '../data/countries'
 import type { TravelTrip } from '../types/travel'
+import { HotelBadge } from './HotelBadge'
 import type { LightboxInput } from './PhotoLightbox'
 import { TripRouteMap } from './TripRouteMap'
 
@@ -323,12 +323,7 @@ export function TripDetailView({
                           <span>{day.transport}</span>
                         </span>
                       )}
-                      {day.hotel && (
-                        <span className="inline-flex items-center gap-1.5">
-                          <BedDouble className="h-3.5 w-3.5 text-[#1E1B18]" />
-                          <span>住宿：{day.hotel}</span>
-                        </span>
-                      )}
+                      {day.hotel && <HotelBadge name={day.hotel} />}
                     </div>
                   )}
                 </div>

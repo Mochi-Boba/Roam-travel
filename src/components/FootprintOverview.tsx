@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, BedDouble, Bus, TrainFront } from 'lucide-react'
+import { ArrowRight, Bus, TrainFront } from 'lucide-react'
 import { COUNTRY_BY_CODE } from '../data/countries'
 import type { CountryInfo, TravelTrip } from '../types/travel'
 import type { TravelStats } from '../utils/travelStats'
+import { HotelBadge } from './HotelBadge'
 import type { LightboxInput } from './PhotoLightbox'
 import { WorldMapCard } from './WorldMapCard'
 
@@ -216,12 +217,7 @@ export function FootprintOverview({
                           <span>{selectedDay.transport}</span>
                         </span>
                       )}
-                      {selectedDay.hotel && (
-                        <span className="inline-flex items-center gap-1.5">
-                          <BedDouble className="h-3.5 w-3.5 text-[#1E1B18]" />
-                          <span>住宿：{selectedDay.hotel}</span>
-                        </span>
-                      )}
+                      {selectedDay.hotel && <HotelBadge name={selectedDay.hotel} />}
                     </div>
                   )}
 
