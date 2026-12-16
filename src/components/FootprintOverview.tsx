@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ArrowRight, Calendar, X } from 'lucide-react'
+import { Calendar, X } from 'lucide-react'
 import { CONTINENTS, COUNTRY_BY_CODE } from '../data/countries'
 import type { ContinentId, CountryInfo, TravelTrip } from '../types/travel'
 import { getThumbSrc } from '../utils/imageUrl'
@@ -253,31 +253,21 @@ export function FootprintOverview({
                     </div>
                   </div>
 
-                  <div className="flex flex-1 flex-col justify-between p-5">
-                    <div>
-                      <div className="flex items-center gap-1.5 tabular-nums text-[11px] text-[#8E8579]">
-                        <Calendar className="h-3 w-3" />
-                        <span>
-                          {trip.startDate} — {trip.endDate}
-                        </span>
-                      </div>
-                      <h3 className="mt-1.5 font-serif-editorial text-xl font-bold text-[#1E1B18] transition group-hover:text-[#C65B3B]">
-                        {trip.title}
-                      </h3>
-                      {trip.summary && (
-                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#6E665C]">
-                          {trip.summary}
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="mt-5 flex items-center justify-between border-t border-[#EAE3D7] pt-3.5 text-xs font-medium text-[#6E665C]">
-                      <span className="tabular-nums">共记录 {trip.days.length} 天行程</span>
-                      <span className="inline-flex items-center gap-1 text-[#C65B3B]">
-                        阅读游记
-                        <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+                  <div className="p-5">
+                    <div className="flex items-center gap-1.5 tabular-nums text-[11px] text-[#8E8579]">
+                      <Calendar className="h-3 w-3" />
+                      <span>
+                        {trip.startDate} — {trip.endDate}
                       </span>
                     </div>
+                    <h3 className="mt-1.5 font-serif-editorial text-xl font-bold text-[#1E1B18] transition group-hover:text-[#C65B3B]">
+                      {trip.title}
+                    </h3>
+                    {trip.summary && (
+                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#6E665C]">
+                        {trip.summary}
+                      </p>
+                    )}
                   </div>
                 </button>
               )
