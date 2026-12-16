@@ -199,7 +199,10 @@ export function TripDetailView({
                     className={`mt-6 grid gap-4 ${
                       photoCount === 1
                         ? 'grid-cols-1'
-                        : 'grid-cols-1 sm:grid-cols-2'
+                        : photoCount === 3 &&
+                            (day.photos[0]?.aspect ?? 'landscape') !== 'landscape'
+                          ? 'grid-cols-1 sm:grid-cols-3'
+                          : 'grid-cols-1 sm:grid-cols-2'
                     }`}
                   >
                     {day.photos.map((photo, idx) => {
