@@ -124,7 +124,7 @@ export function TripDetailView({
           className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#1E1B18] px-4 py-2 text-xs font-medium text-[#F6F3EC]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          返回旅程列表
+          返回足迹
         </button>
       </div>
     )
@@ -155,7 +155,7 @@ export function TripDetailView({
         className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6E665C] transition hover:text-[#1E1B18]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
-        <span>返回旅程档案</span>
+        <span>返回足迹</span>
       </button>
 
       {/* Compact Editorial Hero Banner */}

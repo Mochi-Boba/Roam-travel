@@ -5,20 +5,17 @@ import { MomentsGalleryView } from './components/MomentsGalleryView'
 import { Navbar, type NavRoute } from './components/Navbar'
 import { PhotoLightbox, type LightboxInput } from './components/PhotoLightbox'
 import { TripDetailView } from './components/TripDetailView'
-import { TripsArchiveView } from './components/TripsArchiveView'
 import { SITE_CONFIG } from './content/site'
 import { ALL_TRIPS } from './content/trips'
 import { computeTravelStats } from './utils/travelStats'
 
 type AppRoute =
   | { view: 'footprint' }
-  | { view: 'trips' }
   | { view: 'trip'; tripId: string }
   | { view: 'moments' }
 
 function parseHashRoute(hash: string): AppRoute {
   const clean = hash.replace(/^#/, '') || '/'
-  if (clean === '/trips') return { view: 'trips' }
   if (clean === '/moments') return { view: 'moments' }
   if (clean.startsWith('/trip/')) {
     return { view: 'trip', tripId: decodeURIComponent(clean.slice('/trip/'.length)) }
@@ -47,9 +44,7 @@ export function App() {
   )
 
   const navigate = (hash: string) => {
-    if (hash !== '#/trips') {
-      setCountryFilter(null)
-    }
+    setCountryFilter(null)
     if (window.location.hash !== hash) {
       window.location.hash = hash
     } else {
@@ -58,12 +53,7 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  const activeNav: NavRoute =
-    route.view === 'moments'
-      ? 'moments'
-      : route.view === 'trips' || route.view === 'trip'
-        ? 'trips'
-        : 'footprint'
+  const activeNav: NavRoute = route.view === 'moments' ? 'moments' : 'footprint'
 
   const currentTrip =
     route.view === 'trip'
@@ -82,6 +72,9 @@ export function App() {
           <FootprintOverview
             stats={stats}
             trips={ALL_TRIPS}
+            years={stats.years}
+            countryFilter={countryFilter}
+            onClearCountryFilter={() => setCountryFilter(null)}
             onOpenTrip={(tripId) => navigate(`#/trip/${encodeURIComponent(tripId)}`)}
             onOpenTripsForCountry={(country) => {
               const relatedTrips = stats.tripsByCountry.get(country.code) ?? []
@@ -89,27 +82,18 @@ export function App() {
                 navigate(`#/trip/${encodeURIComponent(relatedTrips[0].id)}`)
               } else {
                 setCountryFilter(country.code)
-                navigate('#/trips')
+                document
+                  .getElementById('trips-section')
+                  ?.scrollIntoView({ behavior: 'smooth' })
               }
             }}
-            onOpenLightbox={setLightboxInput}
-          />
-        )}
-
-        {route.view === 'trips' && (
-          <TripsArchiveView
-            trips={ALL_TRIPS}
-            years={stats.years}
-            initialCountryCode={countryFilter}
-            onClearCountryFilter={() => setCountryFilter(null)}
-            onOpenTrip={(tripId) => navigate(`#/trip/${encodeURIComponent(tripId)}`)}
           />
         )}
 
         {route.view === 'trip' && (
           <TripDetailView
             trip={currentTrip}
-            onBack={() => navigate('#/trips')}
+            onBack={() => navigate('#/')}
             onOpenLightbox={setLightboxInput}
           />
         )}

@@ -1,39 +1,66 @@
-import { useEffect, useState } from 'react'
-import { ArrowRight, Bus, TrainFront } from 'lucide-react'
-import { COUNTRY_BY_CODE } from '../data/countries'
-import type { CountryInfo, TravelTrip } from '../types/travel'
+import { useMemo, useState } from 'react'
+import { ArrowRight, Calendar, X } from 'lucide-react'
+import { CONTINENTS, COUNTRY_BY_CODE } from '../data/countries'
+import type { ContinentId, CountryInfo, TravelTrip } from '../types/travel'
 import type { TravelStats } from '../utils/travelStats'
-import { HotelBadge } from './HotelBadge'
-import type { LightboxInput } from './PhotoLightbox'
 import { WorldMapCard } from './WorldMapCard'
 
 interface FootprintOverviewProps {
   stats: TravelStats
   trips: TravelTrip[]
+  years: string[]
+  countryFilter?: string | null
+  onClearCountryFilter: () => void
   onOpenTrip: (tripId: string) => void
   onOpenTripsForCountry: (country: CountryInfo) => void
-  onOpenLightbox: (input: LightboxInput) => void
 }
 
 export function FootprintOverview({
   stats,
   trips,
+  years,
+  countryFilter,
+  onClearCountryFilter,
   onOpenTrip,
   onOpenTripsForCountry,
-  onOpenLightbox,
 }: FootprintOverviewProps) {
-  const [selectedTripId, setSelectedTripId] = useState<string>(trips[0]?.id ?? '')
-  const [selectedDayIndex, setSelectedDayIndex] = useState<number>(0)
+  const [selectedYear, setSelectedYear] = useState<string>('ALL')
+  const [selectedContinent, setSelectedContinent] = useState<ContinentId | 'ALL'>('ALL')
 
-  const selectedTrip =
-    trips.find((t) => t.id === selectedTripId) ?? trips[0] ?? null
+  const availableContinents = useMemo(() => {
+    const ids = new Set<ContinentId>()
+    for (const trip of trips) {
+      for (const code of trip.countryCodes) {
+        const cont = COUNTRY_BY_CODE[code]?.continent
+        if (cont) ids.add(cont)
+      }
+    }
+    return CONTINENTS.filter((c) => ids.has(c.id))
+  }, [trips])
 
-  useEffect(() => {
-    setSelectedDayIndex(0)
-  }, [selectedTrip?.id])
+  const filteredTrips = useMemo(() => {
+    return trips.filter((trip) => {
+      if (countryFilter && !trip.countryCodes.includes(countryFilter)) {
+        return false
+      }
+      if (selectedYear !== 'ALL' && !trip.startDate.startsWith(selectedYear)) {
+        return false
+      }
+      if (selectedContinent !== 'ALL') {
+        const matchesContinent = trip.countryCodes.some(
+          (code) => COUNTRY_BY_CODE[code]?.continent === selectedContinent
+        )
+        if (!matchesContinent) return false
+      }
+      return true
+    })
+  }, [trips, countryFilter, selectedYear, selectedContinent])
 
-  const selectedDay =
-    selectedTrip?.days[selectedDayIndex] ?? selectedTrip?.days[0] ?? null
+  const activeCountryName = countryFilter
+    ? COUNTRY_BY_CODE[countryFilter]?.nameZh ?? countryFilter
+    : null
+
+  const showFilterPills = years.length > 1 || availableContinents.length > 1
 
   return (
     <div className="mx-auto max-w-[1240px] px-5 pb-20 pt-7 sm:px-8 sm:pt-9">
@@ -106,13 +133,103 @@ export function FootprintOverview({
         </div>
       </section>
 
-      {/* Lower Split Showcase: Left Trip Cards + Right Interactive Day-by-Day Preview */}
-      {selectedTrip && (
-        <section className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {/* Left Column: Full-bleed Atmospheric Trip Cards */}
-          <div className="flex flex-col gap-4 lg:col-span-4">
-            {trips.slice(0, 3).map((trip) => {
-              const isSelected = trip.id === selectedTrip.id
+      {/* Unified Trips Grid */}
+      <section id="trips-section" className="mt-8">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5DFD3] pb-4">
+          <div>
+            <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#6E665C]">
+              Travel Archive
+            </div>
+            <h2 className="mt-1 font-serif-editorial text-2xl font-bold text-[#1E1B18]">
+              历年旅程
+            </h2>
+          </div>
+
+          {(activeCountryName || showFilterPills) && (
+            <div className="flex flex-wrap items-center gap-2">
+              {activeCountryName && (
+                <button
+                  type="button"
+                  onClick={onClearCountryFilter}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#C65B3B] px-3.5 py-1 text-xs font-medium text-white transition hover:bg-[#B04C2E]"
+                >
+                  <span>目的地：{activeCountryName}</span>
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+
+              {showFilterPills && (
+                <>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedYear('ALL')}
+                      className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
+                        selectedYear === 'ALL'
+                          ? 'bg-[#1E1B18] text-[#F6F3EC]'
+                          : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
+                      }`}
+                    >
+                      全部年份
+                    </button>
+                    {years.map((year) => (
+                      <button
+                        key={year}
+                        type="button"
+                        onClick={() => setSelectedYear(year)}
+                        className={`tabular-nums rounded-full px-3.5 py-1 text-xs font-medium transition ${
+                          selectedYear === year
+                            ? 'bg-[#1E1B18] text-[#F6F3EC]'
+                            : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
+                        }`}
+                      >
+                        {year}
+                      </button>
+                    ))}
+                  </div>
+
+                  <span className="hidden text-[#D6CFC2] sm:inline">|</span>
+
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedContinent('ALL')}
+                      className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
+                        selectedContinent === 'ALL'
+                          ? 'bg-[#C65B3B] text-white'
+                          : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
+                      }`}
+                    >
+                      全部大洲
+                    </button>
+                    {availableContinents.map((c) => (
+                      <button
+                        key={c.id}
+                        type="button"
+                        onClick={() => setSelectedContinent(c.id)}
+                        className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
+                          selectedContinent === c.id
+                            ? 'bg-[#C65B3B] text-white'
+                            : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
+                        }`}
+                      >
+                        {c.nameZh}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+        </div>
+
+        {filteredTrips.length === 0 ? (
+          <div className="mt-6 rounded-2xl border border-dashed border-[#D8D0C2] bg-[#FBF9F4]/60 px-6 py-12 text-center text-sm text-[#6E665C]">
+            当前筛选条件下暂无对应的旅程记录。
+          </div>
+        ) : (
+          <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {filteredTrips.map((trip) => {
               const countriesText = trip.countryCodes
                 .map((c) => COUNTRY_BY_CODE[c]?.nameZh ?? c)
                 .join(' · ')
@@ -121,177 +238,56 @@ export function FootprintOverview({
                 <button
                   key={trip.id}
                   type="button"
-                  onClick={() => setSelectedTripId(trip.id)}
-                  className={`group relative w-full overflow-hidden rounded-2xl text-left transition duration-300 ${
-                    trips.length === 1 ? 'h-56' : 'h-44'
-                  } ${
-                    isSelected
-                      ? 'ring-2 ring-[#C65B3B] ring-offset-2 ring-offset-[#F6F3EC]'
-                      : 'border border-[#E5DFD3] opacity-90 hover:opacity-100'
-                  }`}
+                  onClick={() => onOpenTrip(trip.id)}
+                  className="card-editorial group flex flex-col overflow-hidden rounded-2xl text-left transition duration-300 hover:-translate-y-0.5 hover:border-[#C65B3B]/45"
                 >
-                  <img
-                    src={trip.cover}
-                    alt={trip.title}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
-
-                  <div className="absolute left-4 top-3.5 rounded-full bg-black/40 px-2.5 py-0.5 text-[11px] font-medium text-white/90 backdrop-blur-sm">
-                    {trip.seasonLabel} · {trip.daysCount}天
+                  <div className="relative h-52 w-full overflow-hidden bg-[#EAE3D7]">
+                    <img
+                      src={trip.cover}
+                      alt={trip.title}
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+                    <div className="absolute left-4 top-4 rounded-full bg-black/45 px-2.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm">
+                      {trip.seasonLabel} · {trip.daysCount} 天
+                    </div>
+                    <div className="absolute inset-x-4 bottom-3.5 text-xs font-medium text-white/90">
+                      {countriesText}
+                    </div>
                   </div>
 
-                  <div className="absolute inset-x-0 bottom-0 p-4">
-                    <div className="text-[11px] text-white/80">{countriesText}</div>
-                    <h3 className="mt-0.5 font-serif-editorial text-lg font-bold text-white">
-                      {trip.title}
-                    </h3>
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <div className="flex items-center gap-1.5 tabular-nums text-[11px] text-[#8E8579]">
+                        <Calendar className="h-3 w-3" />
+                        <span>
+                          {trip.startDate} — {trip.endDate}
+                        </span>
+                      </div>
+                      <h3 className="mt-1.5 font-serif-editorial text-xl font-bold text-[#1E1B18] transition group-hover:text-[#C65B3B]">
+                        {trip.title}
+                      </h3>
+                      {trip.summary && (
+                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#6E665C]">
+                          {trip.summary}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="mt-5 flex items-center justify-between border-t border-[#EAE3D7] pt-3.5 text-xs font-medium text-[#6E665C]">
+                      <span className="tabular-nums">共记录 {trip.days.length} 天行程</span>
+                      <span className="inline-flex items-center gap-1 text-[#C65B3B]">
+                        阅读游记
+                        <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+                      </span>
+                    </div>
                   </div>
                 </button>
               )
             })}
           </div>
-
-          {/* Right Column: Day-by-Day Editorial Preview Panel */}
-          <div className="card-editorial flex flex-col justify-between rounded-2xl p-6 sm:p-8 lg:col-span-8">
-            <div>
-              {/* Trip header & quick Day switcher */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EAE3D7] pb-4">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {selectedTrip.days.map((d, idx) => (
-                    <button
-                      key={d.day}
-                      type="button"
-                      onClick={() => setSelectedDayIndex(idx)}
-                      className={`tabular-nums rounded-full px-3 py-1 text-xs font-medium transition ${
-                        idx === selectedDayIndex
-                          ? 'bg-[#C65B3B] text-white'
-                          : 'bg-[#EFEAE0] text-[#6E665C] hover:bg-[#E5DFD3] hover:text-[#1E1B18]'
-                      }`}
-                    >
-                      Day {String(d.day).padStart(2, '0')}
-                    </button>
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => onOpenTrip(selectedTrip.id)}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#C65B3B] transition hover:text-[#B04C2E]"
-                >
-                  <span>查看互动地图与完整游记</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-
-              {selectedDay && (
-                <div className="mt-5">
-                  <div className="tabular-nums text-xs font-medium text-[#8E8579]">
-                    {selectedTrip.title} · {selectedDay.date}
-                  </div>
-
-                  <h2 className="mt-1.5 font-serif-editorial text-2xl font-bold text-[#1E1B18] sm:text-[26px]">
-                    Day {String(selectedDay.day).padStart(2, '0')} · {selectedDay.title}
-                  </h2>
-
-                  {(selectedDay.transport || selectedDay.hotel) && (
-                    <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6E665C]">
-                      {selectedDay.transport && (
-                        <span className="inline-flex items-center gap-1.5">
-                          {selectedDay.transport.includes('火车') ? (
-                            <TrainFront className="h-3.5 w-3.5 text-[#2B5B7D]" />
-                          ) : (
-                            <Bus className="h-3.5 w-3.5 text-[#C65B3B]" />
-                          )}
-                          <span>{selectedDay.transport}</span>
-                        </span>
-                      )}
-                      {selectedDay.hotel && <HotelBadge name={selectedDay.hotel} />}
-                    </div>
-                  )}
-
-                  {/* Journal reflection note */}
-                  <p className="mt-4 whitespace-pre-line text-sm leading-7 text-[#3A3530]">
-                    {selectedDay.note}
-                  </p>
-
-                  {/* Photos strip */}
-                  {selectedDay.photos.length > 0 && (
-                    <div className="mt-6">
-                      <div
-                        className={`grid gap-4 ${
-                          selectedDay.photos.length === 1
-                            ? 'grid-cols-1'
-                            : 'grid-cols-1 sm:grid-cols-2'
-                        }`}
-                      >
-                        {selectedDay.photos.slice(0, 2).map((photo, idx) => {
-                          const aspect = photo.aspect ?? 'landscape'
-                          const aspectClass =
-                            aspect === 'portrait'
-                              ? 'aspect-[3/4]'
-                              : aspect === 'square'
-                                ? 'aspect-square'
-                                : 'aspect-[4/3]'
-                          const singleWidthClass =
-                            selectedDay.photos.length === 1 && aspect === 'portrait'
-                              ? 'max-w-sm'
-                              : selectedDay.photos.length === 1 && aspect === 'square'
-                                ? 'max-w-md'
-                                : ''
-
-                          return (
-                            <figure key={idx} className={`group ${singleWidthClass}`}>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  onOpenLightbox({
-                                    photos: selectedDay.photos.map((p) => ({
-                                      src: p.src,
-                                      caption: p.caption || selectedDay.title,
-                                      location: p.location || selectedDay.stops?.[0] || '',
-                                      date: selectedDay.date,
-                                      tripId: selectedTrip.id,
-                                      tripTitle: selectedTrip.title,
-                                    })),
-                                    initialIndex: idx,
-                                  })
-                                }
-                                className="block w-full overflow-hidden rounded-xl border border-[#E5DFD3] bg-[#EAE3D7]"
-                              >
-                                <img
-                                  src={photo.src}
-                                  alt={photo.caption || selectedDay.title}
-                                  className={`w-full object-cover transition duration-500 group-hover:scale-[1.03] ${aspectClass}`}
-                                />
-                              </button>
-                              {photo.caption && (
-                                <figcaption className="mt-2 text-xs text-[#6E665C]">
-                                  {photo.caption}
-                                </figcaption>
-                              )}
-                            </figure>
-                          )
-                        })}
-                      </div>
-
-                      {selectedDay.photos.length > 2 && (
-                        <button
-                          type="button"
-                          onClick={() => onOpenTrip(selectedTrip.id)}
-                          className="mt-3 text-xs font-medium text-[#C65B3B] transition hover:text-[#B04C2E]"
-                        >
-                          当天共 {selectedDay.photos.length} 张精选照片，点击进入完整游记查看全部 →
-                        </button>
-                      )}
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
-      )}
+        )}
+      </section>
     </div>
   )
 }

@@ -1,6 +1,6 @@
 import { BrandMark } from './BrandMark'
 
-export type NavRoute = 'footprint' | 'trips' | 'moments'
+export type NavRoute = 'footprint' | 'moments'
 
 interface NavbarProps {
   activeNav: NavRoute
@@ -9,7 +9,6 @@ interface NavbarProps {
 
 const NAV_ITEMS: Array<{ id: NavRoute; label: string; hash: string }> = [
   { id: 'footprint', label: '足迹', hash: '#/' },
-  { id: 'trips', label: '旅程', hash: '#/trips' },
   { id: 'moments', label: '瞬间', hash: '#/moments' },
 ]
 
