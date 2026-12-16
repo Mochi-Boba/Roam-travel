@@ -6,6 +6,15 @@ import type { MomentPhotoItem } from '../utils/travelStats'
 import type { LightboxInput } from './PhotoLightbox'
 import { SmartImage } from './SmartImage'
 
+function shufflePhotos(items: MomentPhotoItem[]): MomentPhotoItem[] {
+  const copy = [...items]
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[copy[i], copy[j]] = [copy[j], copy[i]]
+  }
+  return copy
+}
+
 interface MomentsGalleryViewProps {
   photos: MomentPhotoItem[]
   years: string[]
@@ -20,6 +29,8 @@ export function MomentsGalleryView({
   const [selectedYear, setSelectedYear] = useState<string>('ALL')
   const [selectedCountry, setSelectedCountry] = useState<string>('ALL')
 
+  const shuffledPhotos = useMemo(() => shufflePhotos(photos), [photos])
+
   const availableCountries = useMemo(() => {
     const codes = new Set<string>()
     for (const p of photos) {
@@ -31,14 +42,14 @@ export function MomentsGalleryView({
   }, [photos])
 
   const filteredPhotos = useMemo(() => {
-    return photos.filter((p) => {
+    return shuffledPhotos.filter((p) => {
       if (selectedYear !== 'ALL' && p.year !== selectedYear) return false
       if (selectedCountry !== 'ALL' && !p.countryCodes.includes(selectedCountry)) {
         return false
       }
       return true
     })
-  }, [photos, selectedYear, selectedCountry])
+  }, [shuffledPhotos, selectedYear, selectedCountry])
 
   return (
     <div className="mx-auto max-w-[1240px] px-5 pb-20 pt-9 sm:px-8">
