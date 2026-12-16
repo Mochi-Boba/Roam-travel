@@ -2,11 +2,11 @@ import type { TravelTrip } from '../../types/travel'
 
 export const trip2024AustriaHungary: TravelTrip = {
   id: '2024-austria-hungary',
-  title: '中欧冬日跨年：奥匈斯湖山 10 日',
+  title: '中欧冬日跨年：奥匈斯湖山 9 日',
   seasonLabel: '2024 冬 · 跨年',
   startDate: '2024-12-28',
-  endDate: '2025-01-06',
-  daysCount: 10,
+  endDate: '2025-01-05',
+  daysCount: 9,
   countryCodes: ['AT', 'HU', 'SI', 'SK', 'DE'],
   routeSummary: [
     '布达佩斯',
@@ -21,7 +21,7 @@ export const trip2024AustriaHungary: TravelTrip = {
   cover: './photos/2024-austria-hungary/day04-01-bled-panorama.jpg',
   heroCover: './photos/2024-austria-hungary/cover-hero.jpg',
   summary:
-    '年末从布达佩斯出发，十天里经由布拉迪斯拉发走进维也纳老城、斯洛文尼亚的卢布尔雅那与布莱德湖、萨尔茨堡及奥德交界的雪山湖区，最后乘火车重返维也纳看《歌剧魅影》、在布达佩斯的多瑙河漫步收尾。',
+    '年末从布达佩斯出发，九天里经由布拉迪斯拉发走进维也纳老城、斯洛文尼亚的卢布尔雅那与布莱德湖、萨尔茨堡及奥德交界的雪山湖区，最后乘火车重返维也纳看《歌剧魅影》、在布达佩斯的多瑙河漫步收尾。',
   mapData: {
     waypoints: [
       // Cities
