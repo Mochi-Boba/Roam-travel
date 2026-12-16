@@ -29,7 +29,7 @@ export const trip2025EgyptUae: TravelTrip = {
         name: '开罗',
         coords: [30.0444, 31.2357],
         kind: 'city',
-        subtitle: '吉萨金字塔 · 大埃及博物馆 · 宿 开罗城市之星洲际酒店',
+        subtitle: '吉萨金字塔 · 大埃及博物馆 · 宿 开罗城市之星假日酒店',
         dayNumbers: [1, 4, 5],
         labelPos: 'top',
         hasHotel: true,
@@ -105,10 +105,10 @@ export const trip2025EgyptUae: TravelTrip = {
       },
       {
         id: 'hotel-cairo-citystars',
-        name: '开罗城市之星洲际酒店',
+        name: '开罗城市之星假日酒店',
         coords: [30.0729, 31.3458],
         kind: 'hotel',
-        subtitle: 'Day 04 住宿（InterContinental Cairo Citystars）',
+        subtitle: 'Day 04 住宿（Holiday Inn Cairo - Citystars）',
         dayNumbers: [4, 5],
       },
       {
@@ -229,15 +229,6 @@ export const trip2025EgyptUae: TravelTrip = {
         labelPos: 'left',
       },
       {
-        id: 's-khalili',
-        name: '哈利利市场',
-        coords: [30.0477, 31.2623],
-        kind: 'sight',
-        subtitle: '老城铜灯小巷集市',
-        dayNumbers: [5],
-        labelPos: 'right',
-      },
-      {
         id: 's-qaitbay',
         name: '凯特贝城堡',
         coords: [31.214, 29.8856],
@@ -294,8 +285,8 @@ export const trip2025EgyptUae: TravelTrip = {
       {
         from: [24.0889, 32.8998],
         to: [25.6872, 32.6396],
-        mode: 'train',
-        label: '火车 · 阿斯旺 → 卢克索',
+        mode: 'bus',
+        label: '包车 · 阿斯旺 → 卢克索',
         day: 2,
       },
       {
@@ -388,13 +379,13 @@ export const trip2025EgyptUae: TravelTrip = {
       date: '2025.12.27',
       title: '阿斯旺包船游菲莱神庙，Feryal 花园看三角帆',
       stops: ['阿斯旺 · 菲莱神庙', 'Feryal Garden'],
-      transport: '包船游湖 · 火车（阿斯旺 → 卢克索）',
+      transport: '包船游湖 · 包车（阿斯旺 → 卢克索）',
       hotel: '卢克索阿拉坎伊塔贝酒店',
       mapFocusCoords: [
         [24.0255, 32.8842],
         [24.0889, 32.8998],
       ],
-      note: '阿斯旺的上午清澈得很彻底。包小船穿过湛蓝水湾登上菲莱岛，阳光把宏伟神庙塔门上的法老浮雕晒成暖金色，图拉真亭十四根立柱在蓝天碧水边格外利落；最惊喜的是神庙一侧的高大石窗框，正好框住外面波光粼粼的水面与慢悠悠驶过的游船。下午去 Feryal Garden 沿着尼罗河岸漫步，几十只白帆三角帆船在金光里交错滑过花岗岩礁石，傍晚再搭火车一路向北去往卢克索。',
+      note: '阿斯旺的上午清澈得很彻底。包小船穿过湛蓝水湾登上菲莱岛，阳光把宏伟神庙塔门上的法老浮雕晒成暖金色，图拉真亭十四根立柱在蓝天碧水边格外利落；最惊喜的是神庙一侧的高大石窗框，正好框住外面波光粼粼的水面与慢悠悠驶过的游船。下午去 Feryal Garden 沿着尼罗河岸漫步，几十只白帆三角帆船在金光里交错滑过花岗岩礁石，傍晚再包车一路向北去往卢克索。',
       photos: [
         {
           src: './photos/2025-egypt-uae/day02-01-nile-feluccas.jpg',
@@ -493,7 +484,7 @@ export const trip2025EgyptUae: TravelTrip = {
       title: '丹德拉哈托尔神庙惊艳天青穹顶，夜飞返开罗',
       stops: ['卢克索 · 丹德拉哈托尔神庙'],
       transport: '包车（卢克索 ⇄ 丹德拉） · 飞机（卢克索 → 开罗）',
-      hotel: '开罗城市之星洲际酒店',
+      hotel: '开罗城市之星假日酒店',
       mapFocusCoords: [
         [25.6872, 32.6396],
         [26.1422, 32.6703],
@@ -530,15 +521,14 @@ export const trip2025EgyptUae: TravelTrip = {
       day: 5,
       date: '2025.12.30',
       title: '吉萨三座金字塔、大埃及博物馆，夜晚前往亚历山大',
-      stops: ['开罗 · 吉萨金字塔', '大埃及博物馆', '哈利利市场'],
+      stops: ['开罗 · 吉萨金字塔', '大埃及博物馆'],
       transport: '包车（开罗 → 亚历山大）',
       hotel: '亚历山大幻境皇冠假日酒店',
       mapFocusCoords: [
         [29.9773, 31.1325],
         [29.9942, 31.1194],
-        [30.0477, 31.2623],
       ],
-      note: '早晨八点一过就进到吉萨高地，风把沙漠空气吹得微凉透亮：走到远端高坡回望，胡夫、哈夫拉与孟卡拉三座金字塔一字排开在沙漠尽头，狮身人面像就静静伏在前方的巨石旁。下午逛进大埃及博物馆，大厅玻璃采光把胡夫太阳船衬得像悬在半空；图坦卡蒙展厅更是压轴，流光溢彩的黄金面具、镶嵌珠宝的黄金王座与静守在木棺前的黑金阿努比斯一并看全。逛过哈利利集市后乘车前往地中海边的亚历山大。',
+      note: '早晨八点一过就进到吉萨高地，风把沙漠空气吹得微凉透亮：走到远端高坡回望，胡夫、哈夫拉与孟卡拉三座金字塔一字排开在沙漠尽头，狮身人面像就静静伏在前方的巨石旁。下午逛进大埃及博物馆，大厅玻璃采光把胡夫太阳船衬得像悬在半空；图坦卡蒙展厅更是压轴，流光溢彩的黄金面具、镶嵌珠宝的黄金王座与静守在木棺前的黑金阿努比斯一并看全。随后乘车前往地中海边的亚历山大。',
       photos: [
         {
           src: './photos/2025-egypt-uae/day05-01-giza-pyramids.jpg',
