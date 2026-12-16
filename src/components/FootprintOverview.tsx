@@ -62,8 +62,6 @@ export function FootprintOverview({
     ? COUNTRY_BY_CODE[countryFilter]?.nameZh ?? countryFilter
     : null
 
-  const showFilterPills = years.length > 1 || availableContinents.length > 1
-
   return (
     <div className="mx-auto max-w-[1240px] px-5 pb-20 pt-7 sm:px-8 sm:pt-9">
       {/* Upper 2-card Bento Grid: Stats + Continent Bars on Left, World Map on Right */}
@@ -147,82 +145,76 @@ export function FootprintOverview({
             </h2>
           </div>
 
-          {(activeCountryName || showFilterPills) && (
-            <div className="flex flex-wrap items-center gap-2">
-              {activeCountryName && (
+          <div className="flex flex-wrap items-center gap-2">
+            {activeCountryName && (
+              <button
+                type="button"
+                onClick={onClearCountryFilter}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#C65B3B] px-3.5 py-1 text-xs font-medium text-white transition hover:bg-[#B04C2E]"
+              >
+                <span>目的地：{activeCountryName}</span>
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setSelectedYear('ALL')}
+                className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
+                  selectedYear === 'ALL'
+                    ? 'bg-[#1E1B18] text-[#F6F3EC]'
+                    : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
+                }`}
+              >
+                全部年份
+              </button>
+              {years.map((year) => (
                 <button
+                  key={year}
                   type="button"
-                  onClick={onClearCountryFilter}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#C65B3B] px-3.5 py-1 text-xs font-medium text-white transition hover:bg-[#B04C2E]"
+                  onClick={() => setSelectedYear(year)}
+                  className={`tabular-nums rounded-full px-3.5 py-1 text-xs font-medium transition ${
+                    selectedYear === year
+                      ? 'bg-[#1E1B18] text-[#F6F3EC]'
+                      : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
+                  }`}
                 >
-                  <span>目的地：{activeCountryName}</span>
-                  <X className="h-3.5 w-3.5" />
+                  {year}
                 </button>
-              )}
-
-              {showFilterPills && (
-                <>
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedYear('ALL')}
-                      className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
-                        selectedYear === 'ALL'
-                          ? 'bg-[#1E1B18] text-[#F6F3EC]'
-                          : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
-                      }`}
-                    >
-                      全部年份
-                    </button>
-                    {years.map((year) => (
-                      <button
-                        key={year}
-                        type="button"
-                        onClick={() => setSelectedYear(year)}
-                        className={`tabular-nums rounded-full px-3.5 py-1 text-xs font-medium transition ${
-                          selectedYear === year
-                            ? 'bg-[#1E1B18] text-[#F6F3EC]'
-                            : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
-                        }`}
-                      >
-                        {year}
-                      </button>
-                    ))}
-                  </div>
-
-                  <span className="hidden text-[#D6CFC2] sm:inline">|</span>
-
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedContinent('ALL')}
-                      className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
-                        selectedContinent === 'ALL'
-                          ? 'bg-[#C65B3B] text-white'
-                          : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
-                      }`}
-                    >
-                      全部大洲
-                    </button>
-                    {availableContinents.map((c) => (
-                      <button
-                        key={c.id}
-                        type="button"
-                        onClick={() => setSelectedContinent(c.id)}
-                        className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
-                          selectedContinent === c.id
-                            ? 'bg-[#C65B3B] text-white'
-                            : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
-                        }`}
-                      >
-                        {c.nameZh}
-                      </button>
-                    ))}
-                  </div>
-                </>
-              )}
+              ))}
             </div>
-          )}
+
+            <span className="hidden text-[#D6CFC2] sm:inline">|</span>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setSelectedContinent('ALL')}
+                className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
+                  selectedContinent === 'ALL'
+                    ? 'bg-[#C65B3B] text-white'
+                    : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
+                }`}
+              >
+                全部大洲
+              </button>
+              {availableContinents.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => setSelectedContinent(c.id)}
+                  className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
+                    selectedContinent === c.id
+                      ? 'bg-[#C65B3B] text-white'
+                      : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
+                  }`}
+                >
+                  {c.nameZh}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
         {filteredTrips.length === 0 ? (
