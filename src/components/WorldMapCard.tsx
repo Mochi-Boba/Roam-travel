@@ -175,7 +175,7 @@ export function WorldMapCard({
             {CONTINENT_BY_ID[hoveredCountry.continent].nameZh} ·{' '}
             {isHoveredVisited
               ? hoveredTrips.length > 0
-                ? `去过 · ${hoveredTrips.length} 趟游记（点击查看）`
+                ? `去过 · ${hoveredTrips.length} 趟游记`
                 : '已点亮足迹'
               : '尚未踏足'}
           </div>

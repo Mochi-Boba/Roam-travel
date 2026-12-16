@@ -340,7 +340,7 @@ export function TripRouteMap({
       const usableDays = (wp.dayNumbers ?? []).filter((d) => validTripDaySet.has(d))
       const dayInfo =
         usableDays.length > 0
-          ? `Day ${usableDays.map((d) => String(d).padStart(2, '0')).join(' / ')}（点击跳转）`
+          ? `Day ${usableDays.map((d) => String(d).padStart(2, '0')).join(' / ')}`
           : ''
 
       marker.bindTooltip(
