@@ -152,20 +152,6 @@ export function FootprintOverview({
               )
             })}
 
-            {trips.length === 1 && (
-              <div className="card-editorial rounded-2xl p-5">
-                <div className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#8E8579]">
-                  Route Overview
-                </div>
-                <div className="mt-2 text-xs font-medium leading-6 text-[#9A4026]">
-                  {selectedTrip.routeSummary.join(' → ')}
-                </div>
-                <p className="mt-2 text-xs leading-6 text-[#5B534A]">
-                  {selectedTrip.summary}
-                </p>
-              </div>
-            )}
-
             <button
               type="button"
               onClick={onOpenAllTrips}

@@ -184,12 +184,6 @@ export function TripsArchiveView({
                     <h2 className="mt-1.5 font-serif-editorial text-xl font-bold text-[#1E1B18] transition group-hover:text-[#C65B3B]">
                       {trip.title}
                     </h2>
-                    <div className="mt-2 line-clamp-1 text-xs font-medium text-[#9A4026]">
-                      {trip.routeSummary.join(' → ')}
-                    </div>
-                    <p className="mt-2.5 line-clamp-2 text-xs leading-6 text-[#5B534A]">
-                      {trip.summary}
-                    </p>
                   </div>
 
                   <div className="mt-5 flex items-center justify-between border-t border-[#EAE3D7] pt-3.5 text-xs font-medium text-[#6E665C]">

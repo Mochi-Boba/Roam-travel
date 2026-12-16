@@ -89,25 +89,7 @@ export function TripDetailView({
           <h1 className="mt-3 font-serif-editorial text-3xl font-bold text-white sm:text-5xl">
             {trip.title}
           </h1>
-
-          <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-white/80 sm:text-sm">
-            {trip.routeSummary.map((stop, idx) => (
-              <span key={stop} className="inline-flex items-center gap-1.5">
-                <span>{stop}</span>
-                {idx < trip.routeSummary.length - 1 && (
-                  <span className="text-white/45">→</span>
-                )}
-              </span>
-            ))}
-          </div>
         </div>
-      </div>
-
-      {/* Trip Summary Preface */}
-      <div className="card-editorial mt-6 rounded-2xl p-6 sm:px-8 sm:py-6">
-        <p className="text-sm leading-7 text-[#3A3530] sm:text-base sm:leading-8">
-          {trip.summary}
-        </p>
       </div>
 
       {/* Interactive Zoomable Route Map */}
