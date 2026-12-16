@@ -31,10 +31,18 @@ export function Navbar({ activeNav, onNavigate }: NavbarProps) {
         <nav className="flex items-center gap-6 sm:gap-8" aria-label="主导航">
           {NAV_ITEMS.map((item) => {
             const isActive = activeNav === item.id
+            const prefetchRoute =
+              item.id === 'moments'
+                ? () => {
+                    void import('./MomentsGalleryView')
+                  }
+                : undefined
             return (
               <a
                 key={item.id}
                 href={item.hash}
+                onMouseEnter={prefetchRoute}
+                onFocus={prefetchRoute}
                 onClick={(e) => {
                   e.preventDefault()
                   onNavigate(item.hash)

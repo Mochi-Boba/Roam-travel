@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "leaflet/dist/leaflet.css";
 
 @layer base {
   :root {
@@ -41,7 +40,7 @@
   box-shadow: 0 2px 14px -4px rgba(30, 27, 24, 0.05);
 }
 
-/* Harmonize CartoDB Voyager basemap with warm paper palette */
+/* Harmonize Esri World Topo basemap with warm paper palette */
 .roam-leaflet-map .leaflet-tile-pane {
   filter: sepia(0.14) saturate(0.86) brightness(1.01);
 }

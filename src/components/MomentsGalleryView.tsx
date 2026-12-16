@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { MapPin } from 'lucide-react'
 import { COUNTRY_BY_CODE } from '../data/countries'
-import { getThumbSrc } from '../utils/imageUrl'
+import { getThumbSrc, preloadImage } from '../utils/imageUrl'
 import type { MomentPhotoItem } from '../utils/travelStats'
 import type { LightboxInput } from './PhotoLightbox'
 import { SmartImage } from './SmartImage'
@@ -50,6 +50,20 @@ export function MomentsGalleryView({
       return true
     })
   }, [shuffledPhotos, selectedYear, selectedCountry])
+
+  const lightboxPhotos = useMemo(
+    () =>
+      filteredPhotos.map((p) => ({
+        src: p.src,
+        thumbSrc: getThumbSrc(p.src),
+        caption: p.caption,
+        location: p.location,
+        date: p.date,
+        tripId: p.tripId,
+        tripTitle: p.tripTitle,
+      })),
+    [filteredPhotos]
+  )
 
   return (
     <div className="mx-auto max-w-[1240px] px-5 pb-20 pt-9 sm:px-8">
@@ -135,17 +149,11 @@ export function MomentsGalleryView({
             <button
               key={item.id}
               type="button"
+              onMouseEnter={() => preloadImage(item.src)}
+              onFocus={() => preloadImage(item.src)}
               onClick={() =>
                 onOpenLightbox({
-                  photos: filteredPhotos.map((p) => ({
-                    src: p.src,
-                    thumbSrc: getThumbSrc(p.src),
-                    caption: p.caption,
-                    location: p.location,
-                    date: p.date,
-                    tripId: p.tripId,
-                    tripTitle: p.tripTitle,
-                  })),
+                  photos: lightboxPhotos,
                   initialIndex: idx,
                 })
               }

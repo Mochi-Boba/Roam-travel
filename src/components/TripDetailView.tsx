@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowLeft,
   Bus,
@@ -10,7 +10,7 @@ import {
 } from 'lucide-react'
 import { COUNTRY_BY_CODE } from '../data/countries'
 import type { DayPhoto, TravelTrip, TripDay } from '../types/travel'
-import { getThumbSrc } from '../utils/imageUrl'
+import { getThumbSrc, preloadImage } from '../utils/imageUrl'
 import { HotelBadge } from './HotelBadge'
 import type { LightboxInput } from './PhotoLightbox'
 import { SmartImage } from './SmartImage'
@@ -393,9 +393,9 @@ function EditorialPhotoGrid({
   onOpenLightbox,
 }: EditorialPhotoGridProps) {
   const count = photos.length
-  const openAt = (initialIndex: number) =>
-    onOpenLightbox({
-      photos: photos.map((p) => ({
+  const lightboxPhotos = useMemo(
+    () =>
+      photos.map((p) => ({
         src: p.src,
         thumbSrc: getThumbSrc(p.src),
         caption: p.caption || day.title,
@@ -404,6 +404,12 @@ function EditorialPhotoGrid({
         tripId: trip.id,
         tripTitle: trip.title,
       })),
+    [photos, day.title, day.stops, day.date, trip.id, trip.title]
+  )
+
+  const openAt = (initialIndex: number) =>
+    onOpenLightbox({
+      photos: lightboxPhotos,
       initialIndex,
     })
 
@@ -416,8 +422,10 @@ function EditorialPhotoGrid({
     <button
       key={idx}
       type="button"
+      onMouseEnter={() => preloadImage(photo.src)}
+      onFocus={() => preloadImage(photo.src)}
       onClick={() => openAt(idx)}
-      className={`group relative block w-full overflow-hidden rounded-xl border border-[#E5DFD3] bg-[#EAE3D7] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B45309] ${extraClass}`}
+      className={`group relative block w-full overflow-hidden rounded-xl border border-[#E5DFD3] bg-[#EAE3D7] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C65B3B] ${extraClass}`}
     >
       <SmartImage
         src={getThumbSrc(photo.src)}

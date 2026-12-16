@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import L from 'leaflet'
+import 'leaflet/dist/leaflet.css'
 import { Compass, Maximize2, Minus, Plus } from 'lucide-react'
 import type { MapSegment, MapWaypoint, TravelTrip } from '../types/travel'
 import { detectHotelBrand } from './HotelBadge'
@@ -222,11 +223,17 @@ export function TripRouteMap({
   const routeLayerRef = useRef<L.LayerGroup | null>(null)
   const markerLayerRef = useRef<L.LayerGroup | null>(null)
   const sightLayerRef = useRef<L.LayerGroup | null>(null)
+  const hasFittedInitialRef = useRef(false)
   const onMapPickDayRef = useRef(onMapPickDay)
   onMapPickDayRef.current = onMapPickDay
 
   const [zoomLevel, setZoomLevel] = useState<number>(6)
   const [selectedSightId, setSelectedSightId] = useState<string | null>(null)
+
+  const primaryWaypoints = useMemo(
+    () => (mapData ? mapData.waypoints.filter((w) => w.kind !== 'sight') : []),
+    [mapData]
+  )
 
   const activeDayObj = useMemo(
     () =>
@@ -283,6 +290,7 @@ export function TripRouteMap({
     routeLayerRef.current = routeLayer
     markerLayerRef.current = markerLayer
     sightLayerRef.current = sightLayer
+    hasFittedInitialRef.current = false
 
     map.on('zoomend', () => {
       setZoomLevel(map.getZoom())
@@ -290,13 +298,6 @@ export function TripRouteMap({
     map.on('click', () => {
       setSelectedSightId(null)
     })
-
-    const overviewCoords = mapData.waypoints
-      .filter((w) => w.kind !== 'sight')
-      .map((w) => w.coords)
-    if (overviewCoords.length > 0) {
-      map.fitBounds(L.latLngBounds(overviewCoords), { padding: [44, 44] })
-    }
 
     const observer =
       typeof ResizeObserver !== 'undefined' && wrapperRef.current
@@ -350,7 +351,6 @@ export function TripRouteMap({
       })
     }
 
-    const primaryWaypoints = mapData.waypoints.filter((w) => w.kind !== 'sight')
     const focusCoords: Array<[number, number]> = []
     if (selectedDay === null) {
       primaryWaypoints.forEach((w) => focusCoords.push(w.coords))
@@ -371,13 +371,22 @@ export function TripRouteMap({
     if (focusCoords.length > 0) {
       const bounds = L.latLngBounds(focusCoords)
       const maxZoom = isCityWalkDay ? 14 : selectedDay === null ? 7 : 10
-      map.flyToBounds(bounds, {
-        padding: [46, 46],
-        maxZoom,
-        duration: 0.65,
-      })
+      if (!hasFittedInitialRef.current) {
+        map.fitBounds(bounds, {
+          padding: [46, 46],
+          maxZoom,
+        })
+        hasFittedInitialRef.current = true
+        setZoomLevel(map.getZoom())
+      } else {
+        map.flyToBounds(bounds, {
+          padding: [46, 46],
+          maxZoom,
+          duration: 0.65,
+        })
+      }
     }
-  }, [mapData, selectedDay, activeDayObj, isCityWalkDay])
+  }, [mapData, primaryWaypoints, selectedDay, activeDayObj, isCityWalkDay])
 
   // Draw city / transfer / hotel markers cleanly without label overlap
   useEffect(() => {
@@ -389,7 +398,6 @@ export function TripRouteMap({
     const showDetailedHotels = zoomLevel >= 11
     const validTripDaySet = new Set(trip.days.map((d) => d.day))
 
-    const primaryWaypoints = mapData.waypoints.filter((w) => w.kind !== 'sight')
     primaryWaypoints.forEach((wp) => {
       const isSelectedDayWp =
         selectedDay !== null && (wp.dayNumbers?.includes(selectedDay) ?? false)
@@ -450,7 +458,7 @@ export function TripRouteMap({
 
       marker.addTo(markerLayer)
     })
-  }, [mapData, selectedDay, zoomLevel, isCityWalkDay, trip.days])
+  }, [mapData, primaryWaypoints, selectedDay, zoomLevel, isCityWalkDay, trip.days])
 
   // Draw city sight pins with screen-space label collision avoidance
   useEffect(() => {
@@ -588,9 +596,7 @@ export function TripRouteMap({
     onResetOverview()
     const map = mapRef.current
     if (!map) return
-    const coords = mapData.waypoints
-      .filter((w) => w.kind !== 'sight')
-      .map((w) => w.coords)
+    const coords = primaryWaypoints.map((w) => w.coords)
     if (coords.length > 0) {
       map.flyToBounds(L.latLngBounds(coords), { padding: [44, 44], duration: 0.65 })
     }

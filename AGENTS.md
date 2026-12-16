@@ -40,9 +40,9 @@
   - 优先采用 **2 张（2 横）**、**4 张（2 横 2 竖）** 或 **6 张（2 横 4 竖）** 的组合，以匹配 `EditorialPhotoGrid` 的两行紧凑拼图排版：
     - `2 张`：并排 2 列 `4:3`
     - `4 张`：首图 `16:10` 宽幅 + 下排 `3` 列 `4:5` 竖图条带
-    - `6 张`：上排 `2` 列 `4:3` 横图 + 下排 `4` 列 `3:4` 竖图
+    - `6 张`：上排 `2` 列 `4:3` 横图 + 下排 `4` 列 `3:4` 竖图（若 6 张全为竖图则自动采用 `2×3` 竖图网格）
   - 每张照片必须填写准确的 `aspect`（`'landscape' | 'portrait' | 'square'`）、简练准确的 `caption` 与 `location`。
-  - 照片说明仅在桌面悬停与 Lightbox 大图内呈现，图片下方不加常驻文字行。
+  - 照片说明仅在桌面悬停与 Lightbox 大图内呈现，图片下方不加常驻文字行；「瞬间」画廊每次加载采用随机洗牌顺序展示。
 
 ### 3.2 三类静态图片产出规格
 所有旅程图片存放在 `public/photos/<trip-id>/`（切勿遗忘重新生成缩略图）：
@@ -81,4 +81,4 @@
    - 确认 `public/photos/<trip-id>/cover-hero.jpg` 存在且与 `thumbs/` 数量、文件名一一对应。
    - 运行 `npx.cmd tsc --noEmit`（退出码 `0`）。
    - 运行 `npm.cmd run build`（退出码 `0`），确认 `dist/sw.js` 与对应图片/缩略图已进入产物。
-3. 提交到 `main` 分支并推送 `origin main`，GitHub Actions 自动构建部署至 `https://fconut.github.io/Roam-travel/`。
+3. 提交到 `main` 分支并推送 `origin main`，GitHub Actions 自动构建部署至 `https://mochi-boba.github.io/Roam-travel/`。

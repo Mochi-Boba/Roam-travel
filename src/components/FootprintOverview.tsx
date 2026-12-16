@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Calendar, X } from 'lucide-react'
 import { CONTINENTS, COUNTRY_BY_CODE } from '../data/countries'
 import type { ContinentId, CountryInfo, TravelTrip } from '../types/travel'
-import { getThumbSrc } from '../utils/imageUrl'
+import { getThumbSrc, preloadImage } from '../utils/imageUrl'
 import type { TravelStats } from '../utils/travelStats'
 import { SmartImage } from './SmartImage'
 import { WorldMapCard } from './WorldMapCard'
@@ -61,6 +61,11 @@ export function FootprintOverview({
   const activeCountryName = countryFilter
     ? COUNTRY_BY_CODE[countryFilter]?.nameZh ?? countryFilter
     : null
+
+  const prefetchTrip = (trip: TravelTrip) => {
+    void import('./TripDetailView')
+    preloadImage(trip.heroCover || trip.cover)
+  }
 
   return (
     <div className="mx-auto max-w-[1240px] px-5 pb-20 pt-7 sm:px-8 sm:pt-9">
@@ -232,6 +237,8 @@ export function FootprintOverview({
                 <button
                   key={trip.id}
                   type="button"
+                  onMouseEnter={() => prefetchTrip(trip)}
+                  onFocus={() => prefetchTrip(trip)}
                   onClick={() => onOpenTrip(trip.id)}
                   className="card-editorial group flex flex-col overflow-hidden rounded-2xl text-left transition duration-300 hover:-translate-y-0.5 hover:border-[#C65B3B]/45"
                 >

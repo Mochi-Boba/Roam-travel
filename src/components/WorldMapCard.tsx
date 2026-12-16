@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { geoNaturalEarth1, geoPath } from 'd3-geo'
 import type { GeoPermissibleObjects } from 'd3-geo'
 import { CONTINENT_BY_ID } from '../data/countries'
@@ -14,54 +14,85 @@ interface WorldMapCardProps {
 const SVG_WIDTH = 900
 const SVG_HEIGHT = 440
 
+const { STATIC_MAP_PATHS, STATIC_MICRO_DOTS } = (() => {
+  const fc = {
+    type: 'FeatureCollection' as const,
+    features: WORLD_FEATURES.map((entry) => entry.feature),
+  }
+  const proj = geoNaturalEarth1().fitExtent(
+    [
+      [10, 12],
+      [SVG_WIDTH - 10, SVG_HEIGHT - 12],
+    ],
+    fc as unknown as GeoPermissibleObjects
+  )
+  const gen = geoPath(proj)
+
+  const computedPaths = WORLD_FEATURES.map((entry) => ({
+    key: entry.key,
+    d: gen(entry.feature as unknown as GeoPermissibleObjects) ?? '',
+    country: entry.country,
+  }))
+
+  const dots = MICROSTATE_COUNTRIES.map((country) => {
+    const point = proj(country.coords)
+    return point
+      ? {
+          country,
+          cx: point[0],
+          cy: point[1],
+        }
+      : null
+  }).filter((item): item is { country: CountryInfo; cx: number; cy: number } => item !== null)
+
+  return { STATIC_MAP_PATHS: computedPaths, STATIC_MICRO_DOTS: dots }
+})()
+
 export function WorldMapCard({
   visitedCodeSet,
   tripsByCountry,
   onSelectVisitedCountry,
 }: WorldMapCardProps) {
   const [hoveredCountry, setHoveredCountry] = useState<CountryInfo | null>(null)
-  const [pointerPos, setPointerPos] = useState<{ x: number; y: number } | null>(null)
+  const containerRef = useRef<HTMLDivElement | null>(null)
+  const tooltipRef = useRef<HTMLDivElement | null>(null)
+  const lastPointerRef = useRef<{ x: number; y: number } | null>(null)
 
-  const { paths, microDots } = useMemo(() => {
-    const fc = {
-      type: 'FeatureCollection' as const,
-      features: WORLD_FEATURES.map((entry) => entry.feature),
-    }
-    const proj = geoNaturalEarth1().fitExtent(
-      [
-        [10, 12],
-        [SVG_WIDTH - 10, SVG_HEIGHT - 12],
-      ],
-      fc as unknown as GeoPermissibleObjects
-    )
-    const gen = geoPath(proj)
+  const positionTooltip = useCallback(() => {
+    const pos = lastPointerRef.current
+    const container = containerRef.current
+    const tooltip = tooltipRef.current
+    if (!pos || !container || !tooltip) return
 
-    const computedPaths = WORLD_FEATURES.map((entry) => ({
-      key: entry.key,
-      d: gen(entry.feature as unknown as GeoPermissibleObjects) ?? '',
-      country: entry.country,
-    }))
-
-    const dots = MICROSTATE_COUNTRIES.map((country) => {
-      const point = proj(country.coords)
-      return point
-        ? {
-            country,
-            cx: point[0],
-            cy: point[1],
-          }
-        : null
-    }).filter((item): item is { country: CountryInfo; cx: number; cy: number } => item !== null)
-
-    return { paths: computedPaths, microDots: dots }
+    const maxLeft = Math.max(85, container.clientWidth - 85)
+    tooltip.style.left = `${Math.min(Math.max(pos.x, 85), maxLeft)}px`
+    tooltip.style.top = `${Math.max(pos.y - 10, 48)}px`
   }, [])
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect()
-    setPointerPos({
+  useLayoutEffect(() => {
+    if (hoveredCountry) {
+      positionTooltip()
+    }
+  }, [hoveredCountry, positionTooltip])
+
+  const updatePointerFromEvent = (e: React.MouseEvent<Element>) => {
+    const container = containerRef.current
+    if (!container) return
+    const rect = container.getBoundingClientRect()
+    lastPointerRef.current = {
       x: e.clientX - rect.left,
       y: e.clientY - rect.top,
-    })
+    }
+  }
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    updatePointerFromEvent(e)
+    positionTooltip()
+  }
+
+  const handleHoverCountry = (e: React.MouseEvent<Element>, country: CountryInfo) => {
+    updatePointerFromEvent(e)
+    setHoveredCountry(country)
   }
 
   const hoveredTrips = hoveredCountry
@@ -73,11 +104,12 @@ export function WorldMapCard({
 
   return (
     <div
+      ref={containerRef}
       className="card-editorial relative flex h-full flex-col justify-center overflow-hidden rounded-2xl p-4 sm:p-6"
       onMouseMove={handleMouseMove}
       onMouseLeave={() => {
+        lastPointerRef.current = null
         setHoveredCountry(null)
-        setPointerPos(null)
       }}
     >
       <svg
@@ -87,7 +119,7 @@ export function WorldMapCard({
         aria-label="世界旅行足迹地图"
       >
         <g>
-          {paths.map(({ key, d, country }) => {
+          {STATIC_MAP_PATHS.map(({ key, d, country }) => {
             const isVisited = country ? visitedCodeSet.has(country.code) : false
             const isHovered = Boolean(
               country && hoveredCountry && hoveredCountry.code === country.code
@@ -118,8 +150,8 @@ export function WorldMapCard({
                       : 'cursor-default transition-colors duration-150'
                     : 'pointer-events-none'
                 }
-                onMouseEnter={() => {
-                  if (country) setHoveredCountry(country)
+                onMouseEnter={(e) => {
+                  if (country) handleHoverCountry(e, country)
                 }}
                 onClick={() => {
                   if (country && hasTrips) onSelectVisitedCountry(country)
@@ -128,7 +160,7 @@ export function WorldMapCard({
             )
           })}
 
-          {microDots.map(({ country, cx, cy }) => {
+          {STATIC_MICRO_DOTS.map(({ country, cx, cy }) => {
             const isVisited = visitedCodeSet.has(country.code)
             if (!isVisited) return null
             const isHovered = hoveredCountry?.code === country.code
@@ -144,7 +176,7 @@ export function WorldMapCard({
                 stroke="#FBF9F4"
                 strokeWidth={1.1}
                 className={hasTrips ? 'cursor-pointer' : 'cursor-default'}
-                onMouseEnter={() => setHoveredCountry(country)}
+                onMouseEnter={(e) => handleHoverCountry(e, country)}
                 onClick={() => {
                   if (hasTrips) onSelectVisitedCountry(country)
                 }}
@@ -154,13 +186,10 @@ export function WorldMapCard({
         </g>
       </svg>
 
-      {hoveredCountry && pointerPos && (
+      {hoveredCountry && (
         <div
+          ref={tooltipRef}
           className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full rounded-xl border border-[#E5DFD3] bg-[#FBF9F4]/95 px-3 py-2 text-xs shadow-lg backdrop-blur-sm"
-          style={{
-            left: `${Math.min(Math.max(pointerPos.x, 85), 620)}px`,
-            top: `${Math.max(pointerPos.y - 10, 48)}px`,
-          }}
         >
           <div className="flex items-center gap-2 whitespace-nowrap font-semibold text-[#1E1B18]">
             <span
