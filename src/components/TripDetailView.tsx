@@ -25,23 +25,25 @@ export function TripDetailView({
   onOpenLightbox,
 }: TripDetailViewProps) {
   const [selectedDay, setSelectedDay] = useState<number | null>(
-    trip?.days[0]?.day ?? null
+    trip?.mapData ? null : (trip?.days[0]?.day ?? null)
   )
   const dayBarRefs = useRef<Record<number, HTMLButtonElement | null>>({})
   const dayArticleRefs = useRef<Record<number, HTMLElement | null>>({})
   const currentObservedDayRef = useRef<number | null>(trip?.days[0]?.day ?? null)
-  const overviewHoldDayRef = useRef<number | null>(null)
+  const overviewHoldDayRef = useRef<number | null>(
+    trip?.mapData ? (trip?.days[0]?.day ?? null) : null
+  )
   const programmaticScrollUntilRef = useRef<number>(0)
 
   // Reset when switching trips
   useEffect(() => {
     const firstDay = trip?.days[0]?.day ?? null
-    setSelectedDay(firstDay)
+    setSelectedDay(trip?.mapData ? null : firstDay)
     currentObservedDayRef.current = firstDay
-    overviewHoldDayRef.current = null
+    overviewHoldDayRef.current = trip?.mapData ? firstDay : null
     programmaticScrollUntilRef.current = 0
     window.scrollTo({ top: 0, behavior: 'auto' })
-  }, [trip?.id])
+  }, [trip?.id, trip?.mapData])
 
   // Keep active Day pill visible in horizontal scroll bar
   useEffect(() => {
