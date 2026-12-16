@@ -8,7 +8,7 @@ import {
   TrainFront,
 } from 'lucide-react'
 import { COUNTRY_BY_CODE } from '../data/countries'
-import type { TravelTrip } from '../types/travel'
+import type { DayPhoto, TravelTrip, TripDay } from '../types/travel'
 import { HotelBadge } from './HotelBadge'
 import type { LightboxInput } from './PhotoLightbox'
 import { TripRouteMap } from './TripRouteMap'
@@ -157,13 +157,13 @@ export function TripDetailView({
       </button>
 
       {/* Compact Editorial Hero Banner */}
-      <div className="relative mt-3.5 h-48 overflow-hidden rounded-3xl border border-[#E5DFD3] sm:h-60">
+      <div className="relative mt-3.5 h-52 overflow-hidden rounded-3xl border border-[#E5DFD3] sm:h-[272px]">
         <img
-          src={trip.cover}
+          src={trip.heroCover || trip.cover}
           alt={trip.title}
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/32 to-black/15" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
 
         <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
           <div className="flex flex-wrap items-center gap-2 text-xs text-white/85">
@@ -333,88 +333,171 @@ export function TripDetailView({
                   {day.note}
                 </p>
 
-                {/* Adaptive Photo Grid */}
+                {/* Compact Editorial Photo Spread */}
                 {photoCount > 0 && (
-                  <div
-                    className={`mt-6 grid gap-4 ${
-                      photoCount === 1
-                        ? 'grid-cols-1'
-                        : photoCount === 3 &&
-                            (day.photos[0]?.aspect ?? 'landscape') !== 'landscape'
-                          ? 'grid-cols-1 sm:grid-cols-3'
-                          : 'grid-cols-1 sm:grid-cols-2'
-                    }`}
-                  >
-                    {day.photos.map((photo, idx) => {
-                      const aspect = photo.aspect ?? 'landscape'
-                      const isFeaturedWide =
-                        photoCount === 3 && idx === 0 && aspect === 'landscape'
-                      const aspectClass = isFeaturedWide
-                        ? 'aspect-[16/10]'
-                        : aspect === 'portrait'
-                          ? 'aspect-[3/4]'
-                          : aspect === 'square'
-                            ? 'aspect-square'
-                            : 'aspect-[4/3]'
-                      const singleWidthClass =
-                        photoCount === 1
-                          ? aspect === 'portrait'
-                            ? 'max-w-md'
-                            : aspect === 'square'
-                              ? 'max-w-lg'
-                              : ''
-                          : ''
-
-                      return (
-                        <figure
-                          key={idx}
-                          className={`group ${
-                            isFeaturedWide ? 'sm:col-span-2' : ''
-                          } ${singleWidthClass}`}
-                        >
-                          <button
-                            type="button"
-                            onClick={() =>
-                              onOpenLightbox({
-                                photos: day.photos.map((p) => ({
-                                  src: p.src,
-                                  caption: p.caption || day.title,
-                                  location: p.location || day.stops?.[0] || '',
-                                  date: day.date,
-                                  tripId: trip.id,
-                                  tripTitle: trip.title,
-                                })),
-                                initialIndex: idx,
-                              })
-                            }
-                            className="block w-full overflow-hidden rounded-xl border border-[#E5DFD3] bg-[#EAE3D7]"
-                          >
-                            <img
-                              src={photo.src}
-                              alt={photo.caption || day.title}
-                              className={`w-full object-cover transition duration-500 group-hover:scale-[1.02] ${aspectClass}`}
-                            />
-                          </button>
-                          {(photo.caption || photo.location) && (
-                            <figcaption className="mt-2 flex items-center justify-between gap-2 text-xs text-[#6E665C]">
-                              <span>{photo.caption}</span>
-                              {photo.location && (
-                                <span className="shrink-0 text-[#9E9589]">
-                                  {photo.location}
-                                </span>
-                              )}
-                            </figcaption>
-                          )}
-                        </figure>
-                      )
-                    })}
-                  </div>
+                  <EditorialPhotoGrid
+                    photos={day.photos}
+                    day={day}
+                    trip={trip}
+                    onOpenLightbox={onOpenLightbox}
+                  />
                 )}
               </article>
             )
           })}
         </div>
       </div>
+    </div>
+  )
+}
+
+interface EditorialPhotoGridProps {
+  photos: DayPhoto[]
+  day: TripDay
+  trip: TravelTrip
+  onOpenLightbox: (input: LightboxInput) => void
+}
+
+function EditorialPhotoGrid({
+  photos,
+  day,
+  trip,
+  onOpenLightbox,
+}: EditorialPhotoGridProps) {
+  const count = photos.length
+  const openAt = (initialIndex: number) =>
+    onOpenLightbox({
+      photos: photos.map((p) => ({
+        src: p.src,
+        caption: p.caption || day.title,
+        location: p.location || day.stops?.[0] || '',
+        date: day.date,
+        tripId: trip.id,
+        tripTitle: trip.title,
+      })),
+      initialIndex,
+    })
+
+  const renderTile = (
+    photo: DayPhoto,
+    idx: number,
+    aspectClass: string,
+    extraClass = ''
+  ) => (
+    <button
+      key={idx}
+      type="button"
+      onClick={() => openAt(idx)}
+      className={`group relative block w-full overflow-hidden rounded-xl border border-[#E5DFD3] bg-[#EAE3D7] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B45309] ${extraClass}`}
+    >
+      <img
+        src={photo.src}
+        alt={photo.caption || day.title}
+        loading="lazy"
+        className={`w-full object-cover transition duration-500 group-hover:scale-[1.03] ${aspectClass}`}
+      />
+      {(photo.caption || photo.location) && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-3 pb-2.5 pt-8 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+          {photo.location && (
+            <p className="text-[10px] font-medium tracking-wide text-[#FDE68A]">
+              {photo.location}
+            </p>
+          )}
+          {photo.caption && (
+            <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-white">
+              {photo.caption}
+            </p>
+          )}
+        </div>
+      )}
+    </button>
+  )
+
+  if (count === 1) {
+    const aspect = photos[0]?.aspect ?? 'landscape'
+    const aspectClass =
+      aspect === 'portrait'
+        ? 'aspect-[3/4]'
+        : aspect === 'square'
+          ? 'aspect-square'
+          : 'aspect-[16/10]'
+    const widthClass =
+      aspect === 'portrait'
+        ? 'max-w-md'
+        : aspect === 'square'
+          ? 'max-w-lg'
+          : ''
+    return <div className="mt-5">{renderTile(photos[0], 0, aspectClass, widthClass)}</div>
+  }
+
+  if (count === 2) {
+    return (
+      <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        {photos.map((photo, idx) => renderTile(photo, idx, 'aspect-[4/3]'))}
+      </div>
+    )
+  }
+
+  if (count === 3) {
+    const firstIsLandscape = (photos[0]?.aspect ?? 'landscape') === 'landscape'
+    if (firstIsLandscape) {
+      return (
+        <div className="mt-5 space-y-2.5">
+          {renderTile(photos[0], 0, 'aspect-[16/10]')}
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {photos.slice(1).map((photo, offset) =>
+              renderTile(
+                photo,
+                offset + 1,
+                (photo.aspect ?? 'landscape') === 'portrait'
+                  ? 'aspect-[4/5]'
+                  : 'aspect-[4/3]'
+              )
+            )}
+          </div>
+        </div>
+      )
+    }
+    return (
+      <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+        {photos.map((photo, idx) => renderTile(photo, idx, 'aspect-[4/5]'))}
+      </div>
+    )
+  }
+
+  if (count === 4) {
+    return (
+      <div className="mt-5 space-y-2.5">
+        {renderTile(photos[0], 0, 'aspect-[16/10]')}
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+          {photos.slice(1).map((photo, offset) =>
+            renderTile(photo, offset + 1, 'aspect-[4/5]')
+          )}
+        </div>
+      </div>
+    )
+  }
+
+  if (count === 6) {
+    return (
+      <div className="mt-5 space-y-2.5">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          {photos.slice(0, 2).map((photo, idx) =>
+            renderTile(photo, idx, 'aspect-[4/3]')
+          )}
+        </div>
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          {photos.slice(2).map((photo, offset) =>
+            renderTile(photo, offset + 2, 'aspect-[3/4]')
+          )}
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+      {photos.map((photo, idx) => renderTile(photo, idx, 'aspect-[4/3]'))}
     </div>
   )
 }

@@ -90,6 +90,7 @@ export interface TravelTrip {
   countryCodes: string[]
   routeSummary: string[]
   cover: string
+  heroCover?: string
   summary: string
   mapData?: TripMapData
   days: TripDay[]
