@@ -3,46 +3,34 @@ import { geoNaturalEarth1, geoPath } from 'd3-geo'
 import type { GeoPermissibleObjects } from 'd3-geo'
 import { CONTINENT_BY_ID } from '../data/countries'
 import { MICROSTATE_COUNTRIES, WORLD_FEATURES } from '../data/worldMap'
-import type { CountryInfo, Memory } from '../types/roam'
+import type { CountryInfo, TravelTrip } from '../types/travel'
 
-interface WorldMapSvgProps {
+interface WorldMapCardProps {
   visitedCodeSet: Set<string>
-  memories: Memory[]
-  paintMode: boolean
-  canEdit: boolean
-  onSelectCountry: (country: CountryInfo) => void
+  tripsByCountry: Map<string, TravelTrip[]>
+  onSelectVisitedCountry: (country: CountryInfo) => void
 }
 
-const SVG_WIDTH = 920
-const SVG_HEIGHT = 480
+const SVG_WIDTH = 900
+const SVG_HEIGHT = 440
 
-export function WorldMapSvg({
+export function WorldMapCard({
   visitedCodeSet,
-  memories,
-  paintMode,
-  canEdit,
-  onSelectCountry,
-}: WorldMapSvgProps) {
+  tripsByCountry,
+  onSelectVisitedCountry,
+}: WorldMapCardProps) {
   const [hoveredCountry, setHoveredCountry] = useState<CountryInfo | null>(null)
   const [pointerPos, setPointerPos] = useState<{ x: number; y: number } | null>(null)
 
-  const memoryCountByCode = useMemo(() => {
-    const map = new Map<string, number>()
-    for (const m of memories) {
-      map.set(m.countryCode, (map.get(m.countryCode) ?? 0) + 1)
-    }
-    return map
-  }, [memories])
-
-  const { projection, paths, microDots } = useMemo(() => {
+  const { paths, microDots } = useMemo(() => {
     const fc = {
       type: 'FeatureCollection' as const,
       features: WORLD_FEATURES.map((entry) => entry.feature),
     }
     const proj = geoNaturalEarth1().fitExtent(
       [
-        [12, 14],
-        [SVG_WIDTH - 12, SVG_HEIGHT - 14],
+        [10, 12],
+        [SVG_WIDTH - 10, SVG_HEIGHT - 12],
       ],
       fc as unknown as GeoPermissibleObjects
     )
@@ -65,11 +53,8 @@ export function WorldMapSvg({
         : null
     }).filter((item): item is { country: CountryInfo; cx: number; cy: number } => item !== null)
 
-    return { projection: proj, paths: computedPaths, microDots: dots }
+    return { paths: computedPaths, microDots: dots }
   }, [])
-
-  // Suppress unused projection warning while keeping memoized reference explicit
-  void projection
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()
@@ -79,9 +64,16 @@ export function WorldMapSvg({
     })
   }
 
+  const hoveredTrips = hoveredCountry
+    ? tripsByCountry.get(hoveredCountry.code) ?? []
+    : []
+  const isHoveredVisited = hoveredCountry
+    ? visitedCodeSet.has(hoveredCountry.code)
+    : false
+
   return (
     <div
-      className="relative w-full select-none"
+      className="card-editorial relative flex h-full flex-col justify-center overflow-hidden rounded-2xl p-4 sm:p-6"
       onMouseMove={handleMouseMove}
       onMouseLeave={() => {
         setHoveredCountry(null)
@@ -90,15 +82,18 @@ export function WorldMapSvg({
     >
       <svg
         viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
-        className="h-auto w-full overflow-visible"
+        className="h-auto w-full select-none overflow-visible"
         role="img"
-        aria-label="世界足迹地图"
+        aria-label="世界旅行足迹地图"
       >
         <g>
           {paths.map(({ key, d, country }) => {
             const isVisited = country ? visitedCodeSet.has(country.code) : false
             const isHovered = Boolean(
               country && hoveredCountry && hoveredCountry.code === country.code
+            )
+            const hasTrips = Boolean(
+              country && (tripsByCountry.get(country.code)?.length ?? 0) > 0
             )
 
             return (
@@ -108,24 +103,26 @@ export function WorldMapSvg({
                 fill={
                   isVisited
                     ? isHovered
-                      ? '#ff7454'
-                      : '#ff5a36'
+                      ? '#B04C2E'
+                      : '#C65B3B'
                     : isHovered
-                      ? '#3b4c56'
-                      : '#2a363d'
+                      ? '#D6CFC2'
+                      : '#E4DDD1'
                 }
-                stroke="#0d1519"
-                strokeWidth={0.75}
+                stroke="#FBF9F4"
+                strokeWidth={0.85}
                 className={
                   country
-                    ? 'cursor-pointer transition-colors duration-150'
+                    ? hasTrips
+                      ? 'cursor-pointer transition-colors duration-150'
+                      : 'cursor-default transition-colors duration-150'
                     : 'pointer-events-none'
                 }
                 onMouseEnter={() => {
                   if (country) setHoveredCountry(country)
                 }}
                 onClick={() => {
-                  if (country) onSelectCountry(country)
+                  if (country && hasTrips) onSelectVisitedCountry(country)
                 }}
               />
             )
@@ -133,24 +130,24 @@ export function WorldMapSvg({
 
           {microDots.map(({ country, cx, cy }) => {
             const isVisited = visitedCodeSet.has(country.code)
+            if (!isVisited) return null
             const isHovered = hoveredCountry?.code === country.code
-            // Always show visited microstates; also show faint dots in paint mode or when hovered
-            if (!isVisited && !(canEdit && paintMode) && !isHovered) {
-              return null
-            }
+            const hasTrips = (tripsByCountry.get(country.code)?.length ?? 0) > 0
 
             return (
               <circle
                 key={country.code}
                 cx={cx}
                 cy={cy}
-                r={isHovered ? 5.2 : isVisited ? 3.8 : 2.6}
-                fill={isVisited ? '#ff5a36' : '#4a5f6b'}
-                stroke="#0d1519"
-                strokeWidth={1}
-                className="cursor-pointer transition-all duration-150"
+                r={isHovered ? 5 : 3.6}
+                fill={isHovered ? '#B04C2E' : '#C65B3B'}
+                stroke="#FBF9F4"
+                strokeWidth={1.1}
+                className={hasTrips ? 'cursor-pointer' : 'cursor-default'}
                 onMouseEnter={() => setHoveredCountry(country)}
-                onClick={() => onSelectCountry(country)}
+                onClick={() => {
+                  if (hasTrips) onSelectVisitedCountry(country)
+                }}
               />
             )
           })}
@@ -159,31 +156,28 @@ export function WorldMapSvg({
 
       {hoveredCountry && pointerPos && (
         <div
-          className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full rounded-xl border border-white/10 bg-[#0d1519]/95 px-3 py-2 text-xs shadow-xl backdrop-blur-md"
+          className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full rounded-xl border border-[#E5DFD3] bg-[#FBF9F4]/95 px-3 py-2 text-xs shadow-lg backdrop-blur-sm"
           style={{
-            left: `${Math.min(Math.max(pointerPos.x, 80), 820)}px`,
-            top: `${Math.max(pointerPos.y - 12, 48)}px`,
+            left: `${Math.min(Math.max(pointerPos.x, 85), 620)}px`,
+            top: `${Math.max(pointerPos.y - 10, 48)}px`,
           }}
         >
-          <div className="flex items-center gap-2 whitespace-nowrap font-semibold text-white">
+          <div className="flex items-center gap-2 whitespace-nowrap font-semibold text-[#1E1B18]">
             <span
               className={`inline-block h-2 w-2 rounded-full ${
-                visitedCodeSet.has(hoveredCountry.code) ? 'bg-[#ff5a36]' : 'bg-slate-500'
+                isHoveredVisited ? 'bg-[#C65B3B]' : 'bg-[#CFC8BA]'
               }`}
             />
             <span>{hoveredCountry.nameZh}</span>
-            <span className="font-normal text-slate-400">{hoveredCountry.nameEn}</span>
+            <span className="font-normal text-[#6E665C]">{hoveredCountry.nameEn}</span>
           </div>
-          <div className="mt-1 flex items-center gap-2 text-[11px] text-slate-400">
-            <span>{CONTINENT_BY_ID[hoveredCountry.continent].nameZh}</span>
-            <span>·</span>
-            <span>
-              {visitedCodeSet.has(hoveredCountry.code)
-                ? `已去过 (${memoryCountByCode.get(hoveredCountry.code) ?? 0} 条回忆)`
-                : canEdit && paintMode
-                  ? '点击点亮'
-                  : '未去过 · 点击查看'}
-            </span>
+          <div className="mt-0.5 text-[11px] text-[#6E665C]">
+            {CONTINENT_BY_ID[hoveredCountry.continent].nameZh} ·{' '}
+            {isHoveredVisited
+              ? hoveredTrips.length > 0
+                ? `去过 · ${hoveredTrips.length} 趟游记（点击查看）`
+                : '已点亮足迹'
+              : '尚未踏足'}
           </div>
         </div>
       )}

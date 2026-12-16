@@ -1,0 +1,144 @@
+import { useEffect, useState } from 'react'
+import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin, X } from 'lucide-react'
+
+export interface LightboxPhoto {
+  src: string
+  caption: string
+  location?: string
+  date?: string
+  tripId?: string
+  tripTitle?: string
+}
+
+export interface LightboxInput {
+  photos: LightboxPhoto[]
+  initialIndex: number
+}
+
+interface PhotoLightboxProps {
+  input: LightboxInput | null
+  onClose: () => void
+  onOpenTrip?: (tripId: string) => void
+}
+
+export function PhotoLightbox({
+  input,
+  onClose,
+  onOpenTrip,
+}: PhotoLightboxProps) {
+  const [index, setIndex] = useState(0)
+
+  useEffect(() => {
+    if (input) setIndex(input.initialIndex)
+  }, [input])
+
+  useEffect(() => {
+    if (!input) return
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+      if (e.key === 'ArrowLeft') {
+        setIndex((i) => (i - 1 + input.photos.length) % input.photos.length)
+      }
+      if (e.key === 'ArrowRight') {
+        setIndex((i) => (i + 1) % input.photos.length)
+      }
+    }
+    window.addEventListener('keydown', handleKey)
+    return () => window.removeEventListener('keydown', handleKey)
+  }, [input, onClose])
+
+  if (!input || input.photos.length === 0) return null
+
+  const current = input.photos[index] ?? input.photos[0]
+  const hasMultiple = input.photos.length > 1
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#161311]/95 p-4 backdrop-blur-md sm:p-8"
+      onClick={onClose}
+    >
+      <button
+        type="button"
+        onClick={onClose}
+        className="absolute right-5 top-5 rounded-full border border-white/15 bg-white/10 p-2 text-white transition hover:bg-white/20"
+        aria-label="关闭大图"
+      >
+        <X className="h-5 w-5" />
+      </button>
+
+      <div
+        className="relative flex max-h-[82vh] w-full max-w-5xl flex-col items-center"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="relative flex w-full items-center justify-center">
+          {hasMultiple && (
+            <button
+              type="button"
+              onClick={() =>
+                setIndex(
+                  (i) => (i - 1 + input.photos.length) % input.photos.length
+                )
+              }
+              className="absolute left-2 z-10 rounded-full bg-black/50 p-2.5 text-white transition hover:bg-black/75 sm:left-4"
+              aria-label="上一张"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+          )}
+
+          <img
+            src={current.src}
+            alt={current.caption}
+            className="max-h-[70vh] w-auto max-w-full rounded-xl object-contain shadow-2xl"
+          />
+
+          {hasMultiple && (
+            <button
+              type="button"
+              onClick={() => setIndex((i) => (i + 1) % input.photos.length)}
+              className="absolute right-2 z-10 rounded-full bg-black/50 p-2.5 text-white transition hover:bg-black/75 sm:right-4"
+              aria-label="下一张"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          )}
+        </div>
+
+        <div className="mt-4 flex w-full max-w-3xl flex-wrap items-center justify-between gap-3 px-2 text-white">
+          <div>
+            <p className="text-sm font-medium text-white/95">{current.caption}</p>
+            <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-white/65">
+              {current.location && (
+                <span className="inline-flex items-center gap-1">
+                  <MapPin className="h-3 w-3 text-[#E38366]" />
+                  {current.location}
+                </span>
+              )}
+              {current.date && <span className="tabular-nums">· {current.date}</span>}
+              {hasMultiple && (
+                <span className="tabular-nums">
+                  · {index + 1} / {input.photos.length}
+                </span>
+              )}
+            </div>
+          </div>
+
+          {current.tripId && current.tripTitle && onOpenTrip && (
+            <button
+              type="button"
+              onClick={() => {
+                const tripId = current.tripId!
+                onClose()
+                onOpenTrip(tripId)
+              }}
+              className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-white/20"
+            >
+              <span>{current.tripTitle}</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}

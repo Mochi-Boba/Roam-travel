@@ -1,7 +1,7 @@
 import { feature } from 'topojson-client'
 import type { Feature, Geometry } from 'geojson'
 import worldAtlas from 'world-atlas/countries-110m.json'
-import type { CountryInfo } from '../types/roam'
+import type { CountryInfo } from '../types/travel'
 import {
   COUNTRIES,
   COUNTRY_BY_CODE,

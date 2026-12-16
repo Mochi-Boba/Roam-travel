@@ -1,4 +1,4 @@
-import type { ContinentId, ContinentMeta, CountryInfo, SixContinentId } from '../types/roam'
+import type { ContinentId, ContinentMeta, CountryInfo, SixContinentId } from '../types/travel'
 
 export const CONTINENTS: ContinentMeta[] = [
   { id: 'asia', nameZh: '亚洲', nameEn: 'Asia', badge: '🌏', sovereignTotal: 48 },

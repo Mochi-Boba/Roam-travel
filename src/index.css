@@ -2,46 +2,59 @@
 
 @layer base {
   :root {
-    --roam-bg: #0b1216;
-    --roam-surface: #131e24;
-    --roam-surface-2: #19262e;
-    --roam-border: rgba(255, 255, 255, 0.08);
-    --roam-coral: #ff5a36;
-    --roam-mint: #6cd9b8;
+    --paper-bg: #F6F3EC;
+    --paper-card: #FBF9F4;
+    --paper-border: #E5DFD3;
+    --ink-primary: #1E1B18;
+    --ink-secondary: #3A3530;
+    --ink-muted: #6E665C;
+    --terracotta: #C65B3B;
+    --terracotta-hover: #B04C2E;
   }
 
   html {
-    background-color: #0b1216;
-    color: #f1f5f9;
+    background-color: #F6F3EC;
+    color: #1E1B18;
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    scroll-behavior: smooth;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
-    background: radial-gradient(circle at 50% 0%, #121d23 0%, #0b1216 58%);
+    background-color: #F6F3EC;
   }
+}
+
+.font-serif-editorial {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", "Source Han Serif SC", Georgia, "Times New Roman", serif;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle dark scrollbars */
+.card-editorial {
+  background-color: #FBF9F4;
+  border: 1px solid #E5DFD3;
+  box-shadow: 0 2px 14px -4px rgba(30, 27, 24, 0.05);
+}
+
+/* Subtle warm scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b1216;
+  background: #F6F3EC;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #23333c;
+  background: #D8D0C2;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334955;
+  background: #BFB5A4;
 }

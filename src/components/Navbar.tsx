@@ -1,0 +1,58 @@
+export type NavRoute = 'footprint' | 'trips' | 'moments'
+
+interface NavbarProps {
+  brandName: string
+  activeNav: NavRoute
+  onNavigate: (hash: string) => void
+}
+
+const NAV_ITEMS: Array<{ id: NavRoute; label: string; hash: string }> = [
+  { id: 'footprint', label: '足迹', hash: '#/' },
+  { id: 'trips', label: '旅程', hash: '#/trips' },
+  { id: 'moments', label: '瞬间', hash: '#/moments' },
+]
+
+export function Navbar({ brandName, activeNav, onNavigate }: NavbarProps) {
+  return (
+    <header className="sticky top-0 z-30 border-b border-[#E5DFD3] bg-[#F6F3EC]/90 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 sm:px-8">
+        <a
+          href="#/"
+          onClick={(e) => {
+            e.preventDefault()
+            onNavigate('#/')
+          }}
+          className="font-serif-editorial text-xl font-bold tracking-tight text-[#1E1B18] transition hover:text-[#C65B3B]"
+        >
+          {brandName}
+        </a>
+
+        <nav className="flex items-center gap-6 sm:gap-8" aria-label="主导航">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeNav === item.id
+            return (
+              <a
+                key={item.id}
+                href={item.hash}
+                onClick={(e) => {
+                  e.preventDefault()
+                  onNavigate(item.hash)
+                }}
+                className={`relative py-1 text-sm transition ${
+                  isActive
+                    ? 'font-semibold text-[#1E1B18]'
+                    : 'font-normal text-[#6E665C] hover:text-[#1E1B18]'
+                }`}
+              >
+                {item.label}
+                {isActive && (
+                  <span className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[#C65B3B]" />
+                )}
+              </a>
+            )
+          })}
+        </nav>
+      </div>
+    </header>
+  )
+}
