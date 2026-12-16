@@ -367,22 +367,13 @@ export function TripRouteMap({
     if (focusCoords.length > 0) {
       const bounds = L.latLngBounds(focusCoords)
       const maxZoom = isCityWalkDay ? 14 : selectedDay === null ? 7 : 10
-      if (activeDaySights.length > 0) {
-        map.flyToBounds(bounds, {
-          paddingTopLeft: [44, 54],
-          paddingBottomRight: [44, 82],
-          maxZoom,
-          duration: 0.65,
-        })
-      } else {
-        map.flyToBounds(bounds, {
-          padding: [46, 46],
-          maxZoom,
-          duration: 0.65,
-        })
-      }
+      map.flyToBounds(bounds, {
+        padding: [46, 46],
+        maxZoom,
+        duration: 0.65,
+      })
     }
-  }, [mapData, selectedDay, activeDayObj, activeDaySights.length, isCityWalkDay])
+  }, [mapData, selectedDay, activeDayObj, isCityWalkDay])
 
   // Draw city / transfer / hotel markers cleanly without label overlap
   useEffect(() => {
@@ -589,30 +580,6 @@ export function TripRouteMap({
 
   if (!mapData) return null
 
-  const handleSelectSightChip = (wp: MapWaypoint) => {
-    const map = mapRef.current
-    if (selectedSightId === wp.id) {
-      setSelectedSightId(null)
-      if (map && activeDaySights.length > 0) {
-        const refitCoords = activeDayObj?.mapFocusCoords?.length
-          ? activeDayObj.mapFocusCoords
-          : activeDaySights.map((s) => s.coords)
-        map.flyToBounds(L.latLngBounds(refitCoords), {
-          paddingTopLeft: [44, 54],
-          paddingBottomRight: [44, 82],
-          maxZoom: 14,
-          duration: 0.5,
-        })
-      }
-      return
-    }
-
-    setSelectedSightId(wp.id)
-    if (map) {
-      map.flyTo(wp.coords, Math.max(map.getZoom(), 15), { duration: 0.5 })
-    }
-  }
-
   const handleResetView = () => {
     onResetOverview()
     const map = mapRef.current
@@ -674,36 +641,6 @@ export function TripRouteMap({
           <Maximize2 className="h-3.5 w-3.5" />
         </button>
       </div>
-
-      {/* Interactive Landmark Strip for city exploration days */}
-      {activeDaySights.length > 0 && (
-        <div className="absolute inset-x-3 bottom-3 z-[450]">
-          <div className="flex items-center gap-1.5 overflow-x-auto rounded-xl border border-[#E5DFD3] bg-[#FBF9F4]/94 px-2.5 py-2 shadow-sm backdrop-blur-md">
-            {activeDaySights.map((wp) => {
-              const isActive = selectedSightId === wp.id
-              return (
-                <button
-                  key={wp.id}
-                  type="button"
-                  onClick={() => handleSelectSightChip(wp)}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition ${
-                    isActive
-                      ? 'border-[#1E1B18] bg-[#1E1B18] text-[#FBF9F4]'
-                      : 'border-[#E5DFD3] bg-white/90 text-[#3A3530] hover:border-[#C65B3B] hover:text-[#C65B3B]'
-                  }`}
-                >
-                  <span
-                    className={`h-2 w-2 shrink-0 rounded-full ${
-                      isActive ? 'bg-[#C65B3B]' : 'bg-[#C65B3B]/80'
-                    }`}
-                  />
-                  <span>{wp.name}</span>
-                </button>
-              )
-            })}
-          </div>
-        </div>
-      )}
     </div>
   )
 }
