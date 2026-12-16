@@ -157,13 +157,13 @@ export function TripDetailView({
       </button>
 
       {/* Compact Editorial Hero Banner */}
-      <div className="relative mt-3.5 h-52 overflow-hidden rounded-3xl border border-[#E5DFD3] sm:h-[272px]">
+      <div className="relative mt-3.5 h-56 overflow-hidden rounded-3xl border border-[#E5DFD3] sm:h-[320px] lg:h-[380px]">
         <img
           src={trip.heroCover || trip.cover}
           alt={trip.title}
-          className="h-full w-full object-cover object-center"
+          className="h-full w-full object-cover object-[50%_68%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
 
         <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
           <div className="flex flex-wrap items-center gap-2 text-xs text-white/85">
@@ -176,7 +176,7 @@ export function TripDetailView({
             </span>
           </div>
 
-          <h1 className="mt-2.5 font-serif-editorial text-2xl font-bold text-white sm:text-4xl">
+          <h1 className="mt-2.5 font-serif-editorial text-2xl font-bold text-white sm:text-3xl lg:text-[34px]">
             {trip.title}
           </h1>
         </div>
