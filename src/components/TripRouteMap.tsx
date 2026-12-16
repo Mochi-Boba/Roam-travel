@@ -42,25 +42,78 @@ function buildCurvedLatLngs(
   return pts
 }
 
-function getLabelPositionStyle(pos: MapWaypoint['labelPos'] = 'right'): string {
+type LabelPos = NonNullable<MapWaypoint['labelPos']>
+
+interface ScreenRect {
+  left: number
+  top: number
+  right: number
+  bottom: number
+}
+
+function getLabelPositionStyle(pos: LabelPos = 'right', offset = 18): string {
   switch (pos) {
     case 'left':
-      return 'right:18px;top:50%;transform:translateY(-50%);'
+      return `right:${offset}px;top:50%;transform:translateY(-50%);`
     case 'top':
-      return 'bottom:18px;left:50%;transform:translateX(-50%);'
+      return `bottom:${offset}px;left:50%;transform:translateX(-50%);`
     case 'bottom':
-      return 'top:18px;left:50%;transform:translateX(-50%);'
+      return `top:${offset}px;left:50%;transform:translateX(-50%);`
     case 'right':
     default:
-      return 'left:18px;top:50%;transform:translateY(-50%);'
+      return `left:${offset}px;top:50%;transform:translateY(-50%);`
   }
+}
+
+function rectsOverlap(a: ScreenRect, b: ScreenRect): boolean {
+  return !(
+    a.right <= b.left ||
+    a.left >= b.right ||
+    a.bottom <= b.top ||
+    a.top >= b.bottom
+  )
+}
+
+function computeLabelRect(
+  x: number,
+  y: number,
+  pos: LabelPos,
+  width: number,
+  height = 22,
+  offset = 13
+): ScreenRect {
+  switch (pos) {
+    case 'left':
+      return { left: x - offset - width, top: y - height / 2, right: x - offset, bottom: y + height / 2 }
+    case 'top':
+      return { left: x - width / 2, top: y - offset - height, right: x + width / 2, bottom: y - offset }
+    case 'bottom':
+      return { left: x - width / 2, top: y + offset, right: x + width / 2, bottom: y + offset + height }
+    case 'right':
+    default:
+      return { left: x + offset, top: y - height / 2, right: x + offset + width, bottom: y + height / 2 }
+  }
+}
+
+function estimatePillWidth(label: string): number {
+  return Math.max(44, label.length * 11 + 18)
 }
 
 function createWaypointIcon(
   wp: MapWaypoint,
-  options: { showLabel?: boolean; showHotelBadge?: boolean; sightIndex?: number } = {}
+  options: {
+    showLabel?: boolean
+    showHotelBadge?: boolean
+    labelPos?: LabelPos
+    isSelected?: boolean
+  } = {}
 ): L.DivIcon {
-  const { showLabel = true, showHotelBadge = false, sightIndex } = options
+  const {
+    showLabel = true,
+    showHotelBadge = false,
+    labelPos,
+    isSelected = false,
+  } = options
 
   if (wp.kind === 'hotel') {
     const brand = detectHotelBrand(wp.name)
@@ -104,12 +157,28 @@ function createWaypointIcon(
   }
 
   if (wp.kind === 'sight') {
-    const label = sightIndex != null ? String(sightIndex) : '·'
+    const dotSize = isSelected ? 12 : 10
+    const anchor = dotSize / 2
+    const posStyle = getLabelPositionStyle(labelPos ?? wp.labelPos ?? 'right', 13)
+    const dotStyle = isSelected
+      ? `width:${dotSize}px;height:${dotSize}px;border-radius:9999px;background:#C65B3B;border:2px solid #FBF9F4;box-shadow:0 0 0 4px rgba(198,91,59,0.22),0 2px 6px rgba(30,27,24,0.28);display:block;`
+      : `width:${dotSize}px;height:${dotSize}px;border-radius:9999px;background:#C65B3B;border:2px solid #FBF9F4;box-shadow:0 2px 6px rgba(30,27,24,0.25);display:block;`
+    const pillStyle = isSelected
+      ? 'background:#1E1B18;color:#FBF9F4;border:1px solid #1E1B18;border-radius:9999px;padding:1px 7px;font-size:11px;font-weight:600;box-shadow:0 3px 10px rgba(30,27,24,0.24);'
+      : 'background:rgba(251,249,244,0.94);color:#1E1B18;border:1px solid #E5DFD3;border-radius:9999px;padding:1px 7px;font-size:11px;font-weight:500;box-shadow:0 2px 6px rgba(30,27,24,0.10);'
+
     return L.divIcon({
       className: '',
-      iconSize: [22, 22],
-      iconAnchor: [11, 11],
-      html: `<div style="width:22px;height:22px;border-radius:9999px;background:#C65B3B;color:#FFFFFF;border:2px solid #FBF9F4;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;box-shadow:0 2px 6px rgba(30,27,24,0.25);cursor:pointer;">${label}</div>`,
+      iconSize: [dotSize, dotSize],
+      iconAnchor: [anchor, anchor],
+      html: `<div style="position:relative;width:${dotSize}px;height:${dotSize}px;cursor:pointer;">
+        <span style="${dotStyle}"></span>
+        ${
+          showLabel
+            ? `<span style="position:absolute;${posStyle}white-space:nowrap;${pillStyle}">${wp.name}</span>`
+            : ''
+        }
+      </div>`,
     })
   }
 
@@ -153,6 +222,7 @@ export function TripRouteMap({
   onMapPickDayRef.current = onMapPickDay
 
   const [zoomLevel, setZoomLevel] = useState<number>(6)
+  const [selectedSightId, setSelectedSightId] = useState<string | null>(null)
 
   const activeDayObj = useMemo(
     () =>
@@ -168,6 +238,18 @@ export function TripRouteMap({
       (w) => w.kind === 'sight' && w.dayNumbers?.includes(selectedDay)
     )
   }, [mapData, selectedDay])
+
+  const isCityWalkDay = useMemo(() => {
+    if (!mapData || selectedDay === null || activeDaySights.length === 0) {
+      return false
+    }
+    return mapData.segments.filter((s) => s.day === selectedDay).length === 0
+  }, [mapData, selectedDay, activeDaySights.length])
+
+  // Clear selected landmark when switching days or trips
+  useEffect(() => {
+    setSelectedSightId(null)
+  }, [selectedDay, trip.id])
 
   // Initialize Leaflet map + ResizeObserver
   useEffect(() => {
@@ -200,6 +282,9 @@ export function TripRouteMap({
 
     map.on('zoomend', () => {
       setZoomLevel(map.getZoom())
+    })
+    map.on('click', () => {
+      setSelectedSightId(null)
     })
 
     const overviewCoords = mapData.waypoints
@@ -237,27 +322,29 @@ export function TripRouteMap({
 
     routeLayer.clearLayers()
 
-    mapData.segments.forEach((seg: MapSegment) => {
-      const isHighlighted = selectedDay === null || seg.day === selectedDay
-      const curveSign = seg.mode === 'train' ? -1.4 : 1
-      const pts = buildCurvedLatLngs(seg.from, seg.to, curveSign)
+    if (!isCityWalkDay) {
+      mapData.segments.forEach((seg: MapSegment) => {
+        const isHighlighted = selectedDay === null || seg.day === selectedDay
+        const curveSign = seg.mode === 'train' ? -1.4 : 1
+        const pts = buildCurvedLatLngs(seg.from, seg.to, curveSign)
 
-      const polyline = L.polyline(pts, {
-        color: '#C65B3B',
-        weight: isHighlighted ? 3.2 : 2,
-        opacity: isHighlighted ? 0.92 : 0.2,
-        lineCap: 'round',
-      })
+        const polyline = L.polyline(pts, {
+          color: '#C65B3B',
+          weight: isHighlighted ? 3.2 : 2,
+          opacity: isHighlighted ? 0.92 : 0.2,
+          lineCap: 'round',
+        })
 
-      polyline.bindTooltip(
-        `<div style="font-weight:600;">Day ${String(seg.day).padStart(2, '0')} · ${seg.label}</div>`,
-        { sticky: true, className: 'roam-leaflet-tooltip' }
-      )
-      polyline.on('click', () => {
-        onMapPickDayRef.current(seg.day)
+        polyline.bindTooltip(
+          `<div style="font-weight:600;">Day ${String(seg.day).padStart(2, '0')} · ${seg.label}</div>`,
+          { sticky: true, className: 'roam-leaflet-tooltip' }
+        )
+        polyline.on('click', () => {
+          onMapPickDayRef.current(seg.day)
+        })
+        polyline.addTo(routeLayer)
       })
-      polyline.addTo(routeLayer)
-    })
+    }
 
     const primaryWaypoints = mapData.waypoints.filter((w) => w.kind !== 'sight')
     const focusCoords: Array<[number, number]> = []
@@ -279,17 +366,23 @@ export function TripRouteMap({
 
     if (focusCoords.length > 0) {
       const bounds = L.latLngBounds(focusCoords)
-      const hasSightsOnly =
-        selectedDay !== null &&
-        activeDaySights.length > 0 &&
-        mapData.segments.filter((s) => s.day === selectedDay).length === 0
-      map.flyToBounds(bounds, {
-        padding: [46, 46],
-        maxZoom: hasSightsOnly ? 14 : selectedDay === null ? 7 : 10,
-        duration: 0.65,
-      })
+      const maxZoom = isCityWalkDay ? 14 : selectedDay === null ? 7 : 10
+      if (activeDaySights.length > 0) {
+        map.flyToBounds(bounds, {
+          paddingTopLeft: [44, 54],
+          paddingBottomRight: [44, 82],
+          maxZoom,
+          duration: 0.65,
+        })
+      } else {
+        map.flyToBounds(bounds, {
+          padding: [46, 46],
+          maxZoom,
+          duration: 0.65,
+        })
+      }
     }
-  }, [mapData, selectedDay, activeDayObj, activeDaySights.length])
+  }, [mapData, selectedDay, activeDayObj, activeDaySights.length, isCityWalkDay])
 
   // Draw city / transfer / hotel markers cleanly without label overlap
   useEffect(() => {
@@ -299,11 +392,6 @@ export function TripRouteMap({
     markerLayer.clearLayers()
 
     const showDetailedHotels = zoomLevel >= 11
-    const isCityWalkDay =
-      selectedDay !== null &&
-      activeDaySights.length > 0 &&
-      mapData.segments.filter((s) => s.day === selectedDay).length === 0
-
     const validTripDaySet = new Set(trip.days.map((d) => d.day))
 
     const primaryWaypoints = mapData.waypoints.filter((w) => w.kind !== 'sight')
@@ -353,7 +441,8 @@ export function TripRouteMap({
       )
 
       if (usableDays.length > 0) {
-        marker.on('click', () => {
+        marker.on('click', (e) => {
+          L.DomEvent.stopPropagation(e)
           const currentIdx =
             selectedDay !== null ? usableDays.indexOf(selectedDay) : -1
           const nextDay =
@@ -366,29 +455,111 @@ export function TripRouteMap({
 
       marker.addTo(markerLayer)
     })
-  }, [mapData, selectedDay, zoomLevel, activeDaySights.length, trip.days])
+  }, [mapData, selectedDay, zoomLevel, isCityWalkDay, trip.days])
 
-  // Draw city sight pins when a specific day with sights is selected OR zoomed in >= 12
+  // Draw city sight pins with screen-space label collision avoidance
   useEffect(() => {
+    const map = mapRef.current
     const sightLayer = sightLayerRef.current
-    if (!sightLayer || !mapData) return
+    if (!map || !sightLayer || !mapData) return
     sightLayer.clearLayers()
 
-    const sightWaypoints = mapData.waypoints.filter((w) => {
+    const visibleSights = mapData.waypoints.filter((w) => {
       if (w.kind !== 'sight') return false
       if (selectedDay !== null) {
         return w.dayNumbers?.includes(selectedDay) ?? false
       }
       return zoomLevel >= 12
     })
+    if (visibleSights.length === 0) return
 
-    sightWaypoints.forEach((wp, idx) => {
+    const zoom = map.getZoom()
+    const showDetailedHotels = zoomLevel >= 11
+    const occupiedRects: ScreenRect[] = []
+
+    // 1. Reserve space for visible hotel badges & right-side labels
+    mapData.waypoints
+      .filter((w) => w.kind === 'hotel')
+      .forEach((wp) => {
+        const isSelectedDayWp =
+          selectedDay !== null && (wp.dayNumbers?.includes(selectedDay) ?? false)
+        if (!showDetailedHotels && !(isCityWalkDay && isSelectedDayWp)) return
+        const pt = map.project(wp.coords, zoom)
+        occupiedRects.push({
+          left: pt.x - 14,
+          top: pt.y - 14,
+          right: pt.x + 14,
+          bottom: pt.y + 14,
+        })
+        const hotelLabelWidth = estimatePillWidth(wp.name)
+        occupiedRects.push({
+          left: pt.x + 16,
+          top: pt.y - 12,
+          right: pt.x + 16 + hotelLabelWidth,
+          bottom: pt.y + 12,
+        })
+      })
+
+    // 2. Reserve space for all visible sight dots so no label covers another dot
+    const projectedPoints = new Map<string, L.Point>()
+    visibleSights.forEach((wp) => {
+      const pt = map.project(wp.coords, zoom)
+      projectedPoints.set(wp.id, pt)
+      occupiedRects.push({
+        left: pt.x - 8,
+        top: pt.y - 8,
+        right: pt.x + 8,
+        bottom: pt.y + 8,
+      })
+    })
+
+    // 3. Process selected sight first so its label always stays visible
+    const orderedSights = [...visibleSights].sort((a, b) => {
+      if (a.id === selectedSightId) return -1
+      if (b.id === selectedSightId) return 1
+      return 0
+    })
+
+    const allDirections: LabelPos[] = ['right', 'left', 'top', 'bottom']
+
+    orderedSights.forEach((wp) => {
+      const pt = projectedPoints.get(wp.id)!
+      const isSelected = wp.id === selectedSightId
+      const preferred: LabelPos = wp.labelPos ?? 'right'
+      const labelWidth = estimatePillWidth(wp.name)
+
+      let showLabel = false
+      let chosenPos: LabelPos = preferred
+
+      if (isSelected) {
+        showLabel = true
+        chosenPos = preferred
+        occupiedRects.push(computeLabelRect(pt.x, pt.y, chosenPos, labelWidth))
+      } else {
+        const candidates = [
+          preferred,
+          ...allDirections.filter((dir) => dir !== preferred),
+        ]
+        for (const dir of candidates) {
+          const rect = computeLabelRect(pt.x, pt.y, dir, labelWidth)
+          if (!occupiedRects.some((existing) => rectsOverlap(rect, existing))) {
+            showLabel = true
+            chosenPos = dir
+            occupiedRects.push(rect)
+            break
+          }
+        }
+      }
+
       const marker = L.marker(wp.coords, {
         icon: createWaypointIcon(wp, {
-          sightIndex: selectedDay !== null ? idx + 1 : undefined,
+          showLabel,
+          labelPos: chosenPos,
+          isSelected,
         }),
-        zIndexOffset: 400,
+        zIndexOffset: isSelected ? 650 : 400,
       })
+
       marker.bindTooltip(
         `<div>
           <div style="font-weight:700;color:#1E1B18;">${wp.name}</div>
@@ -396,16 +567,51 @@ export function TripRouteMap({
         </div>`,
         { direction: 'top', offset: [0, -8], className: 'roam-leaflet-tooltip' }
       )
-      if (wp.dayNumbers && wp.dayNumbers.length > 0) {
-        marker.on('click', () => {
-          onMapPickDayRef.current(wp.dayNumbers![0])
-        })
-      }
+
+      marker.on('click', (e) => {
+        L.DomEvent.stopPropagation(e)
+        if (selectedDay !== null && (wp.dayNumbers?.includes(selectedDay) ?? false)) {
+          setSelectedSightId((prev) => {
+            const next = prev === wp.id ? null : wp.id
+            if (next) {
+              map.panTo(wp.coords, { animate: true, duration: 0.4 })
+            }
+            return next
+          })
+        } else if (wp.dayNumbers && wp.dayNumbers.length > 0) {
+          onMapPickDayRef.current(wp.dayNumbers[0])
+        }
+      })
+
       marker.addTo(sightLayer)
     })
-  }, [mapData, selectedDay, zoomLevel])
+  }, [mapData, selectedDay, zoomLevel, selectedSightId, isCityWalkDay])
 
   if (!mapData) return null
+
+  const handleSelectSightChip = (wp: MapWaypoint) => {
+    const map = mapRef.current
+    if (selectedSightId === wp.id) {
+      setSelectedSightId(null)
+      if (map && activeDaySights.length > 0) {
+        const refitCoords = activeDayObj?.mapFocusCoords?.length
+          ? activeDayObj.mapFocusCoords
+          : activeDaySights.map((s) => s.coords)
+        map.flyToBounds(L.latLngBounds(refitCoords), {
+          paddingTopLeft: [44, 54],
+          paddingBottomRight: [44, 82],
+          maxZoom: 14,
+          duration: 0.5,
+        })
+      }
+      return
+    }
+
+    setSelectedSightId(wp.id)
+    if (map) {
+      map.flyTo(wp.coords, Math.max(map.getZoom(), 15), { duration: 0.5 })
+    }
+  }
 
   const handleResetView = () => {
     onResetOverview()
@@ -468,6 +674,36 @@ export function TripRouteMap({
           <Maximize2 className="h-3.5 w-3.5" />
         </button>
       </div>
+
+      {/* Interactive Landmark Strip for city exploration days */}
+      {activeDaySights.length > 0 && (
+        <div className="absolute inset-x-3 bottom-3 z-[450]">
+          <div className="flex items-center gap-1.5 overflow-x-auto rounded-xl border border-[#E5DFD3] bg-[#FBF9F4]/94 px-2.5 py-2 shadow-sm backdrop-blur-md">
+            {activeDaySights.map((wp) => {
+              const isActive = selectedSightId === wp.id
+              return (
+                <button
+                  key={wp.id}
+                  type="button"
+                  onClick={() => handleSelectSightChip(wp)}
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition ${
+                    isActive
+                      ? 'border-[#1E1B18] bg-[#1E1B18] text-[#FBF9F4]'
+                      : 'border-[#E5DFD3] bg-white/90 text-[#3A3530] hover:border-[#C65B3B] hover:text-[#C65B3B]'
+                  }`}
+                >
+                  <span
+                    className={`h-2 w-2 shrink-0 rounded-full ${
+                      isActive ? 'bg-[#C65B3B]' : 'bg-[#C65B3B]/80'
+                    }`}
+                  />
+                  <span>{wp.name}</span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
     </div>
   )
 }
