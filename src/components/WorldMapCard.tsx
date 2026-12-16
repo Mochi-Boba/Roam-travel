@@ -176,7 +176,9 @@ export function WorldMapCard({
             {isHoveredVisited
               ? hoveredTrips.length > 0
                 ? `去过 · ${hoveredTrips.length} 趟游记`
-                : '已点亮足迹'
+                : hoveredCountry.code === 'CN'
+                  ? '居住地'
+                  : '已点亮足迹'
               : '尚未踏足'}
           </div>
         </div>
