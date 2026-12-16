@@ -120,9 +120,13 @@ function createWaypointIcon(
     const badgeHtml =
       brand === 'intercontinental'
         ? `<div style="width:26px;height:26px;border-radius:9999px;background:#231F1B;color:#C9A462;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;"><span style="width:18px;height:18px;border-radius:9999px;border:1px solid #C9A462;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:11px;font-weight:700;line-height:1;">I</span></div>`
-        : brand === 'holiday_inn'
-          ? `<div style="width:26px;height:26px;border-radius:7px;background:#2E7D47;color:#FFFFFF;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;">H</div>`
-          : `<div style="width:26px;height:26px;border-radius:9999px;background:#1E1B18;color:#FBF9F4;border:2px solid #FBF9F4;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;box-shadow:0 2px 8px rgba(30,27,24,0.28);">宿</div>`
+        : brand === 'crowne_plaza'
+          ? `<div style="width:26px;height:26px;border-radius:7px;background:#7B1F54;color:#FFFFFF;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;letter-spacing:-0.4px;">CP</div>`
+          : brand === 'holiday_inn'
+            ? `<div style="width:26px;height:26px;border-radius:7px;background:#2E7D47;color:#FFFFFF;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;">H</div>`
+            : brand === 'ihg'
+              ? `<div style="width:26px;height:26px;border-radius:7px;background:#D96932;color:#FFFFFF;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800;letter-spacing:-0.3px;">IHG</div>`
+              : `<div style="width:26px;height:26px;border-radius:9999px;background:#1E1B18;color:#FBF9F4;border:2px solid #FBF9F4;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;box-shadow:0 2px 8px rgba(30,27,24,0.28);">宿</div>`
 
     return L.divIcon({
       className: '',

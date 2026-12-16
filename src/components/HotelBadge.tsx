@@ -2,7 +2,9 @@ import { BedDouble } from 'lucide-react'
 
 type HotelBrand =
   | 'intercontinental'
+  | 'crowne_plaza'
   | 'holiday_inn'
+  | 'ihg'
   | 'marriott'
   | 'hilton'
   | 'hyatt'
@@ -13,8 +15,10 @@ type HotelBrand =
 
 export function detectHotelBrand(name: string): HotelBrand {
   const lower = name.toLowerCase()
+  if (lower.includes('皇冠假日') || lower.includes('crowne plaza')) return 'crowne_plaza'
   if (lower.includes('洲际') || lower.includes('intercontinental')) return 'intercontinental'
   if (lower.includes('假日') || lower.includes('holiday inn')) return 'holiday_inn'
+  if (lower.includes('亚斯广场赛道') || lower.includes('ihg')) return 'ihg'
   if (lower.includes('丽思') || lower.includes('ritz')) return 'ritz'
   if (lower.includes('万豪') || lower.includes('marriott')) return 'marriott'
   if (lower.includes('希尔顿') || lower.includes('hilton')) return 'hilton'
@@ -47,6 +51,46 @@ function HotelBrandIcon({ brand }: { brand: HotelBrand }) {
           strokeWidth="1.5"
           strokeLinecap="round"
         />
+      </svg>
+    )
+  }
+
+  if (brand === 'crowne_plaza') {
+    return (
+      <svg viewBox="0 0 20 20" className="h-[18px] w-[18px] shrink-0" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="19" height="19" rx="4.5" fill="#7B1F54" />
+        <text
+          x="10"
+          y="13.2"
+          textAnchor="middle"
+          fill="#FFFFFF"
+          fontSize="8.2"
+          fontWeight="800"
+          fontFamily="sans-serif"
+          letterSpacing="-0.3"
+        >
+          CP
+        </text>
+      </svg>
+    )
+  }
+
+  if (brand === 'ihg') {
+    return (
+      <svg viewBox="0 0 20 20" className="h-[18px] w-[18px] shrink-0" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="19" height="19" rx="4.5" fill="#D96932" />
+        <text
+          x="10"
+          y="12.8"
+          textAnchor="middle"
+          fill="#FFFFFF"
+          fontSize="6.8"
+          fontWeight="800"
+          fontFamily="sans-serif"
+          letterSpacing="-0.3"
+        >
+          IHG
+        </text>
       </svg>
     )
   }
