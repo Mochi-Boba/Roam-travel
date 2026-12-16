@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { BrandMark } from './components/BrandMark'
 import { FootprintOverview } from './components/FootprintOverview'
 import { MomentsGalleryView } from './components/MomentsGalleryView'
 import { Navbar, type NavRoute } from './components/Navbar'
@@ -72,7 +73,6 @@ export function App() {
   return (
     <div className="flex min-h-screen flex-col bg-[#F6F3EC] text-[#1E1B18]">
       <Navbar
-        brandName={SITE_CONFIG.brandName}
         activeNav={activeNav}
         onNavigate={navigate}
       />
@@ -128,7 +128,7 @@ export function App() {
       </main>
 
       <footer className="border-t border-[#E5DFD3] py-8 text-center text-xs text-[#6E665C]">
-        {SITE_CONFIG.brandName} · 世界足迹与旅行手账
+        <BrandMark /> · 世界足迹与旅行手账
       </footer>
 
       <PhotoLightbox

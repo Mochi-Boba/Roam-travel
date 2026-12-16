@@ -1,7 +1,8 @@
+import { BrandMark } from './BrandMark'
+
 export type NavRoute = 'footprint' | 'trips' | 'moments'
 
 interface NavbarProps {
-  brandName: string
   activeNav: NavRoute
   onNavigate: (hash: string) => void
 }
@@ -12,7 +13,7 @@ const NAV_ITEMS: Array<{ id: NavRoute; label: string; hash: string }> = [
   { id: 'moments', label: '瞬间', hash: '#/moments' },
 ]
 
-export function Navbar({ brandName, activeNav, onNavigate }: NavbarProps) {
+export function Navbar({ activeNav, onNavigate }: NavbarProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-[#E5DFD3] bg-[#F6F3EC]/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 sm:px-8">
@@ -22,9 +23,10 @@ export function Navbar({ brandName, activeNav, onNavigate }: NavbarProps) {
             e.preventDefault()
             onNavigate('#/')
           }}
+          aria-label="汤圆&粽"
           className="font-serif-editorial text-xl font-bold tracking-tight text-[#1E1B18] transition hover:text-[#C65B3B]"
         >
-          {brandName}
+          <BrandMark />
         </a>
 
         <nav className="flex items-center gap-6 sm:gap-8" aria-label="主导航">
