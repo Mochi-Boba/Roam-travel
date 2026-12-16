@@ -5,6 +5,7 @@ import {
   Calendar,
   ChevronLeft,
   ChevronRight,
+  Plane,
   TrainFront,
 } from 'lucide-react'
 import { COUNTRY_BY_CODE } from '../data/countries'
@@ -321,7 +322,9 @@ export function TripDetailView({
                     <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6E665C]">
                       {day.transport && (
                         <span className="inline-flex items-center gap-1.5">
-                          {day.transport.includes('火车') ? (
+                          {day.transport.includes('飞机') ? (
+                            <Plane className="h-3.5 w-3.5 text-[#2B5B7D]" />
+                          ) : day.transport.includes('火车') ? (
                             <TrainFront className="h-3.5 w-3.5 text-[#2B5B7D]" />
                           ) : (
                             <Bus className="h-3.5 w-3.5 text-[#C65B3B]" />
@@ -487,6 +490,14 @@ function EditorialPhotoGrid({
   }
 
   if (count === 6) {
+    const allPortrait = photos.every((p) => (p.aspect ?? 'landscape') === 'portrait')
+    if (allPortrait) {
+      return (
+        <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          {photos.map((photo, idx) => renderTile(photo, idx, 'aspect-[3/4]'))}
+        </div>
+      )
+    }
     return (
       <div className="mt-5 space-y-2.5">
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
