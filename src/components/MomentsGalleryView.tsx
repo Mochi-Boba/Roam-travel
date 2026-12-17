@@ -138,9 +138,8 @@ export function MomentsGalleryView({
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
-                <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-[11px] text-white opacity-0 transition duration-300 group-hover:opacity-100">
+                <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center text-[11px] text-white opacity-0 transition duration-300 group-hover:opacity-100">
                   <span className="truncate font-medium">{item.tripTitle}</span>
-                  <span className="shrink-0 tabular-nums">{item.date}</span>
                 </div>
               </div>
 
