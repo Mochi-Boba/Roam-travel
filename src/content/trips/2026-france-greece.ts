@@ -2,11 +2,11 @@ import type { TravelTrip } from '../../types/travel'
 
 export const trip2026FranceGreece: TravelTrip = {
   id: '2026-france-greece',
-  title: '跨洲春旅：巴黎、圣米歇尔山与希腊 8 日',
+  title: '跨洲春旅：巴黎、圣米歇尔山与希腊 9 日',
   seasonLabel: '2026 春 · 五一',
   startDate: '2026-04-26',
   endDate: '2026-05-04',
-  daysCount: 8,
+  daysCount: 9,
   countryCodes: ['FR', 'GR', 'TR', 'PH'],
   routeSummary: [
     '马尼拉',
@@ -20,7 +20,7 @@ export const trip2026FranceGreece: TravelTrip = {
   cover: './photos/2026-france-greece/day06-01-navagio-cliff.jpg',
   heroCover: './photos/2026-france-greece/cover-hero.jpg',
   summary:
-    '从马尼拉西班牙王城出发，经伊斯坦布尔金角湾与波尔多高铁北上巴黎与圣米歇尔山，再用四天飞往扎金索斯沉船湾与蓝洞、在雅典卫城与利卡维托斯山顶看一场爱琴海日落。',
+    '从马尼拉西班牙王城出发，九天里经伊斯坦布尔金角湾与波尔多高铁北上巴黎与圣米歇尔山，再飞往扎金索斯沉船湾与蓝洞、在雅典卫城与利卡维托斯山顶看一场爱琴海日落。',
   mapData: {
     waypoints: [
       // Cities & transit hub
@@ -59,7 +59,7 @@ export const trip2026FranceGreece: TravelTrip = {
         coords: [48.8566, 2.3522],
         kind: 'city',
         subtitle: '卢浮宫 · 凯旋门 · 蒙马特 · 宿 蒙帕纳斯沃科 / 共和国广场皇冠假日',
-        dayNumbers: [2, 3, 4, 5],
+        dayNumbers: [2, 3, 4, 5, 6],
         labelPos: 'top',
         hasHotel: true,
       },
@@ -79,7 +79,7 @@ export const trip2026FranceGreece: TravelTrip = {
         coords: [37.787, 20.8999],
         kind: 'city',
         subtitle: '沉船湾 · 蓝洞岩窟 · 马克里斯海滩',
-        dayNumbers: [6],
+        dayNumbers: [6, 7],
         labelPos: 'left',
       },
       {
@@ -88,7 +88,7 @@ export const trip2026FranceGreece: TravelTrip = {
         coords: [37.9715, 23.7257],
         kind: 'city',
         subtitle: '雅典卫城 · 利卡维托斯山 · 宿 雅典洲际酒店',
-        dayNumbers: [7, 8],
+        dayNumbers: [8, 9],
         labelPos: 'right',
         hasHotel: true,
       },
@@ -123,11 +123,11 @@ export const trip2026FranceGreece: TravelTrip = {
         name: '雅典洲际酒店',
         coords: [37.9599, 23.7213],
         kind: 'hotel',
-        subtitle: 'Day 06–07 住宿（Athenaeum InterContinental Athens）',
-        dayNumbers: [7, 8],
+        subtitle: 'Day 07–08 住宿（Athenaeum InterContinental Athens）',
+        dayNumbers: [8, 9],
       },
 
-      // Sights (51 EXIF-GPS-verified spots across Days 01-08)
+      // Sights (51 EXIF-GPS-verified spots across Days 01-09)
       // Day 01 Manila (6)
       {
         id: 's-manila-cathedral',
@@ -415,14 +415,14 @@ export const trip2026FranceGreece: TravelTrip = {
         labelPos: 'right',
       },
 
-      // Day 06 Zakynthos (8)
+      // Day 07 Zakynthos (8)
       {
         id: 's-bochali-hill',
         name: '博哈利山观景台',
         coords: [37.7905, 20.8947],
         kind: 'sight',
         subtitle: '俯瞰扎金索斯港湾、白墙红瓦与早起流浪猫',
-        dayNumbers: [6],
+        dayNumbers: [7],
         labelPos: 'right',
       },
       {
@@ -431,7 +431,7 @@ export const trip2026FranceGreece: TravelTrip = {
         coords: [37.8565, 20.739],
         kind: 'sight',
         subtitle: '石灰岩山坡下铺开的爱奥尼亚海渐变蓝',
-        dayNumbers: [6],
+        dayNumbers: [7],
         labelPos: 'top',
       },
       {
@@ -440,7 +440,7 @@ export const trip2026FranceGreece: TravelTrip = {
         coords: [37.8015, 20.6842],
         kind: 'sight',
         subtitle: '山村路旁扭曲苍劲的两千年古树干',
-        dayNumbers: [6],
+        dayNumbers: [7],
         labelPos: 'bottom',
       },
       {
@@ -449,7 +449,7 @@ export const trip2026FranceGreece: TravelTrip = {
         coords: [37.8201, 20.6314],
         kind: 'sight',
         subtitle: '两侧白崖合围的避风出海码头',
-        dayNumbers: [6],
+        dayNumbers: [7],
         labelPos: 'left',
       },
       {
@@ -458,7 +458,7 @@ export const trip2026FranceGreece: TravelTrip = {
         coords: [37.8601, 20.6236],
         kind: 'sight',
         subtitle: '奶蓝海水涌上白砾滩与斑驳生锈铁船壳',
-        dayNumbers: [6],
+        dayNumbers: [7],
         labelPos: 'right',
       },
       {
@@ -467,7 +467,7 @@ export const trip2026FranceGreece: TravelTrip = {
         coords: [37.8427, 20.6269],
         kind: 'sight',
         subtitle: '阳光穿透溶洞拱门映出透亮的果冻蓝水色',
-        dayNumbers: [6],
+        dayNumbers: [7],
         labelPos: 'left',
       },
       {
@@ -476,7 +476,7 @@ export const trip2026FranceGreece: TravelTrip = {
         coords: [37.8645, 20.6248],
         kind: 'sight',
         subtitle: '站在百米白崖边垂直俯瞰整座 U 形海湾',
-        dayNumbers: [6],
+        dayNumbers: [7],
         labelPos: 'top',
       },
       {
@@ -485,18 +485,18 @@ export const trip2026FranceGreece: TravelTrip = {
         coords: [37.8784, 20.7254],
         kind: 'sight',
         subtitle: '清透白浪一遍遍冲刷圆润浅色卵石',
-        dayNumbers: [6],
+        dayNumbers: [7],
         labelPos: 'right',
       },
 
-      // Day 07 Athens (7)
+      // Day 08 Athens (7)
       {
         id: 's-hephaestus',
         name: '赫淮斯托斯神庙',
         coords: [37.9755, 23.7212],
         kind: 'sight',
         subtitle: '古市集高丘上保存最完整的多立克石柱群',
-        dayNumbers: [7],
+        dayNumbers: [8],
         labelPos: 'top',
       },
       {
@@ -505,7 +505,7 @@ export const trip2026FranceGreece: TravelTrip = {
         coords: [37.9734, 23.7226],
         kind: 'sight',
         subtitle: '拜占庭圣使徒小教堂、青铜雕塑与绿树林荫',
-        dayNumbers: [7],
+        dayNumbers: [8],
         labelPos: 'right',
       },
       {
@@ -514,7 +514,7 @@ export const trip2026FranceGreece: TravelTrip = {
         coords: [37.9702, 23.7277],
         kind: 'sight',
         subtitle: '卫城南坡石阶遗迹与古老半圆看台',
-        dayNumbers: [7],
+        dayNumbers: [8],
         labelPos: 'right',
       },
       {
@@ -523,7 +523,7 @@ export const trip2026FranceGreece: TravelTrip = {
         coords: [37.9712, 23.7246],
         kind: 'sight',
         subtitle: '罗马式三层拱窗残垣与扇形大理石看台',
-        dayNumbers: [7],
+        dayNumbers: [8],
         labelPos: 'left',
       },
       {
@@ -532,7 +532,7 @@ export const trip2026FranceGreece: TravelTrip = {
         coords: [37.972, 23.727],
         kind: 'sight',
         subtitle: '胜利女神神庙、伊瑞克提翁少女柱与帕特农蓝天',
-        dayNumbers: [7],
+        dayNumbers: [8],
         labelPos: 'top',
       },
       {
@@ -541,7 +541,7 @@ export const trip2026FranceGreece: TravelTrip = {
         coords: [37.9691, 23.7203],
         kind: 'sight',
         subtitle: '从对面松林高丘回望卫城全景的开阔视角',
-        dayNumbers: [7],
+        dayNumbers: [8],
         labelPos: 'left',
       },
       {
@@ -550,18 +550,18 @@ export const trip2026FranceGreece: TravelTrip = {
         coords: [37.9815, 23.7431],
         kind: 'sight',
         subtitle: '看雅典白房子、远山与点灯卫城坠入晚霞夜幕',
-        dayNumbers: [7],
+        dayNumbers: [8],
         labelPos: 'right',
       },
 
-      // Day 08 Athens (5)
+      // Day 09 Athens (5)
       {
         id: 's-plaka',
         name: '普拉卡老城区',
         coords: [37.973, 23.7302],
         kind: 'sight',
         subtitle: '阳光下的手工凉鞋铺、纪念品货架与街头树影',
-        dayNumbers: [8],
+        dayNumbers: [9],
         labelPos: 'left',
       },
       {
@@ -570,7 +570,7 @@ export const trip2026FranceGreece: TravelTrip = {
         coords: [37.9799, 23.7338],
         kind: 'sight',
         subtitle: '爱奥尼亚大理石柱廊与高柱顶雅典娜、阿波罗像',
-        dayNumbers: [8],
+        dayNumbers: [9],
         labelPos: 'top',
       },
       {
@@ -579,7 +579,7 @@ export const trip2026FranceGreece: TravelTrip = {
         coords: [37.9755, 23.7354],
         kind: 'sight',
         subtitle: '对称喷泉、棕榈大道与通往老城的坡路',
-        dayNumbers: [8],
+        dayNumbers: [9],
         labelPos: 'right',
       },
       {
@@ -588,7 +588,7 @@ export const trip2026FranceGreece: TravelTrip = {
         coords: [37.97, 23.7323],
         kind: 'sight',
         subtitle: '空旷草地旁孤立高耸的科林斯式石柱',
-        dayNumbers: [8],
+        dayNumbers: [9],
         labelPos: 'left',
       },
       {
@@ -597,7 +597,7 @@ export const trip2026FranceGreece: TravelTrip = {
         coords: [37.9694, 23.7402],
         kind: 'sight',
         subtitle: '晴空下微风鼓动的整排白色大理石看台与旗帜',
-        dayNumbers: [8],
+        dayNumbers: [9],
         labelPos: 'right',
       },
     ],
@@ -635,8 +635,8 @@ export const trip2026FranceGreece: TravelTrip = {
         from: [48.8566, 2.3522],
         to: [37.787, 20.8999],
         mode: 'flight',
-        label: '转机飞行 · 巴黎 → 扎金索斯（5月1日）',
-        day: 0,
+        label: '转机飞行 · 巴黎 → 雅典 → 扎金索斯',
+        day: 6,
       },
       {
         from: [37.787, 20.8999],
@@ -723,7 +723,7 @@ export const trip2026FranceGreece: TravelTrip = {
       date: '2026.04.28',
       title: '圣米歇尔山与 Meandres 盐沼绵羊',
       stops: ['圣米歇尔山', 'Meandres S 弯盐沼牧场', '巴黎蒙帕纳斯'],
-      transport: '高铁 + 2路大巴往返（巴黎蒙帕纳斯 ⇄ 圣米歇尔山）',
+      transport: '高铁 + 大巴往返（巴黎蒙帕纳斯 ⇄ 圣米歇尔山）',
       hotel: '巴黎蒙帕纳斯沃科酒店',
       note: '早起七点半从蒙帕纳斯坐高铁出发，转乘大巴一路开进诺曼底，正午走到木栈桥头时，潮水正好退成一大片泛光的银灰色滩涂。孤岛顶端的修道院尖塔直接刺进大朵白云里，穿过挤满游客的中世纪石阶小街往高处走，花岗岩矮墙外全是海鸥在迎风滑翔，其中一只干脆停在石垛上张开翅膀摆足了架势。下午坐摆渡车到第二站 Meandres 下车，踩进一片望不到边的浅绿盐沼草地，S 形浅溪弯弯绕绕延向天边，成群结队的羊儿低头啃着青草，抬头还能望见远天尽头小巧清晰的圣米歇尔山剪影。一直玩到傍晚再乘大巴到雷恩转高铁，深夜十点多回到蒙帕纳斯。',
       photos: [
@@ -861,10 +861,32 @@ export const trip2026FranceGreece: TravelTrip = {
     },
     {
       day: 6,
+      date: '2026.05.01',
+      title: '告别巴黎，经雅典飞抵扎金索斯',
+      stops: ['巴黎戴高乐机场', '雅典转机', '扎金索斯'],
+      transport: '飞机（巴黎 → 雅典转机 → 扎金索斯）',
+      note: '上午沿着歌剧院、老佛爷与巴黎春天一带再慢慢逛了一圈，午后前往戴高乐机场，候机厅木墙上印着一行白字：“PARIS NE VOUS OUBLIERA PAS”。先飞往雅典中转，傍晚八点多换乘短途航班降落扎金索斯，机翼外云层与大海之间透出一道暖橘色晚霞，把整片爱奥尼亚海岸线映得温柔而幽深。',
+      photos: [
+        {
+          src: './photos/2026-france-greece/may01-01-cdg-farewell.jpg',
+          aspect: 'portrait',
+          caption: '戴高乐机场候机厅木墙上的告别语“PARIS NE VOUS OUBLIERA PAS”',
+          location: '巴黎戴高乐机场 · 巴黎',
+        },
+        {
+          src: './photos/2026-france-greece/may01-02-ionian-dusk.jpg',
+          aspect: 'portrait',
+          caption: '暮色云隙透出一抹橘红晚霞，俯瞰爱奥尼亚海与扎金索斯海岸',
+          location: '高空降落 · 扎金索斯',
+        },
+      ],
+    },
+    {
+      day: 7,
       date: '2026.05.02',
       title: '扎金索斯果冻海：沉船湾与蓝洞出海日',
       stops: ['博哈利山', '千年橄榄树', '沉船湾海面', '蓝洞', '悬崖观景台', '马克里斯白石滩'],
-      transport: '前一日飞抵扎金索斯，当日环岛出海，晚班机飞雅典',
+      transport: '扎金索斯环岛包车出海 · 晚班飞机（扎金索斯 → 雅典）',
       hotel: '雅典洲际酒店',
       note: '清早从博哈利山顶看着港湾与小岛在多云的天色下醒来，沿途看过山村两千岁的古橄榄树后，一路驱车到波尔托·维罗米港口登船出海。云朵刚好在九十点间散开，船一拐过巨大惨白陡峭的石灰岩岬角，视线瞬间被大片牛奶蓝与湖水蓝的海浪灌满，那艘搁浅半世纪的锈红沉船正安安静静卧在白色月牙沙滩中心。钻进海蚀蓝洞时，阳光在水底折射出透明的果冻碧绿，连峭壁上的岩石都被染亮。下午登顶悬崖观景台从百米正上方俯瞰整座 U 形湾后，再去马克里斯吉亚洛斯白石滩听海浪拍岸，赶在夜晚飞向雅典。',
       photos: [
@@ -907,7 +929,7 @@ export const trip2026FranceGreece: TravelTrip = {
       ],
     },
     {
-      day: 7,
+      day: 8,
       date: '2026.05.03',
       title: '雅典卫城与古市集：穿行三千年大理石间',
       stops: ['赫淮斯托斯神庙', '雅典古市集', '阿迪库斯剧场', '雅典卫城', '菲洛帕波斯山', '利卡维托斯山日落'],
@@ -954,7 +976,7 @@ export const trip2026FranceGreece: TravelTrip = {
       ],
     },
     {
-      day: 8,
+      day: 9,
       date: '2026.05.04',
       title: '雅典科学院白柱廊与大理石体育场',
       stops: ['普拉卡老区', '雅典科学院', '宪法广场', '宙斯神庙', '帕纳辛纳克体育场'],
