@@ -276,7 +276,7 @@ export function TripRouteMap({
       'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
       {
         maxZoom: 18,
-        minZoom: 4,
+        minZoom: 2,
         attribution:
           'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, OpenStreetMap contributors',
       }
@@ -340,13 +340,20 @@ export function TripRouteMap({
           lineCap: 'round',
         })
 
+        const tooltipText =
+          seg.day > 0
+            ? `Day ${String(seg.day).padStart(2, '0')} · ${seg.label}`
+            : seg.label
+
         polyline.bindTooltip(
-          `<div style="font-weight:600;">Day ${String(seg.day).padStart(2, '0')} · ${seg.label}</div>`,
+          `<div style="font-weight:600;">${tooltipText}</div>`,
           { sticky: true, className: 'roam-leaflet-tooltip' }
         )
-        polyline.on('click', () => {
-          onMapPickDayRef.current(seg.day)
-        })
+        if (seg.day > 0) {
+          polyline.on('click', () => {
+            onMapPickDayRef.current(seg.day)
+          })
+        }
         polyline.addTo(routeLayer)
       })
     }
