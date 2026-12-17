@@ -117,7 +117,6 @@ export function App() {
           {route.view === 'moments' && (
             <MomentsGalleryView
               photos={stats.allPhotos}
-              years={stats.years}
               onOpenLightbox={setLightboxInput}
             />
           )}

@@ -17,16 +17,13 @@ function shufflePhotos(items: MomentPhotoItem[]): MomentPhotoItem[] {
 
 interface MomentsGalleryViewProps {
   photos: MomentPhotoItem[]
-  years: string[]
   onOpenLightbox: (input: LightboxInput) => void
 }
 
 export function MomentsGalleryView({
   photos,
-  years,
   onOpenLightbox,
 }: MomentsGalleryViewProps) {
-  const [selectedYear, setSelectedYear] = useState<string>('ALL')
   const [selectedCountry, setSelectedCountry] = useState<string>('ALL')
 
   const shuffledPhotos = useMemo(() => shufflePhotos(photos), [photos])
@@ -42,14 +39,11 @@ export function MomentsGalleryView({
   }, [photos])
 
   const filteredPhotos = useMemo(() => {
-    return shuffledPhotos.filter((p) => {
-      if (selectedYear !== 'ALL' && p.year !== selectedYear) return false
-      if (selectedCountry !== 'ALL' && !p.countryCodes.includes(selectedCountry)) {
-        return false
-      }
-      return true
-    })
-  }, [shuffledPhotos, selectedYear, selectedCountry])
+    if (selectedCountry === 'ALL') return shuffledPhotos
+    return shuffledPhotos.filter((p) =>
+      p.countryCodes.includes(selectedCountry)
+    )
+  }, [shuffledPhotos, selectedCountry])
 
   const lightboxPhotos = useMemo(
     () =>
@@ -78,64 +72,32 @@ export function MomentsGalleryView({
           跨过年份与国界，把那些不想忘记的光线与风景铺成一面墙。
         </p>
 
-        <div className="mt-5 flex flex-wrap items-center gap-2">
-          <div className="flex flex-wrap items-center gap-1.5">
+        <div className="mt-5 flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setSelectedCountry('ALL')}
+            className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
+              selectedCountry === 'ALL'
+                ? 'bg-[#C65B3B] text-white'
+                : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
+            }`}
+          >
+            全部目的地
+          </button>
+          {availableCountries.map((c) => (
             <button
+              key={c.code}
               type="button"
-              onClick={() => setSelectedYear('ALL')}
+              onClick={() => setSelectedCountry(c.code)}
               className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
-                selectedYear === 'ALL'
-                  ? 'bg-[#1E1B18] text-[#F6F3EC]'
-                  : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
-              }`}
-            >
-              全部年份
-            </button>
-            {years.map((y) => (
-              <button
-                key={y}
-                type="button"
-                onClick={() => setSelectedYear(y)}
-                className={`tabular-nums rounded-full px-3.5 py-1 text-xs font-medium transition ${
-                  selectedYear === y
-                    ? 'bg-[#1E1B18] text-[#F6F3EC]'
-                    : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
-                }`}
-              >
-                {y}
-              </button>
-            ))}
-          </div>
-
-          <span className="hidden text-[#D6CFC2] sm:inline">|</span>
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setSelectedCountry('ALL')}
-              className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
-                selectedCountry === 'ALL'
+                selectedCountry === c.code
                   ? 'bg-[#C65B3B] text-white'
                   : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
               }`}
             >
-              全部目的地
+              {c.nameZh}
             </button>
-            {availableCountries.map((c) => (
-              <button
-                key={c.code}
-                type="button"
-                onClick={() => setSelectedCountry(c.code)}
-                className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
-                  selectedCountry === c.code
-                    ? 'bg-[#C65B3B] text-white'
-                    : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
-                }`}
-              >
-                {c.nameZh}
-              </button>
-            ))}
-          </div>
+          ))}
         </div>
       </div>
 
