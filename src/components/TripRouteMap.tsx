@@ -131,7 +131,15 @@ function createWaypointIcon(
                 ? `<div style="width:26px;height:26px;border-radius:7px;background:#2E7D47;color:#FFFFFF;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;">H</div>`
                 : brand === 'ihg'
                   ? `<div style="width:26px;height:26px;border-radius:7px;background:#D96932;color:#FFFFFF;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800;letter-spacing:-0.3px;">IHG</div>`
-                  : `<div style="width:26px;height:26px;border-radius:9999px;background:#1E1B18;color:#FBF9F4;border:2px solid #FBF9F4;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;box-shadow:0 2px 8px rgba(30,27,24,0.28);">宿</div>`
+                  : brand === 'clarion'
+                    ? `<div style="width:26px;height:26px;border-radius:9999px;background:#1F1D1B;color:#F6F1E7;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;"><span style="width:18px;height:18px;border-radius:9999px;border:1px solid #D9C6A3;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:10.5px;font-weight:700;line-height:1;">C</span></div>`
+                    : brand === 'quality'
+                      ? `<div style="width:26px;height:26px;border-radius:7px;background:#1B4965;color:#FFFFFF;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;">Q</div>`
+                      : brand === 'fosshotel'
+                        ? `<div style="width:26px;height:26px;border-radius:7px;background:#1D3557;color:#FFFFFF;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;">F</div>`
+                        : brand === 'hotel_101'
+                          ? `<div style="width:26px;height:26px;border-radius:7px;background:#181818;color:#FFFFFF;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;font-size:8.2px;font-weight:800;letter-spacing:-0.4px;">101</div>`
+                          : `<div style="width:26px;height:26px;border-radius:9999px;background:#1E1B18;color:#FBF9F4;border:2px solid #FBF9F4;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;box-shadow:0 2px 8px rgba(30,27,24,0.28);">宿</div>`
 
     return L.divIcon({
       className: '',

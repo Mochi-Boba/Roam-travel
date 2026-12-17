@@ -7,6 +7,10 @@ type HotelBrand =
   | 'holiday_inn'
   | 'voco'
   | 'ihg'
+  | 'clarion'
+  | 'quality'
+  | 'fosshotel'
+  | 'hotel_101'
   | 'marriott'
   | 'hilton'
   | 'hyatt'
@@ -23,6 +27,10 @@ export function detectHotelBrand(name: string): HotelBrand {
   if (lower.includes('voco') || lower.includes('沃科')) return 'voco'
   if (lower.includes('假日') || lower.includes('holiday inn')) return 'holiday_inn'
   if (lower.includes('亚斯广场赛道') || lower.includes('ihg')) return 'ihg'
+  if (lower.includes('clarion') || lower.includes('克拉丽奥')) return 'clarion'
+  if (lower.includes('quality') || lower.includes('凯富')) return 'quality'
+  if (lower.includes('fosshotel') || lower.includes('福斯')) return 'fosshotel'
+  if (lower.includes('101')) return 'hotel_101'
   if (lower.includes('丽思') || lower.includes('ritz')) return 'ritz'
   if (lower.includes('万豪') || lower.includes('marriott')) return 'marriott'
   if (lower.includes('希尔顿') || lower.includes('hilton')) return 'hilton'
@@ -197,6 +205,84 @@ function HotelBrandIcon({ brand }: { brand: HotelBrand }) {
           strokeWidth="1.6"
           strokeLinecap="round"
         />
+      </svg>
+    )
+  }
+
+  if (brand === 'clarion') {
+    return (
+      <svg viewBox="0 0 20 20" className="h-[18px] w-[18px] shrink-0" aria-hidden="true">
+        <circle cx="10" cy="10" r="9.5" fill="#1F1D1B" />
+        <circle cx="10" cy="10" r="7.4" fill="none" stroke="#D9C6A3" strokeWidth="1" />
+        <text
+          x="10"
+          y="13.5"
+          textAnchor="middle"
+          fill="#F6F1E7"
+          fontSize="10"
+          fontWeight="700"
+          fontFamily="Georgia, serif"
+        >
+          C
+        </text>
+      </svg>
+    )
+  }
+
+  if (brand === 'quality') {
+    return (
+      <svg viewBox="0 0 20 20" className="h-[18px] w-[18px] shrink-0" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="19" height="19" rx="4.5" fill="#1B4965" />
+        <text
+          x="10"
+          y="13.6"
+          textAnchor="middle"
+          fill="#FFFFFF"
+          fontSize="10.2"
+          fontWeight="800"
+          fontFamily="sans-serif"
+        >
+          Q
+        </text>
+      </svg>
+    )
+  }
+
+  if (brand === 'fosshotel') {
+    return (
+      <svg viewBox="0 0 20 20" className="h-[18px] w-[18px] shrink-0" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="19" height="19" rx="4.5" fill="#1D3557" />
+        <text
+          x="10"
+          y="13.6"
+          textAnchor="middle"
+          fill="#FFFFFF"
+          fontSize="10.2"
+          fontWeight="800"
+          fontFamily="sans-serif"
+        >
+          F
+        </text>
+      </svg>
+    )
+  }
+
+  if (brand === 'hotel_101') {
+    return (
+      <svg viewBox="0 0 20 20" className="h-[18px] w-[18px] shrink-0" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="19" height="19" rx="4.5" fill="#181818" />
+        <text
+          x="10"
+          y="12.7"
+          textAnchor="middle"
+          fill="#FFFFFF"
+          fontSize="7.4"
+          fontWeight="800"
+          fontFamily="sans-serif"
+          letterSpacing="-0.4"
+        >
+          101
+        </text>
       </svg>
     )
   }

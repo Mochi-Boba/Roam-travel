@@ -7,8 +7,9 @@ export const trip2026NorwayIceland: TravelTrip = {
   startDate: '2026-09-24',
   endDate: '2026-10-04',
   daysCount: 11,
-  countryCodes: ['NO', 'IS', 'DE'],
+  countryCodes: ['NO', 'IS', 'SE', 'DE'],
   routeSummary: [
+    '哥德堡',
     '奥斯陆',
     '弗洛姆',
     '卑尔根',
@@ -23,18 +24,28 @@ export const trip2026NorwayIceland: TravelTrip = {
   cover: './photos/2026-norway-iceland/day02-02-bergen-bryggen-night.jpg',
   heroCover: './photos/2026-norway-iceland/cover-hero.jpg',
   summary:
-    '从奥斯陆歌剧院与蒙克美术馆出发，走挪威缩影一路驶向卑尔根布吕根木屋、翻越精灵之路下探盖朗厄尔峡湾；再跨越大西洋自驾冰岛黄金圈、高地双子瀑布、瓦特纳蓝冰洞、黑沙滩与斯奈山半岛，末日在法兰克福美因河晨光中收尾。',
+    '从瑞典哥德堡乘大巴北上奥斯陆出发，走挪威缩影一路驶向卑尔根布吕根木屋、翻越精灵之路下探盖朗厄尔峡湾；再跨越大西洋自驾冰岛黄金圈、高地双子瀑布、瓦特纳蓝冰洞、黑沙滩与斯奈山半岛，末日在法兰克福美因河晨光中收尾。',
   mapData: {
     waypoints: [
       // Cities & key hubs
+      {
+        id: 'city-gothenburg',
+        name: '哥德堡',
+        coords: [57.7089, 11.9746],
+        kind: 'city',
+        subtitle: '行程起点 · 乘大巴前往奥斯陆',
+        dayNumbers: [1],
+        labelPos: 'bottom',
+      },
       {
         id: 'city-oslo',
         name: '奥斯陆',
         coords: [59.9139, 10.7522],
         kind: 'city',
-        subtitle: '歌剧院 · 蒙克美术馆 · 阿克什胡斯码头',
+        subtitle: '歌剧院 · 蒙克美术馆 · 宿 奥斯陆克拉丽奥酒店',
         dayNumbers: [1, 2],
         labelPos: 'right',
+        hasHotel: true,
       },
       {
         id: 'transfer-flam',
@@ -51,36 +62,40 @@ export const trip2026NorwayIceland: TravelTrip = {
         name: '卑尔根',
         coords: [60.3913, 5.3221],
         kind: 'city',
-        subtitle: '布吕根彩色木屋 · 鱼市 · 峡湾港湾',
+        subtitle: '布吕根彩色木屋 · 鱼市 · 宿 卑尔根海军上将克拉丽奥酒店',
         dayNumbers: [2, 3],
         labelPos: 'left',
+        hasHotel: true,
       },
       {
         id: 'city-alesund',
         name: '奥勒松',
         coords: [62.4722, 6.1495],
         kind: 'city',
-        subtitle: '阿斯蓬运河 · 阿克斯拉山顶夜景',
-        dayNumbers: [3, 4, 5, 6],
+        subtitle: '阿斯蓬运河 · 阿克斯拉山 · 宿 奥勒松凯富酒店',
+        dayNumbers: [3, 4, 5],
         labelPos: 'left',
+        hasHotel: true,
       },
       {
         id: 'city-geiranger',
         name: '盖朗厄尔',
         coords: [62.1008, 7.2059],
         kind: 'city',
-        subtitle: '精灵之路 · 老鹰之路 · 峡湾七姐妹瀑布',
+        subtitle: '精灵之路 · 峡湾游船 · 宿 盖朗厄尔联合温泉酒店',
         dayNumbers: [4, 5],
         labelPos: 'right',
+        hasHotel: true,
       },
       {
         id: 'city-golden-circle',
         name: '冰岛黄金圈',
         coords: [64.2559, -20.5174],
         kind: 'city',
-        subtitle: '凯里兹火山口 · 蓝色秘境瀑布 · 间歇泉 · 黄金瀑布',
+        subtitle: '凯里兹火山口 · 蓝秘境瀑布 · 宿 高地中心赫劳内雅尔酒店',
         dayNumbers: [6, 7],
         labelPos: 'top',
+        hasHotel: true,
       },
       {
         id: 'transfer-highlands',
@@ -97,18 +112,20 @@ export const trip2026NorwayIceland: TravelTrip = {
         name: '瓦特纳与冰河湖',
         coords: [64.048, -16.1809],
         kind: 'city',
-        subtitle: '瓦特纳蓝冰洞徒步 · 杰古沙龙冰河湖 · 钻石沙滩',
+        subtitle: '瓦特纳蓝冰洞徒步 · 钻石沙滩 · 宿 冰河湖福斯酒店',
         dayNumbers: [7, 8, 9],
         labelPos: 'right',
+        hasHotel: true,
       },
       {
         id: 'city-reykjavik',
         name: '雷克雅未克',
         coords: [64.1466, -21.9426],
         kind: 'city',
-        subtitle: '哈尔格林姆斯大教堂 · 彩虹街',
-        dayNumbers: [6, 9, 10],
+        subtitle: '哈尔格林姆斯大教堂 · 彩虹街 · 宿 雷克雅未克 101 酒店',
+        dayNumbers: [9, 10],
         labelPos: 'left',
+        hasHotel: true,
       },
       {
         id: 'city-snaefellsnes',
@@ -127,6 +144,64 @@ export const trip2026NorwayIceland: TravelTrip = {
         subtitle: '罗马贝格广场 · 铁桥美因河晨景 · 欧元雕塑',
         dayNumbers: [11],
         labelPos: 'right',
+      },
+
+      // Hotels
+      {
+        id: 'hotel-oslo-clarion',
+        name: '奥斯陆克拉丽奥酒店',
+        coords: [59.908, 10.7577],
+        kind: 'hotel',
+        subtitle: 'Day 01 住宿（Clarion Hotel Oslo）',
+        dayNumbers: [1],
+      },
+      {
+        id: 'hotel-bergen-clarion',
+        name: '卑尔根海军上将克拉丽奥酒店',
+        coords: [60.3959, 5.32],
+        kind: 'hotel',
+        subtitle: 'Day 02 住宿（Clarion Hotel Admiral）',
+        dayNumbers: [2, 3],
+      },
+      {
+        id: 'hotel-alesund-quality',
+        name: '奥勒松凯富酒店',
+        coords: [62.4756, 6.1553],
+        kind: 'hotel',
+        subtitle: 'Day 03 & Day 05 住宿（Quality Hotel Ålesund）',
+        dayNumbers: [3, 5],
+      },
+      {
+        id: 'hotel-geiranger-union',
+        name: '盖朗厄尔联合温泉酒店',
+        coords: [62.097, 7.2105],
+        kind: 'hotel',
+        subtitle: 'Day 04 住宿（Hotel Union Geiranger Bad & Spa）',
+        dayNumbers: [4, 5],
+      },
+      {
+        id: 'hotel-iceland-hrauneyjar',
+        name: '高地中心赫劳内雅尔酒店',
+        coords: [64.1966, -19.2845],
+        kind: 'hotel',
+        subtitle: 'Day 06 住宿（The Highland Center Hrauneyjar）',
+        dayNumbers: [6, 7],
+      },
+      {
+        id: 'hotel-iceland-fosshotel',
+        name: '冰河湖福斯酒店',
+        coords: [63.9006, -16.6079],
+        kind: 'hotel',
+        subtitle: 'Day 07–08 住宿（Fosshotel Glacier Lagoon）',
+        dayNumbers: [7, 8, 9],
+      },
+      {
+        id: 'hotel-reykjavik-101',
+        name: '雷克雅未克 101 酒店',
+        coords: [64.1474, -21.9335],
+        kind: 'hotel',
+        subtitle: 'Day 09 住宿（101 Hotel Reykjavík）',
+        dayNumbers: [9, 10],
       },
 
       // Sights (55 EXIF-GPS-verified spots across Days 01-11)
@@ -649,6 +724,13 @@ export const trip2026NorwayIceland: TravelTrip = {
     ],
     segments: [
       {
+        from: [57.7089, 11.9746],
+        to: [59.9139, 10.7522],
+        mode: 'bus',
+        label: '大巴 · 哥德堡 → 奥斯陆',
+        day: 1,
+      },
+      {
         from: [59.9139, 10.7522],
         to: [60.8629, 7.114],
         mode: 'train',
@@ -742,6 +824,7 @@ export const trip2026NorwayIceland: TravelTrip = {
       title: '初见奥斯陆：歌剧院海鸥与蒙克《呐喊》',
       stops: ['奥斯陆歌剧院', '蒙克美术馆', '阿克什胡斯街区', '奥斯陆大教堂'],
       transport: '大巴（哥德堡 → 奥斯陆）· 奥斯陆老城步行',
+      hotel: '奥斯陆克拉丽奥酒店',
       note: '傍晚前从哥德堡乘大巴抵达奥斯陆，阴云微冷的海风刚好吹在港湾上。顺着奥斯陆歌剧院斜斜铺入峡湾的白色大理石屋顶走上去，几只不怕人的大海鸥就蹲在石栏边看远处漂在水里的玻璃雕塑 She Lies。走进灰白色折角大楼蒙克美术馆看了《呐喊》原作，出来时港湾木栈道落满成片海鸥；顺着带电车轨的老街慢逛到 Fuglen 附近和大教堂尖塔前，北欧的清凉秋意正浓。',
       photos: [
         {
@@ -788,6 +871,7 @@ export const trip2026NorwayIceland: TravelTrip = {
       title: '挪威缩影：高山铁路、窄湾瀑布与卑尔根夜灯',
       stops: ['哈当厄尔高原', '米达尔', '弗洛姆', '纳柔依峡湾', '沃斯', '卑尔根布吕根'],
       transport: '火车（奥斯陆 → 米达尔 → 弗洛姆）· 峡湾游船（弗洛姆 → 居德旺恩）· 大巴+火车至卑尔根',
+      hotel: '卑尔根海军上将克拉丽奥酒店',
       note: '清早搭八点多的火车离开奥斯陆一路爬上海拔高地，窗外很快换成了金黄秋草、积雪山梁与孤零零蹲在水塘边的木屋。正午过米达尔换乘墨绿复古的弗洛姆高山小火车向下俯冲，在中途肖斯瀑布停下来听着轰鸣水声喘了口气。下午转乘游船滑进云雾缭绕的艾于兰与纳柔依峡湾，墨绿陡壁上挂满丝线一样的白色秋瀑；经居德旺恩搭大巴穿过雨中的沃斯石教堂，晚上九点踩着雨后湿地来到卑尔根码头——整排暖色灯光倒映在水面上，彩色布吕根木屋美得安静又热烈。',
       photos: [
         {
@@ -834,6 +918,7 @@ export const trip2026NorwayIceland: TravelTrip = {
       title: '清晨布吕根鱼市，飞抵奥勒松看双道彩虹',
       stops: ['布吕根木屋群', '卑尔根鱼市', '奥勒松运河', '阿克斯拉山观景台'],
       transport: '飞机（卑尔根 → 奥勒松）· 奥勒松市区步行',
+      hotel: '奥勒松凯富酒店',
       note: '上午放晴的阳光照亮卑尔根港湾，近看红白黄三色木屋老街比昨晚更生动鲜明，木屋缝里满是画着巨魔和彩色小房子的纪念品橱窗，逛过鱼市尝了三文鱼便匆匆赶往机场。下午搭双螺旋桨小飞机向北降落海岛城奥勒松，雨云刚过就在海峡上空画出双道完整的巨型彩虹。沿阿斯蓬运河漫步时两旁都是柔和的新艺术尖顶屋，傍晚爬上阿克斯拉山顶观景台，正好赶上暮蓝天光与万家灯火同时亮起，整座岛连绵卧在海面之上。',
       photos: [
         {
@@ -880,6 +965,7 @@ export const trip2026NorwayIceland: TravelTrip = {
       title: '精灵之路发卡弯，骑行下探盖朗厄尔峡湾',
       stops: ['精灵之路', '古德布兰兹幽谷', '老鹰之路', '盖朗厄尔峡湾', '弗里达尔斯尤威', '朱普瓦特内湖'],
       transport: '大巴+渡轮经精灵之路进盖朗厄尔 · 山谷与高原骑行',
+      hotel: '盖朗厄尔联合温泉酒店',
       note: '早晨七点过从奥勒松海湾迎着绯红晨霞出发，翻越十道之字形陡壁公路精灵之路时，山谷里全是冰水与金黄碎岩；路过古德布兰兹幽谷白水滚滚，再跨渡轮从老鹰之路俯冲进深绿色的盖朗厄尔峡湾。下午趁天朗气清骑上单车挑战千山坡道，先停在弗里达尔斯尤威悬崖石椅远眺谷底村庄与海面，一路骑上写着 1000m Havet 的石碑旁，直至清冷高处的朱普瓦特内冰湖边看群山倒影。',
       photos: [
         {
@@ -926,6 +1012,7 @@ export const trip2026NorwayIceland: TravelTrip = {
       title: '峡湾游船穿过七姐妹瀑布，夜返奥勒松',
       stops: ['Storfossen 瀑布', '七姐妹瀑布', '求婚者瀑布', '奥勒松海港夜色'],
       transport: '盖朗厄尔峡湾游船（盖朗厄尔 → 奥勒松）',
+      hotel: '奥勒松凯富酒店',
       note: '中午沿着绕镇流下的 Storfossen 湍流走到小村尽头木屋，大邮轮正静静停在雾色半拢的盖朗厄尔水面中央。下午三点登上开往奥勒松的游船，迎着清冽风声看着几百米垂直绝壁一点点从船两侧往后退去——七姐妹瀑布拉成一道道细白水帘垂直跌进墨蓝海水里，水面船尾拖出一道长长的银白尾迹。傍晚回到奥勒松老街吃过暖食，海港暮天上拉满一道道暖黄和绯紫色的层云，夜灯倒映在水波里静静摇晃。',
       photos: [
         {
@@ -972,6 +1059,7 @@ export const trip2026NorwayIceland: TravelTrip = {
       title: '跨入冰岛黄金圈：红岩火山湖与蓝秘境瀑布',
       stops: ['凯夫拉维克提车', '凯里兹火山口湖', '蓝色秘境瀑布', '间歇泉', '黄金瀑布'],
       transport: '飞机（奥勒松 → 奥斯陆 → 冰岛）· 环岛自驾起点',
+      hotel: '高地中心赫劳内雅尔酒店',
       note: '清早告别橙金色的挪威晨曦，转机跨越北大西洋降落冰岛。提车驶入开阔迷蒙的火山苔原，先绕到褐红色火山渣岩围抱的凯里兹火山口湖边，一汪冷翡翠绿在阴天下冷得纯粹；再开向 Brúarfoss 蓝色秘境瀑布，从木桥往下看几乎不敢相信那是天然河流——奶蓝色激流正从乌黑玄武岩沟壑里涌出来。傍晚去盖歇尔看水柱轰然冲破蒸汽，路边和刘海遮眼的冰岛矮马打了个招呼，最后顶着狂风水雾站在双阶落差的黄金瀑布崖边。',
       photos: [
         {
@@ -1018,6 +1106,7 @@ export const trip2026NorwayIceland: TravelTrip = {
       title: '深入内陆高地荒原，直奔维克与羽毛峡谷',
       stops: ['锡戈尔杜河谷瀑布', '高地蓝湾', '海佛斯双子瀑布', '维克红顶教堂', '羽毛峡谷'],
       transport: '冰岛内陆高地至南岸自驾',
+      hotel: '冰河湖福斯酒店',
       note: '清早顶着寒气沿兰德曼纳劳卡高地碎石路开进去，四周几乎没遇到别的人烟。先在锡戈尔杜峡谷看十几道乳蓝色水流从绿苔石壁缝里悄无声息滑下来；再顺着土路开到 128 米高的海佛斯，两股大瀑布并排栽进幽深安静的玄武岩山谷里，水雾在谷底自己散成小溪。午后驱车翻出荒原直抵南部海边，阴云低垂时维克山坡上的红顶白色小教堂显得格外干净；傍晚沿着蜿蜒翠绿的羽毛峡谷栈道一直走到尽头，看着深涧瀑布才开往东边高地营地歇脚。',
       photos: [
         {
@@ -1064,6 +1153,7 @@ export const trip2026NorwayIceland: TravelTrip = {
       title: '瓦特纳蓝冰洞徒步与钻石沙滩碎冰黄昏',
       stops: ['瓦特纳冰原徒步', '千年蓝冰洞', '杰古沙龙冰河湖', '钻石沙滩'],
       transport: '冰川超级吉普 + 冰爪徒步 · 自驾杰古沙龙',
+      hotel: '冰河湖福斯酒店',
       note: '上午乘改装大脚车开进瓦特纳冰川边缘，脚上绑好尖刺冰爪踩上嘎吱作响的黑白火山灰冰层。阴雨雾天里更显得脚下的幽蓝冰缝和垂直冰磨坊像通往地心一样深；向导带着钻进冰舌底下水蚀掏出的天然蓝冰洞，头顶整面冰穹顶透着深邃冷冽、带气泡纹理的水晶蓝，外头下着细雨、洞里只有水滴打在沙石上的声音。下午回到杰古沙龙冰河湖看巨型蓝冰浮出泻湖，再沿海岸走过乌黑发亮的钻石沙滩——浪花冲刷过的冰块亮得像一地碎玻璃。',
       photos: [
         {
@@ -1110,6 +1200,7 @@ export const trip2026NorwayIceland: TravelTrip = {
       title: '南岸绝壁、双瀑布彩虹，入夜雷克雅未克',
       stops: ['尤达洞穴', '迪霍拉里黑沙滩', '斯科加瀑布', '飞机残骸', '塞里雅兰瀑布', '哈尔格林姆斯大教堂'],
       transport: '冰岛 1 号环岛公路南岸全段自驾',
+      hotel: '雷克雅未克 101 酒店',
       note: '顺着南岸一号公路一路往西赶回首都。钻进黑石山壁上的尤达洞穴看海面刚好构出一个大耳朵轮廓，再爬上迪霍拉里山崖吹着大西洋烈风，俯瞰脚下白浪一道道卷在绵延几公里的无尽黑沙滩上。午后阳光刚巧斜斜漏出来，斯科加瀑布激起的水雾里立马架出一道清晰的彩虹；经过荒滩上橘白斑驳的飞机残骸，走到塞里雅兰大瀑布背后潮湿的黑石小道，穿出水帘望出去满眼都是亮绿苔坡与天光。晚上八点住进雷克雅未克，正好遇见粉紫色灯光点亮的哈尔格林姆斯大教堂与湿漉漉发光的彩虹街。',
       photos: [
         {
