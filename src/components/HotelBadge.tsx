@@ -3,7 +3,9 @@ import { BedDouble } from 'lucide-react'
 type HotelBrand =
   | 'intercontinental'
   | 'crowne_plaza'
+  | 'holiday_inn_express'
   | 'holiday_inn'
+  | 'voco'
   | 'ihg'
   | 'marriott'
   | 'hilton'
@@ -15,8 +17,10 @@ type HotelBrand =
 
 export function detectHotelBrand(name: string): HotelBrand {
   const lower = name.toLowerCase()
+  if (lower.includes('智选') || lower.includes('holiday inn express')) return 'holiday_inn_express'
   if (lower.includes('皇冠假日') || lower.includes('crowne plaza')) return 'crowne_plaza'
   if (lower.includes('洲际') || lower.includes('intercontinental')) return 'intercontinental'
+  if (lower.includes('voco') || lower.includes('沃科')) return 'voco'
   if (lower.includes('假日') || lower.includes('holiday inn')) return 'holiday_inn'
   if (lower.includes('亚斯广场赛道') || lower.includes('ihg')) return 'ihg'
   if (lower.includes('丽思') || lower.includes('ritz')) return 'ritz'
@@ -90,6 +94,45 @@ function HotelBrandIcon({ brand }: { brand: HotelBrand }) {
           letterSpacing="-0.3"
         >
           IHG
+        </text>
+      </svg>
+    )
+  }
+
+  if (brand === 'holiday_inn_express') {
+    return (
+      <svg
+        viewBox="0 0 20 20"
+        className="h-[18px] w-[18px] shrink-0"
+        aria-hidden="true"
+      >
+        <rect x="0.5" y="0.5" width="19" height="19" rx="4.5" fill="#005A9C" />
+        <path
+          d="M6.3 5.2 V14.8 M13.7 5.2 V14.8 M6.3 10.1 Q10 8.9 13.7 10.1"
+          fill="none"
+          stroke="#FFFFFF"
+          strokeWidth="1.85"
+          strokeLinecap="round"
+        />
+      </svg>
+    )
+  }
+
+  if (brand === 'voco') {
+    return (
+      <svg viewBox="0 0 20 20" className="h-[18px] w-[18px] shrink-0" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="19" height="19" rx="4.5" fill="#E3A72F" />
+        <text
+          x="10"
+          y="12.6"
+          textAnchor="middle"
+          fill="#1E1B18"
+          fontSize="6.4"
+          fontWeight="800"
+          fontFamily="sans-serif"
+          letterSpacing="-0.3"
+        >
+          voco
         </text>
       </svg>
     )
