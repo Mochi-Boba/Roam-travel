@@ -235,7 +235,6 @@ export const COUNTRIES: CountryInfo[] = [
   // ======================== 地区与特别行政区 (Territories) ========================
   { code: 'HK', numericId: '344', nameZh: '中国香港', nameEn: 'Hong Kong', continent: 'asia', isTerritory: true, coords: [114.17, 22.32] },
   { code: 'MO', numericId: '446', nameZh: '中国澳门', nameEn: 'Macao', continent: 'asia', isTerritory: true, coords: [113.54, 22.19] },
-  { code: 'TW', numericId: '158', nameZh: '中国台湾', nameEn: 'Taiwan', continent: 'asia', isTerritory: true, coords: [120.96, 23.7] },
   { code: 'PR', numericId: '630', nameZh: '波多黎各', nameEn: 'Puerto Rico', continent: 'north_america', isTerritory: true, coords: [-66.59, 18.22] },
   { code: 'GL', numericId: '304', nameZh: '格陵兰', nameEn: 'Greenland', continent: 'north_america', isTerritory: true, coords: [-42.6, 71.71] },
   { code: 'PF', numericId: '258', nameZh: '法属波利尼西亚', nameEn: 'French Polynesia', continent: 'oceania', isTerritory: true, coords: [-149.41, -17.68] },
@@ -250,7 +249,6 @@ export const COUNTRIES: CountryInfo[] = [
   { code: 'RE', numericId: '638', nameZh: '留尼汪', nameEn: 'Reunion', continent: 'africa', isTerritory: true, coords: [55.54, -21.12] },
   { code: 'FK', numericId: '238', nameZh: '福克兰群岛', nameEn: 'Falkland Islands', continent: 'south_america', isTerritory: true, coords: [-59.52, -51.8] },
   { code: 'EH', numericId: '732', nameZh: '西撒哈拉', nameEn: 'Western Sahara', continent: 'africa', isTerritory: true, coords: [-12.89, 24.22] },
-  { code: 'XK', numericId: '983', nameZh: '科索沃', nameEn: 'Kosovo', continent: 'europe', isTerritory: true, coords: [20.9, 42.6] },
   { code: 'AQ', numericId: '010', nameZh: '南极洲', nameEn: 'Antarctica', continent: 'antarctica', isTerritory: true, coords: [0.0, -78.0] },
 ]
 

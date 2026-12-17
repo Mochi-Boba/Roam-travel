@@ -29,10 +29,10 @@ const NAME_ALIAS_TO_CODE: Record<string, string> = {
   'bosnia and herz.': 'BA',
   'macedonia': 'MK',
   's. sudan': 'SS',
-  'kosovo': 'XK',
+  'kosovo': 'RS',
   'n. cyprus': 'CY',
   'somaliland': 'SO',
-  'taiwan': 'TW',
+  'taiwan': 'CN',
 }
 
 type WorldAtlasTopology = Parameters<typeof feature>[0] & {
@@ -60,7 +60,9 @@ export const WORLD_FEATURES: WorldFeatureEntry[] = fc.features
     const normalizedName = rawName.toLowerCase()
 
     let country: CountryInfo | null = null
-    if (rawId && COUNTRY_BY_NUMERIC_ID[rawId]) {
+    if (rawId === '158') {
+      country = COUNTRY_BY_CODE['CN'] ?? null
+    } else if (rawId && COUNTRY_BY_NUMERIC_ID[rawId]) {
       country = COUNTRY_BY_NUMERIC_ID[rawId]
     } else if (normalizedName && NAME_ALIAS_TO_CODE[normalizedName]) {
       country = COUNTRY_BY_CODE[NAME_ALIAS_TO_CODE[normalizedName]] ?? null
