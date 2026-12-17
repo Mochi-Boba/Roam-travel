@@ -10,7 +10,6 @@ export interface ContinentMeta {
   id: ContinentId
   nameZh: string
   nameEn: string
-  badge: string
   sovereignTotal: number
 }
 

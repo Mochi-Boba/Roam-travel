@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { MapPin } from 'lucide-react'
 import { COUNTRY_BY_CODE } from '../data/countries'
 import { getThumbSrc, preloadImage } from '../utils/imageUrl'
@@ -15,6 +15,9 @@ function shufflePhotos(items: MomentPhotoItem[]): MomentPhotoItem[] {
   return copy
 }
 
+const INITIAL_BATCH = 36
+const BATCH_STEP = 30
+
 interface MomentsGalleryViewProps {
   photos: MomentPhotoItem[]
   onOpenLightbox: (input: LightboxInput) => void
@@ -25,6 +28,8 @@ export function MomentsGalleryView({
   onOpenLightbox,
 }: MomentsGalleryViewProps) {
   const [selectedCountry, setSelectedCountry] = useState<string>('ALL')
+  const [visibleCount, setVisibleCount] = useState<number>(INITIAL_BATCH)
+  const loadMoreRef = useRef<HTMLDivElement | null>(null)
 
   const shuffledPhotos = useMemo(() => shufflePhotos(photos), [photos])
 
@@ -44,6 +49,33 @@ export function MomentsGalleryView({
       p.countryCodes.includes(selectedCountry)
     )
   }, [shuffledPhotos, selectedCountry])
+
+  const visiblePhotos = useMemo(
+    () => filteredPhotos.slice(0, visibleCount),
+    [filteredPhotos, visibleCount]
+  )
+
+  useEffect(() => {
+    setVisibleCount(INITIAL_BATCH)
+  }, [selectedCountry])
+
+  useEffect(() => {
+    const sentinel = loadMoreRef.current
+    if (!sentinel || visibleCount >= filteredPhotos.length) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisibleCount((prev) =>
+            Math.min(prev + BATCH_STEP, filteredPhotos.length)
+          )
+        }
+      },
+      { rootMargin: '600px' }
+    )
+    observer.observe(sentinel)
+    return () => observer.disconnect()
+  }, [visibleCount, filteredPhotos.length])
 
   const lightboxPhotos = useMemo(
     () =>
@@ -106,8 +138,9 @@ export function MomentsGalleryView({
           暂无符合筛选条件的照片。
         </div>
       ) : (
-        <div className="mt-8 columns-1 gap-5 sm:columns-2 lg:columns-3">
-          {filteredPhotos.map((item, idx) => (
+        <>
+          <div className="mt-8 columns-1 gap-5 sm:columns-2 lg:columns-3">
+            {visiblePhotos.map((item, idx) => (
             <button
               key={item.id}
               type="button"
@@ -157,7 +190,11 @@ export function MomentsGalleryView({
               </div>
             </button>
           ))}
-        </div>
+          </div>
+          {visibleCount < filteredPhotos.length && (
+            <div ref={loadMoreRef} className="h-8 w-full" aria-hidden="true" />
+          )}
+        </>
       )}
     </div>
   )

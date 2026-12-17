@@ -1,17 +1,6 @@
 @import "tailwindcss";
 
 @layer base {
-  :root {
-    --paper-bg: #F6F3EC;
-    --paper-card: #FBF9F4;
-    --paper-border: #E5DFD3;
-    --ink-primary: #1E1B18;
-    --ink-secondary: #3A3530;
-    --ink-muted: #6E665C;
-    --terracotta: #C65B3B;
-    --terracotta-hover: #B04C2E;
-  }
-
   html {
     background-color: #F6F3EC;
     color: #1E1B18;
@@ -28,10 +17,6 @@
 
 .font-serif-editorial {
   font-family: "Songti SC", "Noto Serif SC", "STSong", "Source Han Serif SC", Georgia, "Times New Roman", serif;
-}
-
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
 }
 
 .card-editorial {

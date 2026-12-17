@@ -1,6 +1,6 @@
 import { BedDouble } from 'lucide-react'
 
-type HotelBrand =
+export type HotelBrand =
   | 'intercontinental'
   | 'crowne_plaza'
   | 'holiday_inn_express'
@@ -298,6 +298,48 @@ function HotelBrandIcon({ brand }: { brand: HotelBrand }) {
   }
 
   return <BedDouble className="h-3.5 w-3.5 shrink-0 text-[#1E1B18]" />
+}
+
+const HOTEL_MAP_BADGE_MAP: Record<HotelBrand, string> = {
+  intercontinental:
+    '<div style="width:26px;height:26px;border-radius:9999px;background:#231F1B;color:#C9A462;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;"><span style="width:18px;height:18px;border-radius:9999px;border:1px solid #C9A462;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:11px;font-weight:700;line-height:1;">I</span></div>',
+  holiday_inn_express:
+    '<div style="width:26px;height:26px;border-radius:7px;background:#005A9C;color:#FFFFFF;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;">H</div>',
+  crowne_plaza:
+    '<div style="width:26px;height:26px;border-radius:7px;background:#7B1F54;color:#FFFFFF;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;letter-spacing:-0.4px;">CP</div>',
+  voco:
+    '<div style="width:26px;height:26px;border-radius:7px;background:#E3A72F;color:#1E1B18;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;font-size:7.5px;font-weight:800;letter-spacing:-0.3px;">voco</div>',
+  holiday_inn:
+    '<div style="width:26px;height:26px;border-radius:7px;background:#2E7D47;color:#FFFFFF;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;">H</div>',
+  ihg:
+    '<div style="width:26px;height:26px;border-radius:7px;background:#D96932;color:#FFFFFF;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800;letter-spacing:-0.3px;">IHG</div>',
+  clarion:
+    '<div style="width:26px;height:26px;border-radius:9999px;background:#1F1D1B;color:#F6F1E7;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;"><span style="width:18px;height:18px;border-radius:9999px;border:1px solid #D9C6A3;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:10.5px;font-weight:700;line-height:1;">C</span></div>',
+  quality:
+    '<div style="width:26px;height:26px;border-radius:7px;background:#1B4965;color:#FFFFFF;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;">Q</div>',
+  fosshotel:
+    '<div style="width:26px;height:26px;border-radius:7px;background:#1D3557;color:#FFFFFF;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;">F</div>',
+  hotel_101:
+    '<div style="width:26px;height:26px;border-radius:7px;background:#181818;color:#FFFFFF;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;font-size:8.2px;font-weight:800;letter-spacing:-0.4px;">101</div>',
+  marriott:
+    '<div style="width:26px;height:26px;border-radius:7px;background:#9E2A2B;color:#FFFFFF;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;">M</div>',
+  hilton:
+    '<div style="width:26px;height:26px;border-radius:7px;background:#183F73;color:#FFFFFF;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;">H</div>',
+  hyatt:
+    '<div style="width:26px;height:26px;border-radius:9999px;background:#3D342F;color:#F3EAE0;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;">H</div>',
+  ritz:
+    '<div style="width:26px;height:26px;border-radius:9999px;background:#1F2B38;color:#D4B475;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;"><span style="width:18px;height:18px;border-radius:9999px;border:1px solid #D4B475;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;">★</span></div>',
+  four_seasons:
+    '<div style="width:26px;height:26px;border-radius:9999px;background:#1F2B38;color:#D4B475;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;"><span style="width:18px;height:18px;border-radius:9999px;border:1px solid #D4B475;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;">★</span></div>',
+  shangri_la:
+    '<div style="width:26px;height:26px;border-radius:9999px;background:#1F2B38;color:#D4B475;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;"><span style="width:18px;height:18px;border-radius:9999px;border:1px solid #D4B475;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;">★</span></div>',
+  default:
+    '<div style="width:26px;height:26px;border-radius:9999px;background:#1E1B18;color:#FBF9F4;border:2px solid #FBF9F4;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;box-shadow:0 2px 8px rgba(30,27,24,0.28);">宿</div>',
+}
+
+export function getHotelMapBadgeHtml(name: string): string {
+  const brand = detectHotelBrand(name)
+  return HOTEL_MAP_BADGE_MAP[brand]
 }
 
 export function HotelBadge({ name }: { name: string }) {

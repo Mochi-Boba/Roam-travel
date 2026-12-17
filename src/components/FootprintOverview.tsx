@@ -222,7 +222,7 @@ export function FootprintOverview({
           </div>
         ) : (
           <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {filteredTrips.map((trip) => {
+            {filteredTrips.map((trip, idx) => {
               const countriesText = trip.countryCodes
                 .map((c) => COUNTRY_BY_CODE[c]?.nameZh ?? c)
                 .join(' · ')
@@ -241,8 +241,8 @@ export function FootprintOverview({
                       src={getThumbSrc(trip.cover)}
                       fallbackSrc={trip.cover}
                       alt={trip.title}
-                      loading="eager"
-                      fetchPriority="high"
+                      loading={idx < 3 ? 'eager' : 'lazy'}
+                      fetchPriority={idx < 3 ? 'high' : undefined}
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowLeft,
   Bus,
@@ -343,7 +343,7 @@ export function TripDetailView({
                         <span className="inline-flex items-center gap-1.5">
                           {day.transport.includes('飞机') ? (
                             <Plane className="h-3.5 w-3.5 text-[#2B5B7D]" />
-                          ) : day.transport.includes('火车') ? (
+                          ) : day.transport.includes('火车') || day.transport.includes('高铁') ? (
                             <TrainFront className="h-3.5 w-3.5 text-[#2B5B7D]" />
                           ) : (
                             <Bus className="h-3.5 w-3.5 text-[#C65B3B]" />
@@ -386,7 +386,7 @@ interface EditorialPhotoGridProps {
   onOpenLightbox: (input: LightboxInput) => void
 }
 
-function EditorialPhotoGrid({
+const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
   photos,
   day,
   trip,
@@ -546,4 +546,4 @@ function EditorialPhotoGrid({
       {photos.map((photo, idx) => renderTile(photo, idx, 'aspect-[4/3]'))}
     </div>
   )
-}
+})

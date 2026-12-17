@@ -1,12 +1,12 @@
 import type { ContinentId, ContinentMeta, CountryInfo } from '../types/travel'
 
 export const CONTINENTS: ContinentMeta[] = [
-  { id: 'asia', nameZh: '亚洲', nameEn: 'Asia', badge: '🌏', sovereignTotal: 48 },
-  { id: 'europe', nameZh: '欧洲', nameEn: 'Europe', badge: '🌍', sovereignTotal: 44 },
-  { id: 'africa', nameZh: '非洲', nameEn: 'Africa', badge: '🌍', sovereignTotal: 54 },
-  { id: 'north_america', nameZh: '北美洲', nameEn: 'North America', badge: '🌎', sovereignTotal: 23 },
-  { id: 'south_america', nameZh: '南美洲', nameEn: 'South America', badge: '🌎', sovereignTotal: 12 },
-  { id: 'oceania', nameZh: '大洋洲', nameEn: 'Oceania', badge: '🏝️', sovereignTotal: 14 },
+  { id: 'asia', nameZh: '亚洲', nameEn: 'Asia', sovereignTotal: 48 },
+  { id: 'europe', nameZh: '欧洲', nameEn: 'Europe', sovereignTotal: 44 },
+  { id: 'africa', nameZh: '非洲', nameEn: 'Africa', sovereignTotal: 54 },
+  { id: 'north_america', nameZh: '北美洲', nameEn: 'North America', sovereignTotal: 23 },
+  { id: 'south_america', nameZh: '南美洲', nameEn: 'South America', sovereignTotal: 12 },
+  { id: 'oceania', nameZh: '大洋洲', nameEn: 'Oceania', sovereignTotal: 14 },
 ]
 
 export const CONTINENT_BY_ID: Record<ContinentId, ContinentMeta> = CONTINENTS.reduce(

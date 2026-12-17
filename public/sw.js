@@ -1,7 +1,10 @@
 const MEDIA_CACHE = 'roam-media-v1'
+const ASSETS_CACHE = 'roam-assets-v1'
 const TILE_CACHE = 'roam-tiles-v1'
 const SHELL_CACHE = 'roam-shell-v1'
-const KEEP_CACHES = new Set([MEDIA_CACHE, TILE_CACHE, SHELL_CACHE])
+const KEEP_CACHES = new Set([MEDIA_CACHE, ASSETS_CACHE, TILE_CACHE, SHELL_CACHE])
+const MAX_MEDIA_ENTRIES = 600
+const MAX_ASSETS_ENTRIES = 80
 const MAX_TILE_ENTRIES = 250
 
 self.addEventListener('install', (event) => {
@@ -60,12 +63,15 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url)
 
-  if (
-    url.origin === self.location.origin &&
-    (url.pathname.includes('/photos/') || url.pathname.includes('/assets/'))
-  ) {
-    event.respondWith(cacheFirst(request, MEDIA_CACHE))
-    return
+  if (url.origin === self.location.origin) {
+    if (url.pathname.includes('/photos/')) {
+      event.respondWith(cacheFirst(request, MEDIA_CACHE, MAX_MEDIA_ENTRIES))
+      return
+    }
+    if (url.pathname.includes('/assets/')) {
+      event.respondWith(cacheFirst(request, ASSETS_CACHE, MAX_ASSETS_ENTRIES))
+      return
+    }
   }
 
   if (url.hostname === 'server.arcgisonline.com') {

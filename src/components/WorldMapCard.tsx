@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { memo, useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { geoNaturalEarth1, geoPath } from 'd3-geo'
 import type { GeoPermissibleObjects } from 'd3-geo'
 import { CONTINENT_BY_ID } from '../data/countries'
@@ -48,7 +48,7 @@ const { STATIC_MAP_PATHS, STATIC_MICRO_DOTS } = (() => {
   return { STATIC_MAP_PATHS: computedPaths, STATIC_MICRO_DOTS: dots }
 })()
 
-export function WorldMapCard({
+export const WorldMapCard = memo(function WorldMapCard({
   visitedCodeSet,
   tripsByCountry,
   onSelectVisitedCountry,
@@ -214,4 +214,4 @@ export function WorldMapCard({
       )}
     </div>
   )
-}
+})

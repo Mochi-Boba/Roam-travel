@@ -17,10 +17,8 @@ export interface MomentPhotoItem {
   caption: string
   location: string
   date: string
-  year: string
   tripId: string
   tripTitle: string
-  dayNumber: number
   countryCodes: string[]
 }
 
@@ -30,7 +28,6 @@ export interface TravelStats {
   sovereignTotal: number
   totalTripsCount: number
   totalDaysCount: number
-  totalPhotosCount: number
   continentBars: ContinentBarStat[]
   tripsByCountry: Map<string, TravelTrip[]>
   years: string[]
@@ -121,10 +118,8 @@ export function computeTravelStats(
             day.stops?.[0] ||
             trip.countryCodes.map((c) => COUNTRY_BY_CODE[c]?.nameZh ?? c).join(' · '),
           date: day.date,
-          year: trip.startDate.slice(0, 4),
           tripId: trip.id,
           tripTitle: trip.title,
-          dayNumber: day.day,
           countryCodes: trip.countryCodes,
         })
       })
@@ -139,7 +134,6 @@ export function computeTravelStats(
     sovereignTotal: SOVEREIGN_TOTAL,
     totalTripsCount: trips.length,
     totalDaysCount,
-    totalPhotosCount: allPhotos.length,
     continentBars,
     tripsByCountry,
     years,

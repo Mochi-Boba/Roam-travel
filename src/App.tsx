@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react'
 import { BrandMark } from './components/BrandMark'
 import { FootprintOverview } from './components/FootprintOverview'
 import { Navbar, type NavRoute } from './components/Navbar'
@@ -52,7 +52,7 @@ export function App() {
     []
   )
 
-  const navigate = (hash: string) => {
+  const navigate = useCallback((hash: string) => {
     setCountryFilter(null)
     if (window.location.hash !== hash) {
       window.location.hash = hash
@@ -60,7 +60,41 @@ export function App() {
       setRoute(parseHashRoute(hash))
     }
     window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
+  }, [])
+
+  const handleClearCountryFilter = useCallback(() => {
+    setCountryFilter(null)
+  }, [])
+
+  const handleOpenTrip = useCallback(
+    (tripId: string) => {
+      navigate(`#/trip/${encodeURIComponent(tripId)}`)
+    },
+    [navigate]
+  )
+
+  const handleOpenTripsForCountry = useCallback(
+    (country: { code: string }) => {
+      const relatedTrips = stats.tripsByCountry.get(country.code) ?? []
+      if (relatedTrips.length === 1) {
+        navigate(`#/trip/${encodeURIComponent(relatedTrips[0].id)}`)
+      } else {
+        setCountryFilter(country.code)
+        document
+          .getElementById('trips-section')
+          ?.scrollIntoView({ behavior: 'smooth' })
+      }
+    },
+    [stats.tripsByCountry, navigate]
+  )
+
+  const handleBackToFootprint = useCallback(() => {
+    navigate('#/')
+  }, [navigate])
+
+  const handleCloseLightbox = useCallback(() => {
+    setLightboxInput(null)
+  }, [])
 
   const activeNav: NavRoute = route.view === 'moments' ? 'moments' : 'footprint'
 
@@ -90,26 +124,16 @@ export function App() {
               trips={ALL_TRIPS}
               years={stats.years}
               countryFilter={countryFilter}
-              onClearCountryFilter={() => setCountryFilter(null)}
-              onOpenTrip={(tripId) => navigate(`#/trip/${encodeURIComponent(tripId)}`)}
-              onOpenTripsForCountry={(country) => {
-                const relatedTrips = stats.tripsByCountry.get(country.code) ?? []
-                if (relatedTrips.length === 1) {
-                  navigate(`#/trip/${encodeURIComponent(relatedTrips[0].id)}`)
-                } else {
-                  setCountryFilter(country.code)
-                  document
-                    .getElementById('trips-section')
-                    ?.scrollIntoView({ behavior: 'smooth' })
-                }
-              }}
+              onClearCountryFilter={handleClearCountryFilter}
+              onOpenTrip={handleOpenTrip}
+              onOpenTripsForCountry={handleOpenTripsForCountry}
             />
           )}
 
           {route.view === 'trip' && (
             <TripDetailView
               trip={currentTrip}
-              onBack={() => navigate('#/')}
+              onBack={handleBackToFootprint}
               onOpenLightbox={setLightboxInput}
             />
           )}
@@ -129,8 +153,8 @@ export function App() {
 
       <PhotoLightbox
         input={lightboxInput}
-        onClose={() => setLightboxInput(null)}
-        onOpenTrip={(tripId) => navigate(`#/trip/${encodeURIComponent(tripId)}`)}
+        onClose={handleCloseLightbox}
+        onOpenTrip={handleOpenTrip}
       />
     </div>
   )
