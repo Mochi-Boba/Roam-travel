@@ -15,6 +15,14 @@ export interface WorldFeatureEntry {
   key: string
 }
 
+const NUMERIC_ID_TO_SOVEREIGN: Record<string, string> = {
+  '158': 'CN', // Taiwan -> China
+  '304': 'DK', // Greenland -> Denmark
+  '630': 'US', // Puerto Rico -> United States
+  '540': 'FR', // New Caledonia -> France
+  '260': 'FR', // French Southern and Antarctic Lands -> France
+}
+
 const NAME_ALIAS_TO_CODE: Record<string, string> = {
   'united states of america': 'US',
   'dem. rep. congo': 'CD',
@@ -23,8 +31,6 @@ const NAME_ALIAS_TO_CODE: Record<string, string> = {
   'dominican rep.': 'DO',
   'eq. guinea': 'GQ',
   'eswatini': 'SZ',
-  'w. sahara': 'EH',
-  'falkland is.': 'FK',
   'solomon is.': 'SB',
   'bosnia and herz.': 'BA',
   'macedonia': 'MK',
@@ -33,6 +39,10 @@ const NAME_ALIAS_TO_CODE: Record<string, string> = {
   'n. cyprus': 'CY',
   'somaliland': 'SO',
   'taiwan': 'CN',
+  'greenland': 'DK',
+  'puerto rico': 'US',
+  'new caledonia': 'FR',
+  'fr. s. antarctic lands': 'FR',
 }
 
 type WorldAtlasTopology = Parameters<typeof feature>[0] & {
@@ -60,8 +70,8 @@ export const WORLD_FEATURES: WorldFeatureEntry[] = fc.features
     const normalizedName = rawName.toLowerCase()
 
     let country: CountryInfo | null = null
-    if (rawId === '158') {
-      country = COUNTRY_BY_CODE['CN'] ?? null
+    if (rawId && NUMERIC_ID_TO_SOVEREIGN[rawId]) {
+      country = COUNTRY_BY_CODE[NUMERIC_ID_TO_SOVEREIGN[rawId]] ?? null
     } else if (rawId && COUNTRY_BY_NUMERIC_ID[rawId]) {
       country = COUNTRY_BY_NUMERIC_ID[rawId]
     } else if (normalizedName && NAME_ALIAS_TO_CODE[normalizedName]) {
@@ -82,9 +92,9 @@ export const WORLD_FEATURES: WorldFeatureEntry[] = fc.features
   })
 
 /**
- * Countries and territories too small to appear as polygons in Natural Earth 110m
- * (e.g. Singapore, Maldives, Vatican, Hong Kong, French Polynesia), rendered as dot markers.
+ * Sovereign countries too small to appear as polygons in Natural Earth 110m
+ * (e.g. Singapore, Maldives, Vatican), rendered as dot markers when visited.
  */
 export const MICROSTATE_COUNTRIES: CountryInfo[] = COUNTRIES.filter(
-  (c) => c.continent !== 'antarctica' && !matchedCodes.has(c.code)
+  (c) => !matchedCodes.has(c.code)
 )

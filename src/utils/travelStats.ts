@@ -1,8 +1,8 @@
-import { COUNTRY_BY_CODE, SIX_CONTINENTS, SOVEREIGN_TOTAL } from '../data/countries'
-import type { DayPhoto, SiteConfig, SixContinentId, TravelTrip } from '../types/travel'
+import { CONTINENTS, COUNTRY_BY_CODE, SOVEREIGN_TOTAL } from '../data/countries'
+import type { ContinentId, DayPhoto, SiteConfig, TravelTrip } from '../types/travel'
 
 export interface ContinentBarStat {
-  id: SixContinentId
+  id: ContinentId
   nameZh: string
   nameEn: string
   visited: number
@@ -27,7 +27,6 @@ export interface MomentPhotoItem {
 export interface TravelStats {
   visitedCodeSet: Set<string>
   visitedSovereignCount: number
-  visitedTerritoryCount: number
   sovereignTotal: number
   totalTripsCount: number
   totalDaysCount: number
@@ -53,8 +52,7 @@ export function computeTravelStats(
   }
 
   let visitedSovereignCount = 0
-  let visitedTerritoryCount = 0
-  const continentCounts: Record<SixContinentId, number> = {
+  const continentCounts: Record<ContinentId, number> = {
     asia: 0,
     europe: 0,
     africa: 0,
@@ -66,17 +64,11 @@ export function computeTravelStats(
   for (const code of visitedCodeSet) {
     const info = COUNTRY_BY_CODE[code]
     if (!info) continue
-    if (info.isTerritory) {
-      visitedTerritoryCount += 1
-    } else {
-      visitedSovereignCount += 1
-      if (info.continent !== 'antarctica') {
-        continentCounts[info.continent] += 1
-      }
-    }
+    visitedSovereignCount += 1
+    continentCounts[info.continent] += 1
   }
 
-  const continentOrder: SixContinentId[] = [
+  const continentOrder: ContinentId[] = [
     'asia',
     'europe',
     'north_america',
@@ -86,7 +78,7 @@ export function computeTravelStats(
   ]
 
   const continentBars: ContinentBarStat[] = continentOrder.map((id) => {
-    const meta = SIX_CONTINENTS.find((c) => c.id === id)!
+    const meta = CONTINENTS.find((c) => c.id === id)!
     const visited = continentCounts[id]
     return {
       id,
@@ -144,7 +136,6 @@ export function computeTravelStats(
   return {
     visitedCodeSet,
     visitedSovereignCount,
-    visitedTerritoryCount,
     sovereignTotal: SOVEREIGN_TOTAL,
     totalTripsCount: trips.length,
     totalDaysCount,

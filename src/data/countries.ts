@@ -1,4 +1,4 @@
-import type { ContinentId, ContinentMeta, CountryInfo, SixContinentId } from '../types/travel'
+import type { ContinentId, ContinentMeta, CountryInfo } from '../types/travel'
 
 export const CONTINENTS: ContinentMeta[] = [
   { id: 'asia', nameZh: '亚洲', nameEn: 'Asia', badge: '🌏', sovereignTotal: 48 },
@@ -7,12 +7,7 @@ export const CONTINENTS: ContinentMeta[] = [
   { id: 'north_america', nameZh: '北美洲', nameEn: 'North America', badge: '🌎', sovereignTotal: 23 },
   { id: 'south_america', nameZh: '南美洲', nameEn: 'South America', badge: '🌎', sovereignTotal: 12 },
   { id: 'oceania', nameZh: '大洋洲', nameEn: 'Oceania', badge: '🏝️', sovereignTotal: 14 },
-  { id: 'antarctica', nameZh: '南极洲', nameEn: 'Antarctica', badge: '🐧', sovereignTotal: 0 },
 ]
-
-export const SIX_CONTINENTS: Array<ContinentMeta & { id: SixContinentId }> = CONTINENTS.filter(
-  (c): c is ContinentMeta & { id: SixContinentId } => c.id !== 'antarctica'
-)
 
 export const CONTINENT_BY_ID: Record<ContinentId, ContinentMeta> = CONTINENTS.reduce(
   (acc, item) => {
@@ -231,28 +226,7 @@ export const COUNTRIES: CountryInfo[] = [
   { code: 'TO', numericId: '776', nameZh: '汤加', nameEn: 'Tonga', continent: 'oceania', coords: [-175.2, -21.18] },
   { code: 'TV', numericId: '798', nameZh: '图瓦卢', nameEn: 'Tuvalu', continent: 'oceania', coords: [177.65, -7.11] },
   { code: 'VU', numericId: '548', nameZh: '瓦努阿图', nameEn: 'Vanuatu', continent: 'oceania', coords: [166.96, -15.38] },
-
-  // ======================== 地区与特别行政区 (Territories) ========================
-  { code: 'HK', numericId: '344', nameZh: '中国香港', nameEn: 'Hong Kong', continent: 'asia', isTerritory: true, coords: [114.17, 22.32] },
-  { code: 'MO', numericId: '446', nameZh: '中国澳门', nameEn: 'Macao', continent: 'asia', isTerritory: true, coords: [113.54, 22.19] },
-  { code: 'PR', numericId: '630', nameZh: '波多黎各', nameEn: 'Puerto Rico', continent: 'north_america', isTerritory: true, coords: [-66.59, 18.22] },
-  { code: 'GL', numericId: '304', nameZh: '格陵兰', nameEn: 'Greenland', continent: 'north_america', isTerritory: true, coords: [-42.6, 71.71] },
-  { code: 'PF', numericId: '258', nameZh: '法属波利尼西亚', nameEn: 'French Polynesia', continent: 'oceania', isTerritory: true, coords: [-149.41, -17.68] },
-  { code: 'GU', numericId: '316', nameZh: '关岛', nameEn: 'Guam', continent: 'oceania', isTerritory: true, coords: [144.79, 13.44] },
-  { code: 'BM', numericId: '060', nameZh: '百慕大', nameEn: 'Bermuda', continent: 'north_america', isTerritory: true, coords: [-64.75, 32.31] },
-  { code: 'KY', numericId: '136', nameZh: '开曼群岛', nameEn: 'Cayman Islands', continent: 'north_america', isTerritory: true, coords: [-81.25, 19.31] },
-  { code: 'AW', numericId: '533', nameZh: '阿鲁巴', nameEn: 'Aruba', continent: 'north_america', isTerritory: true, coords: [-69.97, 12.52] },
-  { code: 'CW', numericId: '531', nameZh: '库拉索', nameEn: 'Curacao', continent: 'north_america', isTerritory: true, coords: [-68.99, 12.17] },
-  { code: 'FO', numericId: '234', nameZh: '法罗群岛', nameEn: 'Faroe Islands', continent: 'europe', isTerritory: true, coords: [-6.91, 61.89] },
-  { code: 'GI', numericId: '292', nameZh: '直布罗陀', nameEn: 'Gibraltar', continent: 'europe', isTerritory: true, coords: [-5.35, 36.14] },
-  { code: 'NC', numericId: '540', nameZh: '新喀里多尼亚', nameEn: 'New Caledonia', continent: 'oceania', isTerritory: true, coords: [165.62, -20.9] },
-  { code: 'RE', numericId: '638', nameZh: '留尼汪', nameEn: 'Reunion', continent: 'africa', isTerritory: true, coords: [55.54, -21.12] },
-  { code: 'FK', numericId: '238', nameZh: '福克兰群岛', nameEn: 'Falkland Islands', continent: 'south_america', isTerritory: true, coords: [-59.52, -51.8] },
-  { code: 'EH', numericId: '732', nameZh: '西撒哈拉', nameEn: 'Western Sahara', continent: 'africa', isTerritory: true, coords: [-12.89, 24.22] },
-  { code: 'AQ', numericId: '010', nameZh: '南极洲', nameEn: 'Antarctica', continent: 'antarctica', isTerritory: true, coords: [0.0, -78.0] },
 ]
-
-export const SOVEREIGN_COUNTRIES: CountryInfo[] = COUNTRIES.filter((c) => !c.isTerritory)
 
 export const COUNTRY_BY_CODE: Record<string, CountryInfo> = COUNTRIES.reduce(
   (acc, item) => {

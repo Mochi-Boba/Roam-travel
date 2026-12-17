@@ -94,12 +94,6 @@ export function FootprintOverview({
                 {stats.totalDaysCount} 天
               </span>
             </div>
-
-            {stats.visitedTerritoryCount > 0 && (
-              <p className="mt-1 text-xs text-[#6E665C]">
-                另有 {stats.visitedTerritoryCount} 个地区已点亮
-              </p>
-            )}
           </div>
 
           {/* 6 Continent Progress Bars (Style B rhythm, Style A terracotta ink) */}

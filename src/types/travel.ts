@@ -5,9 +5,6 @@ export type ContinentId =
   | 'north_america'
   | 'south_america'
   | 'oceania'
-  | 'antarctica'
-
-export type SixContinentId = Exclude<ContinentId, 'antarctica'>
 
 export interface ContinentMeta {
   id: ContinentId
@@ -23,7 +20,6 @@ export interface CountryInfo {
   nameZh: string
   nameEn: string
   continent: ContinentId
-  isTerritory?: boolean
   coords: [number, number] // [longitude, latitude]
 }
 
