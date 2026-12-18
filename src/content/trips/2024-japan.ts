@@ -461,22 +461,10 @@ export const trip2024Japan: TravelTrip = {
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-japan/day01-03-nintendo-towers.jpg',
-          caption: '竖构图仰望任天堂主题山坡顶端的城堡塔楼与白云',
-          location: '超级任天堂世界 · 大阪环球影城',
-          aspect: 'portrait',
-        },
-        {
           src: './photos/2024-japan/day01-04-hogwarts-spires.jpg',
           caption: '晴空衬托下高耸入云的霍格沃茨灰石尖塔',
           location: '霍格沃茨城堡 · 大阪环球影城',
           aspect: 'portrait',
-        },
-        {
-          src: './photos/2024-japan/day01-05-nintendo-twilight.jpg',
-          caption: '暮色蓝调降临时任天堂园区次第亮起的灯串与蘑菇树冠',
-          location: '超级任天堂世界 · 大阪环球影城',
-          aspect: 'landscape',
         },
         {
           src: './photos/2024-japan/day01-06-usj-globe-night.jpg',
@@ -554,12 +542,6 @@ export const trip2024Japan: TravelTrip = {
           location: '八坂神社 · 京都',
           aspect: 'landscape',
         },
-        {
-          src: './photos/2024-japan/day03-06-yasaka-lantern-wall.jpg',
-          caption: '抬头仰望八坂神社檐下竖排叠落的灯笼方阵',
-          location: '八坂神社 · 京都',
-          aspect: 'portrait',
-        },
       ],
     },
     {
@@ -578,21 +560,9 @@ export const trip2024Japan: TravelTrip = {
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-japan/day04-02-tokyo-tower-street.jpg',
-          caption: '夜色红绿灯街口上空笔直闪耀着橙红铁架灯影的东京塔',
-          location: '东麻布街口 · 东京',
-          aspect: 'portrait',
-        },
-        {
           src: './photos/2024-japan/day04-03-tokyo-tower-shiba.jpg',
           caption: '在芝公园附近步行街角抬头望见通体透亮的塔身',
           location: '芝公园 · 东京',
-          aspect: 'portrait',
-        },
-        {
-          src: './photos/2024-japan/day04-04-tokyo-tower-upward.jpg',
-          caption: '走到东京塔塔脚仰视夜空下清晰分明的橘金钢桁架',
-          location: '东京塔 · 东京',
           aspect: 'portrait',
         },
       ],

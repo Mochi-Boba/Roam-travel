@@ -9,7 +9,7 @@ export const trip2025Malaysia: TravelTrip = {
   daysCount: 3,
   countryCodes: ['MY'],
   routeSummary: ['槟城乔治市', '北海', '升旗山', '吉隆坡'],
-  cover: './photos/2025-malaysia/day01-01-penang-strait-afterglow.jpg',
+  cover: './photos/2025-malaysia/day01-03-strait-golden-sun.jpg',
   heroCover: './photos/2025-malaysia/cover-hero.jpg',
   summary:
     '端午假期在槟城度过两天热带慢时光：乔治市午后剖开黑刺与猫山王、北海海滩迎一场橘红日落，次日喝完亚依淡亚参叻沙搭缆车登上升旗山雨林遇见乌叶猴；第三天乘高铁南下吉隆坡，穿过双子塔喷泉水雾再吃一顿榴莲山竹，夜里从吉隆坡国际机场离开。',
@@ -190,12 +190,6 @@ export const trip2025Malaysia: TravelTrip = {
       note: '上午在乔治市老街喝下一整颗冰镇青椰解暑，中午挤进街口小摊排队，下午两点的桌面立刻摆满现开的黑刺、猫山王和奶油黄果肉。回海峡岸酒店放好行李时已近黄昏，阳台望向对岸乔治市的海岸线洒满金色波光；索性赶到北海清洁海滩等落日，红日沉进海面后整片天际由金橙渐变为温柔的珊瑚紫粉，两艘货轮缓缓停在海平面剪影里，连路边花坛空调机上都躲着一只警惕又好奇的小狸花猫。',
       photos: [
         {
-          src: './photos/2025-malaysia/day01-01-penang-strait-afterglow.jpg',
-          caption: '日落后北海海面铺开的珊瑚橘粉晚霞、槟岛山影与远方货轮剪影',
-          location: '北海清洁海滩 · 槟城',
-          aspect: 'landscape',
-        },
-        {
           src: './photos/2025-malaysia/day01-02-george-town-durian.jpg',
           caption: '乔治市老街小摊一次摊开的三种金黄饱满榴莲果肉',
           location: '乔治市 · 槟城',
@@ -297,12 +291,6 @@ export const trip2025Malaysia: TravelTrip = {
         {
           src: './photos/2025-malaysia/day03-05-petronas-towers-fountain.jpg',
           caption: '阳光广场喷泉水花与对称矗立的 452 米吉隆坡国油双子塔',
-          location: '国油双子塔 · 吉隆坡',
-          aspect: 'portrait',
-        },
-        {
-          src: './photos/2025-malaysia/day03-06-petronas-towers-upward.jpg',
-          caption: '近距离站在双塔中庭下方仰视金属银弧外立面与 41 层空中天桥',
           location: '国油双子塔 · 吉隆坡',
           aspect: 'portrait',
         },

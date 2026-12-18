@@ -507,12 +507,6 @@ export const trip2025EgyptUae: TravelTrip = {
           aspect: 'landscape',
         },
         {
-          src: './photos/2025-egypt-uae/day02-03-philae-trajan.jpg',
-          caption: '岛岸石柱矗立的图拉真亭遗迹',
-          location: '菲莱神庙 · 阿斯旺',
-          aspect: 'portrait',
-        },
-        {
           src: './photos/2025-egypt-uae/day02-04-philae-window.jpg',
           caption: '从神庙厚石窗框望出去的游船与蓝湾',
           location: '菲莱神庙 · 阿斯旺',
@@ -613,12 +607,6 @@ export const trip2025EgyptUae: TravelTrip = {
         {
           src: './photos/2025-egypt-uae/day04-03-dendera-columns.jpg',
           caption: '多柱厅仰望顶刻女神面容的巍峨柱列',
-          location: '丹德拉哈托尔神庙',
-          aspect: 'portrait',
-        },
-        {
-          src: './photos/2025-egypt-uae/day04-04-dendera-pillars.jpg',
-          caption: '正午阳光斜照柱顶浮雕的清晰纹理',
           location: '丹德拉哈托尔神庙',
           aspect: 'portrait',
         },

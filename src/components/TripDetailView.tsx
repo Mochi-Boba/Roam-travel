@@ -382,6 +382,11 @@ export function TripDetailView({
   )
 }
 
+interface IndexedPhoto {
+  photo: DayPhoto
+  index: number
+}
+
 interface EditorialPhotoGridProps {
   photos: DayPhoto[]
   day: TripDay
@@ -417,42 +422,48 @@ const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
     })
 
   const renderTile = (
-    photo: DayPhoto,
-    idx: number,
-    aspectClass: string,
-    extraClass = ''
-  ) => (
-    <button
-      key={idx}
-      type="button"
-      onMouseEnter={() => preloadImage(photo.src)}
-      onFocus={() => preloadImage(photo.src)}
-      onClick={() => openAt(idx)}
-      className={`group relative block w-full overflow-hidden rounded-xl border border-[#E5DFD3] bg-[#EAE3D7] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C65B3B] ${extraClass}`}
-    >
-      <SmartImage
-        src={getThumbSrc(photo.src)}
-        fallbackSrc={photo.src}
-        alt={photo.caption || day.title}
-        loading={day.day === 1 ? 'eager' : 'lazy'}
-        className={`w-full object-cover transition duration-500 group-hover:scale-[1.03] ${aspectClass}`}
-      />
-      {(photo.caption || photo.location) && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-3 pb-2.5 pt-8 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-          {photo.location && (
-            <p className="text-[10px] font-medium tracking-wide text-[#FDE68A]">
-              {photo.location}
-            </p>
-          )}
-          {photo.caption && (
-            <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-white">
-              {photo.caption}
-            </p>
-          )}
-        </div>
-      )}
-    </button>
-  )
+    item: IndexedPhoto,
+    imageClass: string,
+    buttonClass = ''
+  ) => {
+    const { photo, index } = item
+    return (
+      <button
+        key={index}
+        type="button"
+        onMouseEnter={() => preloadImage(photo.src)}
+        onFocus={() => preloadImage(photo.src)}
+        onClick={() => openAt(index)}
+        className={`group relative block w-full overflow-hidden rounded-xl border border-[#E5DFD3] bg-[#EAE3D7] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C65B3B] ${buttonClass}`}
+      >
+        <SmartImage
+          src={getThumbSrc(photo.src)}
+          fallbackSrc={photo.src}
+          alt={photo.caption || day.title}
+          loading={day.day === 1 ? 'eager' : 'lazy'}
+          className={`w-full object-cover transition duration-500 group-hover:scale-[1.03] ${imageClass}`}
+        />
+        {(photo.caption || photo.location) && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-3 pb-2.5 pt-8 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+            {photo.location && (
+              <p className="text-[10px] font-medium tracking-wide text-[#FDE68A]">
+                {photo.location}
+              </p>
+            )}
+            {photo.caption && (
+              <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-white">
+                {photo.caption}
+              </p>
+            )}
+          </div>
+        )}
+      </button>
+    )
+  }
+
+  const items: IndexedPhoto[] = photos.map((photo, index) => ({ photo, index }))
+  const L = items.filter((it) => (it.photo.aspect ?? 'landscape') !== 'portrait')
+  const P = items.filter((it) => it.photo.aspect === 'portrait')
 
   if (count === 1) {
     const aspect = photos[0]?.aspect ?? 'landscape'
@@ -468,77 +479,269 @@ const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
         : aspect === 'square'
           ? 'max-w-lg'
           : ''
-    return <div className="mt-5">{renderTile(photos[0], 0, aspectClass, widthClass)}</div>
+    return <div className="mt-5">{renderTile(items[0], aspectClass, widthClass)}</div>
   }
 
   if (count === 2) {
+    if (P.length === 2) {
+      return (
+        <div className="mt-5 grid grid-cols-2 gap-2.5">
+          {P.map((it) => renderTile(it, 'aspect-[4/5]'))}
+        </div>
+      )
+    }
+    if (L.length === 1 && P.length === 1) {
+      return (
+        <div className="mt-5 grid grid-cols-1 gap-2.5 sm:h-[310px] sm:grid-cols-12">
+          {renderTile(L[0], 'aspect-[4/3] sm:aspect-auto sm:h-full', 'sm:col-span-8 sm:h-full')}
+          {renderTile(P[0], 'aspect-[4/5] sm:aspect-auto sm:h-full', 'sm:col-span-4 sm:h-full')}
+        </div>
+      )
+    }
     return (
       <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-        {photos.map((photo, idx) => renderTile(photo, idx, 'aspect-[4/3]'))}
+        {items.map((it) => renderTile(it, 'aspect-[4/3]'))}
       </div>
     )
   }
 
   if (count === 3) {
-    const firstIsLandscape = (photos[0]?.aspect ?? 'landscape') === 'landscape'
-    if (firstIsLandscape) {
+    if (P.length === 3) {
+      return (
+        <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          {P.map((it) => renderTile(it, 'aspect-[4/5]'))}
+        </div>
+      )
+    }
+    if (L.length === 1 && P.length === 2) {
       return (
         <div className="mt-5 space-y-2.5">
-          {renderTile(photos[0], 0, 'aspect-[16/10]')}
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            {photos.slice(1).map((photo, offset) =>
-              renderTile(
-                photo,
-                offset + 1,
-                (photo.aspect ?? 'landscape') === 'portrait'
-                  ? 'aspect-[4/5]'
-                  : 'aspect-[4/3]'
-              )
-            )}
+          {renderTile(L[0], 'aspect-[16/10]')}
+          <div className="grid grid-cols-2 gap-2.5">
+            {P.map((it) => renderTile(it, 'aspect-[4/5]'))}
           </div>
         </div>
       )
     }
+    if (L.length === 2 && P.length === 1) {
+      return (
+        <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-12">
+          <div className="flex flex-col gap-2.5 sm:col-span-7">
+            {L.map((it) => renderTile(it, 'aspect-[16/10]'))}
+          </div>
+          {renderTile(P[0], 'aspect-[4/5] sm:aspect-auto sm:h-full', 'sm:col-span-5 sm:h-full')}
+        </div>
+      )
+    }
     return (
-      <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-        {photos.map((photo, idx) => renderTile(photo, idx, 'aspect-[4/5]'))}
+      <div className="mt-5 space-y-2.5">
+        {renderTile(L[0], 'aspect-[16/10]')}
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          {L.slice(1).map((it) => renderTile(it, 'aspect-[4/3]'))}
+        </div>
       </div>
     )
   }
 
   if (count === 4) {
+    if (L.length === 1 && P.length === 3) {
+      return (
+        <div className="mt-5 space-y-2.5">
+          {renderTile(L[0], 'aspect-[16/10]')}
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+            {P.map((it) => renderTile(it, 'aspect-[4/5]'))}
+          </div>
+        </div>
+      )
+    }
+    if (L.length === 2 && P.length === 2) {
+      return (
+        <div className="mt-5 space-y-2.5">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {L.map((it) => renderTile(it, 'aspect-[4/3]'))}
+          </div>
+          <div className="grid grid-cols-2 gap-2.5">
+            {P.map((it) => renderTile(it, 'aspect-[4/5]'))}
+          </div>
+        </div>
+      )
+    }
+    if (L.length === 3 && P.length === 1) {
+      return (
+        <div className="mt-5 space-y-2.5">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {L.slice(0, 2).map((it) => renderTile(it, 'aspect-[4/3]'))}
+          </div>
+          <div className="grid grid-cols-1 gap-2.5 sm:h-[310px] sm:grid-cols-12">
+            {renderTile(L[2], 'aspect-[4/3] sm:aspect-auto sm:h-full', 'sm:col-span-8 sm:h-full')}
+            {renderTile(P[0], 'aspect-[4/5] sm:aspect-auto sm:h-full', 'sm:col-span-4 sm:h-full')}
+          </div>
+        </div>
+      )
+    }
+    if (P.length === 4) {
+      return (
+        <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          {P.map((it) => renderTile(it, 'aspect-[3/4]'))}
+        </div>
+      )
+    }
+    return (
+      <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        {items.map((it) => renderTile(it, 'aspect-[4/3]'))}
+      </div>
+    )
+  }
+
+  if (count === 5) {
+    if (L.length === 2 && P.length === 3) {
+      return (
+        <div className="mt-5 space-y-2.5">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {L.map((it) => renderTile(it, 'aspect-[4/3]'))}
+          </div>
+          <div className="grid grid-cols-3 gap-2.5">
+            {P.map((it) => renderTile(it, 'aspect-[4/5]'))}
+          </div>
+        </div>
+      )
+    }
+    if (L.length === 5) {
+      return (
+        <div className="mt-5 space-y-2.5">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {L.slice(0, 2).map((it) => renderTile(it, 'aspect-[4/3]'))}
+          </div>
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            {L.slice(2).map((it) => renderTile(it, 'aspect-[4/3]'))}
+          </div>
+        </div>
+      )
+    }
+    if (P.length === 5) {
+      return (
+        <div className="mt-5 space-y-2.5">
+          <div className="grid grid-cols-2 gap-2.5">
+            {P.slice(0, 2).map((it) => renderTile(it, 'aspect-[4/5]'))}
+          </div>
+          <div className="grid grid-cols-3 gap-2.5">
+            {P.slice(2).map((it) => renderTile(it, 'aspect-[3/4]'))}
+          </div>
+        </div>
+      )
+    }
+    if (L.length === 1 && P.length === 4) {
+      return (
+        <div className="mt-5 space-y-2.5">
+          {renderTile(L[0], 'aspect-[16/10]')}
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            {P.map((it) => renderTile(it, 'aspect-[3/4]'))}
+          </div>
+        </div>
+      )
+    }
+    if (L.length === 3 && P.length === 2) {
+      return (
+        <div className="mt-5 space-y-2.5">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            {L.map((it) => renderTile(it, 'aspect-[4/3]'))}
+          </div>
+          <div className="grid grid-cols-2 gap-2.5">
+            {P.map((it) => renderTile(it, 'aspect-[4/5]'))}
+          </div>
+        </div>
+      )
+    }
+    // 4L + 1P
     return (
       <div className="mt-5 space-y-2.5">
-        {renderTile(photos[0], 0, 'aspect-[16/10]')}
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-          {photos.slice(1).map((photo, offset) =>
-            renderTile(photo, offset + 1, 'aspect-[4/5]')
-          )}
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          {L.slice(0, 2).map((it) => renderTile(it, 'aspect-[4/3]'))}
+        </div>
+        <div className="grid grid-cols-1 gap-2.5 sm:h-[205px] sm:grid-cols-12">
+          {renderTile(L[2], 'aspect-[4/3] sm:aspect-auto sm:h-full', 'sm:col-span-5 sm:h-full')}
+          {renderTile(L[3], 'aspect-[4/3] sm:aspect-auto sm:h-full', 'sm:col-span-4 sm:h-full')}
+          {renderTile(P[0], 'aspect-[4/5] sm:aspect-auto sm:h-full', 'sm:col-span-3 sm:h-full')}
         </div>
       </div>
     )
   }
 
   if (count === 6) {
-    const allPortrait = photos.every((p) => (p.aspect ?? 'landscape') === 'portrait')
-    if (allPortrait) {
+    if (P.length === 6) {
       return (
         <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-          {photos.map((photo, idx) => renderTile(photo, idx, 'aspect-[3/4]'))}
+          {P.map((it) => renderTile(it, 'aspect-[3/4]'))}
         </div>
       )
     }
+    if (L.length === 6) {
+      return (
+        <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          {L.map((it) => renderTile(it, 'aspect-[4/3]'))}
+        </div>
+      )
+    }
+    if (L.length === 2 && P.length === 4) {
+      return (
+        <div className="mt-5 space-y-2.5">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {L.map((it) => renderTile(it, 'aspect-[4/3]'))}
+          </div>
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            {P.map((it) => renderTile(it, 'aspect-[3/4]'))}
+          </div>
+        </div>
+      )
+    }
+    if (L.length === 3 && P.length === 3) {
+      return (
+        <div className="mt-5 space-y-2.5">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            {L.map((it) => renderTile(it, 'aspect-[4/3]'))}
+          </div>
+          <div className="grid grid-cols-3 gap-2.5">
+            {P.map((it) => renderTile(it, 'aspect-[4/5]'))}
+          </div>
+        </div>
+      )
+    }
+    if (L.length === 4 && P.length === 2) {
+      return (
+        <div className="mt-5 space-y-2.5">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            {L.slice(0, 3).map((it) => renderTile(it, 'aspect-[4/3]'))}
+          </div>
+          <div className="grid grid-cols-1 gap-2.5 sm:h-[235px] sm:grid-cols-12">
+            {renderTile(L[3], 'aspect-[4/3] sm:aspect-auto sm:h-full', 'sm:col-span-6 sm:h-full')}
+            {P.map((it) => renderTile(it, 'aspect-[4/5] sm:aspect-auto sm:h-full', 'sm:col-span-3 sm:h-full'))}
+          </div>
+        </div>
+      )
+    }
+    if (L.length === 5 && P.length === 1) {
+      return (
+        <div className="mt-5 space-y-2.5">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            {L.slice(0, 3).map((it) => renderTile(it, 'aspect-[4/3]'))}
+          </div>
+          <div className="grid grid-cols-1 gap-2.5 sm:h-[205px] sm:grid-cols-12">
+            {renderTile(L[3], 'aspect-[4/3] sm:aspect-auto sm:h-full', 'sm:col-span-5 sm:h-full')}
+            {renderTile(L[4], 'aspect-[4/3] sm:aspect-auto sm:h-full', 'sm:col-span-4 sm:h-full')}
+            {renderTile(P[0], 'aspect-[4/5] sm:aspect-auto sm:h-full', 'sm:col-span-3 sm:h-full')}
+          </div>
+        </div>
+      )
+    }
+    // 1L + 5P
     return (
       <div className="mt-5 space-y-2.5">
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          {photos.slice(0, 2).map((photo, idx) =>
-            renderTile(photo, idx, 'aspect-[4/3]')
-          )}
+        <div className="grid grid-cols-1 gap-2.5 sm:h-[235px] sm:grid-cols-12">
+          {renderTile(L[0], 'aspect-[4/3] sm:aspect-auto sm:h-full', 'sm:col-span-6 sm:h-full')}
+          {P.slice(0, 2).map((it) => renderTile(it, 'aspect-[4/5] sm:aspect-auto sm:h-full', 'sm:col-span-3 sm:h-full'))}
         </div>
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-          {photos.slice(2).map((photo, offset) =>
-            renderTile(photo, offset + 2, 'aspect-[3/4]')
-          )}
+        <div className="grid grid-cols-3 gap-2.5">
+          {P.slice(2).map((it) => renderTile(it, 'aspect-[4/5]'))}
         </div>
       </div>
     )
@@ -546,7 +749,9 @@ const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
 
   return (
     <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-      {photos.map((photo, idx) => renderTile(photo, idx, 'aspect-[4/3]'))}
+      {items.map((it) =>
+        renderTile(it, it.photo.aspect === 'portrait' ? 'aspect-[3/4]' : 'aspect-[4/3]')
+      )}
     </div>
   )
 })

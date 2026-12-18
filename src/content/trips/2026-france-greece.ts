@@ -734,12 +734,6 @@ export const trip2026FranceGreece: TravelTrip = {
           location: '圣米歇尔山 · 法国诺曼底',
         },
         {
-          src: './photos/2026-france-greece/day03-02-msm-wall.jpg',
-          aspect: 'portrait',
-          caption: '花岗岩礁石上方层叠筑起的古老城墙与石屋',
-          location: '圣米歇尔山 · 法国',
-        },
-        {
           src: './photos/2026-france-greece/day03-03-msm-abbey.jpg',
           aspect: 'portrait',
           caption: '石墙和绿树衬托下高耸入云的修道院尖塔',
@@ -913,12 +907,6 @@ export const trip2026FranceGreece: TravelTrip = {
           aspect: 'portrait',
           caption: '大海长期掏蚀出的巨大石灰岩天然石拱门',
           location: '西海岸崖壁 · 扎金索斯',
-        },
-        {
-          src: './photos/2026-france-greece/day06-05-emerald-cave.jpg',
-          aspect: 'portrait',
-          caption: '驶入深邃洞口前在岩石缝隙间透出的琉璃色光泽',
-          location: '海蚀溶洞 · 扎金索斯',
         },
         {
           src: './photos/2026-france-greece/day06-06-makris-gialos.jpg',

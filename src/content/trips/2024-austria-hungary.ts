@@ -797,12 +797,6 @@ export const trip2024AustriaHungary: TravelTrip = {
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-austria-hungary/day04-02-bled-island.jpg',
-          caption: '湖畔平视湖心圣母升天教堂，背后是连绵的朱利安阿尔卑斯雪线',
-          location: '布莱德湖畔',
-          aspect: 'landscape',
-        },
-        {
           src: './photos/2024-austria-hungary/day04-03-bled-swan.jpg',
           caption: '晴空与雪山倒影之间，优雅游过水面的白天鹅',
           location: '布莱德湖',

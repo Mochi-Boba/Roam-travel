@@ -846,12 +846,6 @@ export const trip2026NorwayIceland: TravelTrip = {
           location: '奥斯陆歌剧院 · 挪威',
         },
         {
-          src: './photos/2026-norway-iceland/day01-04-oslo-fjord-seagulls.jpg',
-          aspect: 'portrait',
-          caption: '港口石阶与海水边成群歇脚的海鸥',
-          location: '奥斯陆港湾 · 挪威',
-        },
-        {
           src: './photos/2026-norway-iceland/day01-05-oslo-tram-cathedral.jpg',
           aspect: 'portrait',
           caption: '奥斯陆老街驶过的蓝色有轨电车与远端教堂尖塔',
@@ -950,12 +944,6 @@ export const trip2026NorwayIceland: TravelTrip = {
           aspect: 'portrait',
           caption: '从木窗框里望出去宛如画框的红白海达路德邮轮',
           location: '奥勒松 · 挪威',
-        },
-        {
-          src: './photos/2026-norway-iceland/day03-06-alesund-blue-hour.jpg',
-          aspect: 'portrait',
-          caption: '蓝调夜色渐沉下的奥勒松海湾与山丘岛影',
-          location: '阿克斯拉山 · 奥勒松',
         },
       ],
     },
@@ -1092,12 +1080,6 @@ export const trip2026NorwayIceland: TravelTrip = {
           caption: '黄金圈牧场栏杆旁顶着蓬松长刘海的小冰岛马',
           location: '黄金圈路旁 · 冰岛',
         },
-        {
-          src: './photos/2026-norway-iceland/day06-06-gullfoss-canyon.jpg',
-          aspect: 'portrait',
-          caption: '悬崖近处直坠峡谷深渊激起十米浓雾的瀑布下半段',
-          location: '黄金瀑布 · 冰岛',
-        },
       ],
     },
     {
@@ -1128,22 +1110,10 @@ export const trip2026NorwayIceland: TravelTrip = {
           location: '高地眼泪瀑布 · 冰岛',
         },
         {
-          src: './photos/2026-norway-iceland/day07-04-haifoss-cliff.jpg',
-          aspect: 'portrait',
-          caption: '从峡谷石脊高处近观海佛斯细长垂直的白色落水线',
-          location: '海佛斯 · 冰岛高地',
-        },
-        {
           src: './photos/2026-norway-iceland/day07-05-vik-church.jpg',
           aspect: 'portrait',
           caption: '灰蓝海雾背景下山丘高处孤立洁白的维克红顶教堂',
           location: '维克镇 · 冰岛',
-        },
-        {
-          src: './photos/2026-norway-iceland/day07-06-canyon-cascade.jpg',
-          aspect: 'portrait',
-          caption: '羽毛峡谷峭壁缝隙里银线般汇入谷底的飞瀑',
-          location: '羽毛峡谷 · 冰岛',
         },
       ],
     },
@@ -1167,12 +1137,6 @@ export const trip2026NorwayIceland: TravelTrip = {
           aspect: 'landscape',
           caption: '黑白火山灰冰脊之中裸露出大片澄澈粉蓝的高大冰壁',
           location: '瓦特纳冰原 · 冰岛',
-        },
-        {
-          src: './photos/2026-norway-iceland/day08-03-glacier-crevasse.jpg',
-          aspect: 'portrait',
-          caption: '灰白冰层表面猛然裂开的深邃蓝黑冰缝',
-          location: '瓦特纳冰川徒步 · 冰岛',
         },
         {
           src: './photos/2026-norway-iceland/day08-04-ice-moulin.jpg',
