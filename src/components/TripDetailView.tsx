@@ -41,6 +41,8 @@ export function TripDetailView({
   useEffect(() => {
     const firstDay = trip?.days[0]?.day ?? null
     setSelectedDay(trip?.mapData ? null : firstDay)
+    dayBarRefs.current = {}
+    dayArticleRefs.current = {}
     currentObservedDayRef.current = null
     overviewHoldDayRef.current = null
     programmaticScrollUntilRef.current = 0
@@ -184,6 +186,7 @@ export function TripDetailView({
       >
         <SmartImage
           src={trip.heroCover || trip.cover}
+          fallbackSrc={trip.heroCover ? trip.cover : undefined}
           alt={trip.title}
           loading="eager"
           fetchPriority="high"

@@ -20,6 +20,9 @@ export default defineConfig({
           if (norm.includes('/node_modules/leaflet/')) {
             return 'vendor-leaflet'
           }
+          if (norm.includes('/src/content/trips/')) {
+            return 'trips-data'
+          }
           if (
             norm.includes('/node_modules/d3-geo/') ||
             norm.includes('/node_modules/topojson-client/') ||

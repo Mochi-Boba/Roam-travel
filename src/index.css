@@ -55,6 +55,37 @@
   display: none !important;
 }
 
+/* World map hover states updated via classList to avoid 200+ path React re-renders */
+.world-map-country {
+  fill: #E4DDD1;
+}
+
+.world-map-country.is-hovered {
+  fill: #D6CFC2;
+}
+
+.world-map-country-visited {
+  fill: #C65B3B;
+}
+
+.world-map-country-visited.is-hovered {
+  fill: #B04C2E;
+}
+
+.world-map-dot {
+  fill: #C65B3B;
+  transition: fill 150ms, r 150ms;
+}
+
+.world-map-dot.is-hovered {
+  fill: #B04C2E;
+}
+
+.moment-card-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
+}
+
 /* Subtle warm scrollbars */
 ::-webkit-scrollbar {
   width: 8px;

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { memo, useLayoutEffect, useRef, useState } from 'react'
 import { isImageDecoded, markImageDecoded } from '../utils/imageUrl'
 
 interface SmartImageProps {
@@ -14,7 +14,7 @@ interface SmartImageProps {
  * Image component with fallback support, async decoding, and zero-flash rendering
  * when the asset is already cached in memory or browser HTTP/SW cache.
  */
-export function SmartImage({
+export const SmartImage = memo(function SmartImage({
   src,
   fallbackSrc,
   alt,
@@ -23,21 +23,31 @@ export function SmartImage({
   fetchPriority,
 }: SmartImageProps) {
   const imgRef = useRef<HTMLImageElement | null>(null)
+  const prevSrcRef = useRef<string>(src)
   const [activeSrc, setActiveSrc] = useState<string>(src)
   const [loaded, setLoaded] = useState<boolean>(() => isImageDecoded(src))
 
-  useEffect(() => {
-    setActiveSrc(src)
-    setLoaded(isImageDecoded(src))
-  }, [src])
-
-  useEffect(() => {
-    const el = imgRef.current
-    if (el && el.complete && el.naturalWidth > 0) {
-      markImageDecoded(activeSrc)
-      setLoaded(true)
+  useLayoutEffect(() => {
+    let target = activeSrc
+    if (prevSrcRef.current !== src) {
+      prevSrcRef.current = src
+      target = src
+      setActiveSrc(src)
     }
-  }, [activeSrc])
+
+    const el = imgRef.current
+    if (
+      el &&
+      el.getAttribute('src') === target &&
+      el.complete &&
+      el.naturalWidth > 0
+    ) {
+      markImageDecoded(target)
+      setLoaded(true)
+    } else {
+      setLoaded(isImageDecoded(target))
+    }
+  }, [src, activeSrc])
 
   return (
     <img
@@ -62,4 +72,4 @@ export function SmartImage({
       }`}
     />
   )
-}
+})

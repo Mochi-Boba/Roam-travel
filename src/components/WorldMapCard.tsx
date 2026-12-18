@@ -1,7 +1,7 @@
 import { memo, useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { geoNaturalEarth1, geoPath } from 'd3-geo'
 import type { GeoPermissibleObjects } from 'd3-geo'
-import { CONTINENT_BY_ID } from '../data/countries'
+import { CONTINENT_BY_ID, COUNTRY_BY_CODE } from '../data/countries'
 import { MICROSTATE_COUNTRIES, WORLD_FEATURES } from '../data/worldMap'
 import type { CountryInfo, TravelTrip } from '../types/travel'
 
@@ -48,6 +48,93 @@ const { STATIC_MAP_PATHS, STATIC_MICRO_DOTS } = (() => {
   return { STATIC_MAP_PATHS: computedPaths, STATIC_MICRO_DOTS: dots }
 })()
 
+interface WorldMapSvgProps {
+  visitedCodeSet: Set<string>
+  tripsByCountry: Map<string, TravelTrip[]>
+  svgRef: React.RefObject<SVGSVGElement | null>
+  onHoverCode: (code: string | null, e: React.MouseEvent<SVGSVGElement>) => void
+  onSelectVisitedCountry: (country: CountryInfo) => void
+}
+
+const WorldMapSvg = memo(function WorldMapSvg({
+  visitedCodeSet,
+  tripsByCountry,
+  svgRef,
+  onHoverCode,
+  onSelectVisitedCountry,
+}: WorldMapSvgProps) {
+  const handleMouseOver = (e: React.MouseEvent<SVGSVGElement>) => {
+    const target = (e.target as Element | null)?.closest<SVGElement>('[data-code]')
+    onHoverCode(target?.dataset.code ?? null, e)
+  }
+
+  const handleClick = (e: React.MouseEvent<SVGSVGElement>) => {
+    const target = (e.target as Element | null)?.closest<SVGElement>('[data-code]')
+    const code = target?.dataset.code
+    if (!code) return
+    const country = COUNTRY_BY_CODE[code]
+    if (country && (tripsByCountry.get(code)?.length ?? 0) > 0) {
+      onSelectVisitedCountry(country)
+    }
+  }
+
+  return (
+    <svg
+      ref={svgRef}
+      viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
+      className="h-auto w-full select-none overflow-visible"
+      role="img"
+      aria-label="世界旅行足迹地图"
+      onMouseOver={handleMouseOver}
+      onClick={handleClick}
+    >
+      <g>
+        {STATIC_MAP_PATHS.map(({ key, d, country }) => {
+          const isVisited = country ? visitedCodeSet.has(country.code) : false
+          const hasTrips = Boolean(
+            country && (tripsByCountry.get(country.code)?.length ?? 0) > 0
+          )
+
+          return (
+            <path
+              key={key}
+              d={d}
+              data-code={country?.code}
+              stroke="#FBF9F4"
+              strokeWidth={0.85}
+              className={
+                country
+                  ? `${isVisited ? 'world-map-country-visited' : 'world-map-country'} ${
+                      hasTrips ? 'cursor-pointer' : 'cursor-default'
+                    } transition-colors duration-150`
+                  : 'world-map-country pointer-events-none'
+              }
+            />
+          )
+        })}
+
+        {STATIC_MICRO_DOTS.map(({ country, cx, cy }) => {
+          if (!visitedCodeSet.has(country.code)) return null
+          const hasTrips = (tripsByCountry.get(country.code)?.length ?? 0) > 0
+
+          return (
+            <circle
+              key={country.code}
+              data-code={country.code}
+              cx={cx}
+              cy={cy}
+              r={3.6}
+              stroke="#FBF9F4"
+              strokeWidth={1.1}
+              className={`world-map-dot ${hasTrips ? 'cursor-pointer' : 'cursor-default'}`}
+            />
+          )
+        })}
+      </g>
+    </svg>
+  )
+})
+
 export const WorldMapCard = memo(function WorldMapCard({
   visitedCodeSet,
   tripsByCountry,
@@ -55,8 +142,36 @@ export const WorldMapCard = memo(function WorldMapCard({
 }: WorldMapCardProps) {
   const [hoveredCountry, setHoveredCountry] = useState<CountryInfo | null>(null)
   const containerRef = useRef<HTMLDivElement | null>(null)
+  const svgRef = useRef<SVGSVGElement | null>(null)
   const tooltipRef = useRef<HTMLDivElement | null>(null)
   const lastPointerRef = useRef<{ x: number; y: number } | null>(null)
+  const hoveredCodeRef = useRef<string | null>(null)
+
+  const setDomHoverState = useCallback((code: string | null) => {
+    const svg = svgRef.current
+    const prev = hoveredCodeRef.current
+    if (prev === code) return
+
+    if (svg && prev) {
+      svg.querySelectorAll(`[data-code="${prev}"]`).forEach((el) => {
+        el.classList.remove('is-hovered')
+        if (el.tagName.toLowerCase() === 'circle') {
+          el.setAttribute('r', '3.6')
+        }
+      })
+    }
+
+    hoveredCodeRef.current = code
+
+    if (svg && code) {
+      svg.querySelectorAll(`[data-code="${code}"]`).forEach((el) => {
+        el.classList.add('is-hovered')
+        if (el.tagName.toLowerCase() === 'circle') {
+          el.setAttribute('r', '5')
+        }
+      })
+    }
+  }, [])
 
   const positionTooltip = useCallback(() => {
     const pos = lastPointerRef.current
@@ -75,7 +190,7 @@ export const WorldMapCard = memo(function WorldMapCard({
     }
   }, [hoveredCountry, positionTooltip])
 
-  const updatePointerFromEvent = (e: React.MouseEvent<Element>) => {
+  const updatePointerFromEvent = useCallback((e: React.MouseEvent<Element>) => {
     const container = containerRef.current
     if (!container) return
     const rect = container.getBoundingClientRect()
@@ -83,17 +198,32 @@ export const WorldMapCard = memo(function WorldMapCard({
       x: e.clientX - rect.left,
       y: e.clientY - rect.top,
     }
-  }
+  }, [])
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (hoveredCodeRef.current === null) return
     updatePointerFromEvent(e)
     positionTooltip()
   }
 
-  const handleHoverCountry = (e: React.MouseEvent<Element>, country: CountryInfo) => {
-    updatePointerFromEvent(e)
-    setHoveredCountry(country)
-  }
+  const handleHoverCode = useCallback(
+    (code: string | null, e: React.MouseEvent<SVGSVGElement>) => {
+      if (!code) {
+        if (hoveredCodeRef.current !== null) {
+          setDomHoverState(null)
+          lastPointerRef.current = null
+          setHoveredCountry(null)
+        }
+        return
+      }
+      updatePointerFromEvent(e)
+      if (hoveredCodeRef.current !== code) {
+        setDomHoverState(code)
+        setHoveredCountry(COUNTRY_BY_CODE[code] ?? null)
+      }
+    },
+    [setDomHoverState, updatePointerFromEvent]
+  )
 
   const hoveredTrips = hoveredCountry
     ? tripsByCountry.get(hoveredCountry.code) ?? []
@@ -108,83 +238,18 @@ export const WorldMapCard = memo(function WorldMapCard({
       className="card-editorial relative flex h-full flex-col justify-center overflow-hidden rounded-2xl p-4 sm:p-6"
       onMouseMove={handleMouseMove}
       onMouseLeave={() => {
+        setDomHoverState(null)
         lastPointerRef.current = null
         setHoveredCountry(null)
       }}
     >
-      <svg
-        viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
-        className="h-auto w-full select-none overflow-visible"
-        role="img"
-        aria-label="世界旅行足迹地图"
-      >
-        <g>
-          {STATIC_MAP_PATHS.map(({ key, d, country }) => {
-            const isVisited = country ? visitedCodeSet.has(country.code) : false
-            const isHovered = Boolean(
-              country && hoveredCountry && hoveredCountry.code === country.code
-            )
-            const hasTrips = Boolean(
-              country && (tripsByCountry.get(country.code)?.length ?? 0) > 0
-            )
-
-            return (
-              <path
-                key={key}
-                d={d}
-                fill={
-                  isVisited
-                    ? isHovered
-                      ? '#B04C2E'
-                      : '#C65B3B'
-                    : isHovered
-                      ? '#D6CFC2'
-                      : '#E4DDD1'
-                }
-                stroke="#FBF9F4"
-                strokeWidth={0.85}
-                className={
-                  country
-                    ? hasTrips
-                      ? 'cursor-pointer transition-colors duration-150'
-                      : 'cursor-default transition-colors duration-150'
-                    : 'pointer-events-none'
-                }
-                onMouseEnter={(e) => {
-                  if (country) handleHoverCountry(e, country)
-                }}
-                onClick={() => {
-                  if (country && hasTrips) onSelectVisitedCountry(country)
-                }}
-              />
-            )
-          })}
-
-          {STATIC_MICRO_DOTS.map(({ country, cx, cy }) => {
-            const isVisited = visitedCodeSet.has(country.code)
-            if (!isVisited) return null
-            const isHovered = hoveredCountry?.code === country.code
-            const hasTrips = (tripsByCountry.get(country.code)?.length ?? 0) > 0
-
-            return (
-              <circle
-                key={country.code}
-                cx={cx}
-                cy={cy}
-                r={isHovered ? 5 : 3.6}
-                fill={isHovered ? '#B04C2E' : '#C65B3B'}
-                stroke="#FBF9F4"
-                strokeWidth={1.1}
-                className={hasTrips ? 'cursor-pointer' : 'cursor-default'}
-                onMouseEnter={(e) => handleHoverCountry(e, country)}
-                onClick={() => {
-                  if (hasTrips) onSelectVisitedCountry(country)
-                }}
-              />
-            )
-          })}
-        </g>
-      </svg>
+      <WorldMapSvg
+        visitedCodeSet={visitedCodeSet}
+        tripsByCountry={tripsByCountry}
+        svgRef={svgRef}
+        onHoverCode={handleHoverCode}
+        onSelectVisitedCountry={onSelectVisitedCountry}
+      />
 
       {hoveredCountry && (
         <div

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { Compass, Maximize2, Minus, Plus } from 'lucide-react'
@@ -199,7 +199,9 @@ function createWaypointIcon(
   })
 }
 
-export function TripRouteMap({
+const OVERVIEW_MAX_ZOOM = 7
+
+export const TripRouteMap = memo(function TripRouteMap({
   trip,
   selectedDay,
   onResetOverview,
@@ -223,6 +225,16 @@ export function TripRouteMap({
 
   const primaryWaypoints = useMemo(
     () => (mapData ? mapData.waypoints.filter((w) => w.kind !== 'sight') : []),
+    [mapData]
+  )
+
+  const hotelWaypoints = useMemo(
+    () => (mapData ? mapData.waypoints.filter((w) => w.kind === 'hotel') : []),
+    [mapData]
+  )
+
+  const sightWaypoints = useMemo(
+    () => (mapData ? mapData.waypoints.filter((w) => w.kind === 'sight') : []),
     [mapData]
   )
 
@@ -255,11 +267,9 @@ export function TripRouteMap({
   )
 
   const activeDaySights = useMemo(() => {
-    if (!mapData || selectedDay === null) return []
-    return mapData.waypoints.filter(
-      (w) => w.kind === 'sight' && w.dayNumbers?.includes(selectedDay)
-    )
-  }, [mapData, selectedDay])
+    if (selectedDay === null) return []
+    return sightWaypoints.filter((w) => w.dayNumbers?.includes(selectedDay))
+  }, [sightWaypoints, selectedDay])
 
   const isCityWalkDay = useMemo(() => {
     if (!mapData || selectedDay === null || activeDaySights.length === 0) {
@@ -311,10 +321,15 @@ export function TripRouteMap({
       setSelectedSightId(null)
     })
 
+    let resizeRafId: number | null = null
     const observer =
       typeof ResizeObserver !== 'undefined' && wrapperRef.current
         ? new ResizeObserver(() => {
-            map.invalidateSize({ animate: false })
+            if (resizeRafId !== null) return
+            resizeRafId = window.requestAnimationFrame(() => {
+              resizeRafId = null
+              map.invalidateSize({ animate: false })
+            })
           })
         : null
     if (observer && wrapperRef.current) {
@@ -323,6 +338,9 @@ export function TripRouteMap({
 
     return () => {
       observer?.disconnect()
+      if (resizeRafId !== null) {
+        window.cancelAnimationFrame(resizeRafId)
+      }
       map.remove()
       mapRef.current = null
       routeLayerRef.current = null
@@ -390,7 +408,7 @@ export function TripRouteMap({
       const maxZoom = isCityWalkDay
         ? Math.min(14, tileMaxNativeZoom)
         : selectedDay === null
-          ? 7
+          ? OVERVIEW_MAX_ZOOM
           : 10
       if (!hasFittedInitialRef.current) {
         map.fitBounds(bounds, {
@@ -487,8 +505,7 @@ export function TripRouteMap({
     if (!map || !sightLayer || !mapData) return
     sightLayer.clearLayers()
 
-    const visibleSights = mapData.waypoints.filter((w) => {
-      if (w.kind !== 'sight') return false
+    const visibleSights = sightWaypoints.filter((w) => {
       if (selectedDay !== null) {
         return w.dayNumbers?.includes(selectedDay) ?? false
       }
@@ -501,9 +518,7 @@ export function TripRouteMap({
     const occupiedRects: ScreenRect[] = []
 
     // 1. Reserve space for visible hotel badges & right-side labels
-    mapData.waypoints
-      .filter((w) => w.kind === 'hotel')
-      .forEach((wp) => {
+    hotelWaypoints.forEach((wp) => {
         const isSelectedDayWp =
           selectedDay !== null && (wp.dayNumbers?.includes(selectedDay) ?? false)
         if (!showDetailedHotels && !(isCityWalkDay && isSelectedDayWp)) return
@@ -608,7 +623,7 @@ export function TripRouteMap({
 
       marker.addTo(sightLayer)
     })
-  }, [mapData, selectedDay, zoomLevel, selectedSightId, isCityWalkDay])
+  }, [mapData, hotelWaypoints, sightWaypoints, selectedDay, zoomLevel, selectedSightId, isCityWalkDay])
 
   if (!mapData) return null
 
@@ -622,7 +637,7 @@ export function TripRouteMap({
     if (coords.length > 0) {
       map.flyToBounds(L.latLngBounds(coords), {
         padding: [46, 46],
-        maxZoom: 7,
+        maxZoom: OVERVIEW_MAX_ZOOM,
         duration: 0.65,
       })
     }
@@ -679,4 +694,4 @@ export function TripRouteMap({
       </div>
     </div>
   )
-}
+})

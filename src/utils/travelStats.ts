@@ -1,4 +1,4 @@
-import { CONTINENTS, COUNTRY_BY_CODE, SOVEREIGN_TOTAL } from '../data/countries'
+import { CONTINENT_BY_ID, COUNTRY_BY_CODE, SOVEREIGN_TOTAL } from '../data/countries'
 import type { ContinentId, DayPhoto, SiteConfig, TravelTrip } from '../types/travel'
 
 export interface ContinentBarStat {
@@ -74,7 +74,7 @@ export function computeTravelStats(
   ]
 
   const continentBars: ContinentBarStat[] = continentOrder.map((id) => {
-    const meta = CONTINENTS.find((c) => c.id === id)!
+    const meta = CONTINENT_BY_ID[id]
     const visited = continentCounts[id]
     return {
       id,
