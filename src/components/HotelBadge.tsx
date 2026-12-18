@@ -17,6 +17,7 @@ export type HotelBrand =
   | 'ritz'
   | 'four_seasons'
   | 'shangri_la'
+  | 'rihga'
   | 'default'
 
 export function detectHotelBrand(name: string): HotelBrand {
@@ -37,6 +38,7 @@ export function detectHotelBrand(name: string): HotelBrand {
   if (lower.includes('凯悦') || lower.includes('君悦') || lower.includes('柏悦') || lower.includes('hyatt')) return 'hyatt'
   if (lower.includes('四季') || lower.includes('four seasons')) return 'four_seasons'
   if (lower.includes('香格里拉') || lower.includes('shangri')) return 'shangri_la'
+  if (lower.includes('丽嘉') || lower.includes('rihga')) return 'rihga'
   return 'default'
 }
 
@@ -297,6 +299,26 @@ function HotelBrandIcon({ brand }: { brand: HotelBrand }) {
     )
   }
 
+  if (brand === 'rihga') {
+    return (
+      <svg viewBox="0 0 20 20" className="h-[18px] w-[18px] shrink-0" aria-hidden="true">
+        <circle cx="10" cy="10" r="9.5" fill="#1B2A4A" />
+        <circle cx="10" cy="10" r="7.4" fill="none" stroke="#D4B475" strokeWidth="1" />
+        <text
+          x="10"
+          y="13.5"
+          textAnchor="middle"
+          fill="#D4B475"
+          fontSize="10"
+          fontWeight="700"
+          fontFamily="Georgia, serif"
+        >
+          R
+        </text>
+      </svg>
+    )
+  }
+
   return <BedDouble className="h-3.5 w-3.5 shrink-0 text-[#1E1B18]" />
 }
 
@@ -333,6 +355,8 @@ const HOTEL_MAP_BADGE_MAP: Record<HotelBrand, string> = {
     '<div style="width:26px;height:26px;border-radius:9999px;background:#1F2B38;color:#D4B475;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;"><span style="width:18px;height:18px;border-radius:9999px;border:1px solid #D4B475;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;">★</span></div>',
   shangri_la:
     '<div style="width:26px;height:26px;border-radius:9999px;background:#1F2B38;color:#D4B475;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;"><span style="width:18px;height:18px;border-radius:9999px;border:1px solid #D4B475;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;">★</span></div>',
+  rihga:
+    '<div style="width:26px;height:26px;border-radius:9999px;background:#1B2A4A;color:#D4B475;border:2px solid #FBF9F4;box-shadow:0 2px 8px rgba(30,27,24,0.28);display:flex;align-items:center;justify-content:center;"><span style="width:18px;height:18px;border-radius:9999px;border:1px solid #D4B475;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:10.5px;font-weight:700;line-height:1;">R</span></div>',
   default:
     '<div style="width:26px;height:26px;border-radius:9999px;background:#1E1B18;color:#FBF9F4;border:2px solid #FBF9F4;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;box-shadow:0 2px 8px rgba(30,27,24,0.28);">宿</div>',
 }
