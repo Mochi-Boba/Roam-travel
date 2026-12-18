@@ -439,12 +439,6 @@ export const trip2024HkMacao: TravelTrip = {
           location: '中环 · 香港岛',
           aspect: 'portrait',
         },
-        {
-          src: './photos/2024-hk-macao/day03-06-harbour-ferris-night.webp',
-          caption: '中环摩天轮暖粉光环点缀在夜色高楼脚下的海滨轮廓',
-          location: '中环海滨 · 香港岛',
-          aspect: 'portrait',
-        },
       ],
     },
     {
@@ -461,12 +455,6 @@ export const trip2024HkMacao: TravelTrip = {
           caption: '夜灯照亮花岗岩浮雕壁龛的大三巴牌坊与人潮散去的宽阔石阶',
           location: '大三巴牌坊 · 澳门',
           aspect: 'landscape',
-        },
-        {
-          src: './photos/2024-hk-macao/day04-02-hk-film-statue.webp',
-          caption: '细雨将至前静立在尖沙咀海滨的香港电影金像奖女神铜像',
-          location: '星光大道 · 香港',
-          aspect: 'portrait',
         },
         {
           src: './photos/2024-hk-macao/day04-03-macau-street-grand-lisboa.webp',
@@ -554,12 +542,6 @@ export const trip2024HkMacao: TravelTrip = {
           src: './photos/2024-hk-macao/day06-03-grand-lisboa-dusk.webp',
           caption: '暮色蓝调渐起时开始亮灯的莲花金顶新葡京与对面老葡京圆楼',
           location: '南湾 · 澳门半岛',
-          aspect: 'portrait',
-        },
-        {
-          src: './photos/2024-hk-macao/day06-04-macau-tower-night.webp',
-          caption: '夜幕下倒映在南湾湖静水里的细长澳门旅游塔灯影',
-          location: '南湾湖畔 · 澳门半岛',
           aspect: 'portrait',
         },
       ],

@@ -504,7 +504,8 @@ const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
   const renderTile = (
     item: IndexedPhoto,
     imageClass: string,
-    buttonClass = ''
+    buttonClass = '',
+    hiRes = false
   ) => {
     const { photo, index } = item
     return (
@@ -517,8 +518,8 @@ const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
         className={`group relative block w-full overflow-hidden rounded-xl border border-[#E5DFD3] bg-[#EAE3D7] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C65B3B] ${buttonClass}`}
       >
         <SmartImage
-          src={getThumbSrc(photo.src)}
-          fallbackSrc={photo.src}
+          src={hiRes ? photo.src : getThumbSrc(photo.src)}
+          fallbackSrc={hiRes ? undefined : photo.src}
           alt={photo.caption || day.title}
           loading={day.day === 1 ? 'eager' : 'lazy'}
           className={`w-full object-cover transition duration-500 group-hover:scale-[1.03] ${imageClass}`}
@@ -559,28 +560,28 @@ const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
         : aspect === 'square'
           ? 'max-w-lg'
           : ''
-    return <div className="mt-5">{renderTile(items[0], aspectClass, widthClass)}</div>
+    return <div className="mt-5">{renderTile(items[0], aspectClass, widthClass, true)}</div>
   }
 
   if (count === 2) {
     if (P.length === 2) {
       return (
         <div className="mt-5 grid grid-cols-2 gap-2.5">
-          {P.map((it) => renderTile(it, 'aspect-[4/5]'))}
+          {P.map((it) => renderTile(it, 'aspect-[4/5]', '', true))}
         </div>
       )
     }
     if (L.length === 1 && P.length === 1) {
       return (
         <div className="mt-5 grid grid-cols-1 gap-2.5 sm:h-[310px] sm:grid-cols-12">
-          {renderTile(L[0], 'aspect-[4/3] sm:aspect-auto sm:h-full', 'sm:col-span-8 sm:h-full')}
-          {renderTile(P[0], 'aspect-[4/5] sm:aspect-auto sm:h-full', 'sm:col-span-4 sm:h-full')}
+          {renderTile(L[0], 'aspect-[4/3] sm:aspect-auto sm:h-full', 'sm:col-span-8 sm:h-full', true)}
+          {renderTile(P[0], 'aspect-[4/5] sm:aspect-auto sm:h-full', 'sm:col-span-4 sm:h-full', true)}
         </div>
       )
     }
     return (
       <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-        {items.map((it) => renderTile(it, 'aspect-[4/3]'))}
+        {items.map((it) => renderTile(it, 'aspect-[4/3]', '', true))}
       </div>
     )
   }
@@ -596,9 +597,9 @@ const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
     if (L.length === 1 && P.length === 2) {
       return (
         <div className="mt-5 space-y-2.5">
-          {renderTile(L[0], 'aspect-[16/10]')}
+          {renderTile(L[0], 'aspect-[16/10]', '', true)}
           <div className="grid grid-cols-2 gap-2.5">
-            {P.map((it) => renderTile(it, 'aspect-[4/5]'))}
+            {P.map((it) => renderTile(it, 'aspect-[4/5]', '', true))}
           </div>
         </div>
       )
@@ -607,17 +608,17 @@ const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
       return (
         <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-12">
           <div className="flex flex-col gap-2.5 sm:col-span-7">
-            {L.map((it) => renderTile(it, 'aspect-[16/10]'))}
+            {L.map((it) => renderTile(it, 'aspect-[16/10]', '', true))}
           </div>
-          {renderTile(P[0], 'aspect-[4/5] sm:aspect-auto sm:h-full', 'sm:col-span-5 sm:h-full')}
+          {renderTile(P[0], 'aspect-[4/5] sm:aspect-auto sm:h-full', 'sm:col-span-5 sm:h-full', true)}
         </div>
       )
     }
     return (
       <div className="mt-5 space-y-2.5">
-        {renderTile(L[0], 'aspect-[16/10]')}
+        {renderTile(L[0], 'aspect-[16/10]', '', true)}
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          {L.slice(1).map((it) => renderTile(it, 'aspect-[4/3]'))}
+          {L.slice(1).map((it) => renderTile(it, 'aspect-[4/3]', '', true))}
         </div>
       </div>
     )
@@ -627,7 +628,7 @@ const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
     if (L.length === 1 && P.length === 3) {
       return (
         <div className="mt-5 space-y-2.5">
-          {renderTile(L[0], 'aspect-[16/10]')}
+          {renderTile(L[0], 'aspect-[16/10]', '', true)}
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
             {P.map((it) => renderTile(it, 'aspect-[4/5]'))}
           </div>
@@ -638,10 +639,10 @@ const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
       return (
         <div className="mt-5 space-y-2.5">
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            {L.map((it) => renderTile(it, 'aspect-[4/3]'))}
+            {L.map((it) => renderTile(it, 'aspect-[4/3]', '', true))}
           </div>
           <div className="grid grid-cols-2 gap-2.5">
-            {P.map((it) => renderTile(it, 'aspect-[4/5]'))}
+            {P.map((it) => renderTile(it, 'aspect-[4/5]', '', true))}
           </div>
         </div>
       )
@@ -650,11 +651,11 @@ const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
       return (
         <div className="mt-5 space-y-2.5">
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            {L.slice(0, 2).map((it) => renderTile(it, 'aspect-[4/3]'))}
+            {L.slice(0, 2).map((it) => renderTile(it, 'aspect-[4/3]', '', true))}
           </div>
           <div className="grid grid-cols-1 gap-2.5 sm:h-[310px] sm:grid-cols-12">
-            {renderTile(L[2], 'aspect-[4/3] sm:aspect-auto sm:h-full', 'sm:col-span-8 sm:h-full')}
-            {renderTile(P[0], 'aspect-[4/5] sm:aspect-auto sm:h-full', 'sm:col-span-4 sm:h-full')}
+            {renderTile(L[2], 'aspect-[4/3] sm:aspect-auto sm:h-full', 'sm:col-span-8 sm:h-full', true)}
+            {renderTile(P[0], 'aspect-[4/5] sm:aspect-auto sm:h-full', 'sm:col-span-4 sm:h-full', true)}
           </div>
         </div>
       )
@@ -668,7 +669,7 @@ const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
     }
     return (
       <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-        {items.map((it) => renderTile(it, 'aspect-[4/3]'))}
+        {items.map((it) => renderTile(it, 'aspect-[4/3]', '', true))}
       </div>
     )
   }
@@ -678,7 +679,7 @@ const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
       return (
         <div className="mt-5 space-y-2.5">
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            {L.map((it) => renderTile(it, 'aspect-[4/3]'))}
+            {L.map((it) => renderTile(it, 'aspect-[4/3]', '', true))}
           </div>
           <div className="grid grid-cols-3 gap-2.5">
             {P.map((it) => renderTile(it, 'aspect-[4/5]'))}
@@ -690,7 +691,7 @@ const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
       return (
         <div className="mt-5 space-y-2.5">
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            {L.slice(0, 2).map((it) => renderTile(it, 'aspect-[4/3]'))}
+            {L.slice(0, 2).map((it) => renderTile(it, 'aspect-[4/3]', '', true))}
           </div>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
             {L.slice(2).map((it) => renderTile(it, 'aspect-[4/3]'))}
@@ -702,7 +703,7 @@ const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
       return (
         <div className="mt-5 space-y-2.5">
           <div className="grid grid-cols-2 gap-2.5">
-            {P.slice(0, 2).map((it) => renderTile(it, 'aspect-[4/5]'))}
+            {P.slice(0, 2).map((it) => renderTile(it, 'aspect-[4/5]', '', true))}
           </div>
           <div className="grid grid-cols-3 gap-2.5">
             {P.slice(2).map((it) => renderTile(it, 'aspect-[3/4]'))}
@@ -713,7 +714,7 @@ const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
     if (L.length === 1 && P.length === 4) {
       return (
         <div className="mt-5 space-y-2.5">
-          {renderTile(L[0], 'aspect-[16/10]')}
+          {renderTile(L[0], 'aspect-[16/10]', '', true)}
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             {P.map((it) => renderTile(it, 'aspect-[3/4]'))}
           </div>
@@ -727,7 +728,7 @@ const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
             {L.map((it) => renderTile(it, 'aspect-[4/3]'))}
           </div>
           <div className="grid grid-cols-2 gap-2.5">
-            {P.map((it) => renderTile(it, 'aspect-[4/5]'))}
+            {P.map((it) => renderTile(it, 'aspect-[4/5]', '', true))}
           </div>
         </div>
       )
@@ -736,7 +737,7 @@ const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
     return (
       <div className="mt-5 space-y-2.5">
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          {L.slice(0, 2).map((it) => renderTile(it, 'aspect-[4/3]'))}
+          {L.slice(0, 2).map((it) => renderTile(it, 'aspect-[4/3]', '', true))}
         </div>
         <div className="grid grid-cols-1 gap-2.5 sm:h-[205px] sm:grid-cols-12">
           {renderTile(L[2], 'aspect-[4/3] sm:aspect-auto sm:h-full', 'sm:col-span-5 sm:h-full')}
@@ -766,7 +767,7 @@ const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
       return (
         <div className="mt-5 space-y-2.5">
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            {L.map((it) => renderTile(it, 'aspect-[4/3]'))}
+            {L.map((it) => renderTile(it, 'aspect-[4/3]', '', true))}
           </div>
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             {P.map((it) => renderTile(it, 'aspect-[3/4]'))}
@@ -793,7 +794,7 @@ const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
             {L.slice(0, 3).map((it) => renderTile(it, 'aspect-[4/3]'))}
           </div>
           <div className="grid grid-cols-1 gap-2.5 sm:h-[235px] sm:grid-cols-12">
-            {renderTile(L[3], 'aspect-[4/3] sm:aspect-auto sm:h-full', 'sm:col-span-6 sm:h-full')}
+            {renderTile(L[3], 'aspect-[4/3] sm:aspect-auto sm:h-full', 'sm:col-span-6 sm:h-full', true)}
             {P.map((it) => renderTile(it, 'aspect-[4/5] sm:aspect-auto sm:h-full', 'sm:col-span-3 sm:h-full'))}
           </div>
         </div>
@@ -817,7 +818,7 @@ const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
     return (
       <div className="mt-5 space-y-2.5">
         <div className="grid grid-cols-1 gap-2.5 sm:h-[235px] sm:grid-cols-12">
-          {renderTile(L[0], 'aspect-[4/3] sm:aspect-auto sm:h-full', 'sm:col-span-6 sm:h-full')}
+          {renderTile(L[0], 'aspect-[4/3] sm:aspect-auto sm:h-full', 'sm:col-span-6 sm:h-full', true)}
           {P.slice(0, 2).map((it) => renderTile(it, 'aspect-[4/5] sm:aspect-auto sm:h-full', 'sm:col-span-3 sm:h-full'))}
         </div>
         <div className="grid grid-cols-3 gap-2.5">

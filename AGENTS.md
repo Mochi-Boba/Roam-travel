@@ -48,7 +48,7 @@
    - 长边 `1600px`（如 `1600×1200` 或 `1200×1600`），保留 EXIF 正确方向，WebP 质量 `84`。
 2. **网格轻量缩略图（`thumbs/dayXX-NN-slug.webp`）**：
    - 与每张 `day*.webp` 一一对应放在 `public/photos/<trip-id>/thumbs/` 下。
-   - 长边 `760px` 等比高质量重采样（WebP 质量 `78`），由 `getThumbSrc()` + `<SmartImage>` 自动加载；点开 Lightbox 时先以缩略图秒开铺底，后台无感替换为 `1600px` 原图，配合 `public/sw.js` 的 Cache-First 缓存避免重复拉图。
+   - 长边 `960px` 等比高质量重采样与锐化（WebP 质量 `82`），详情页 3–4 列网格与「瞬间」瀑布流加载缩略图，单图及双列宽幅大图位直接加载 `1600px` 原图；点开 Lightbox 时先以缩略图秒开铺底，后台无感替换为 `1600px` 原图，配合 `public/sw.js` 的 Cache-First 缓存避免重复拉图。
 3. **详情页宽屏头图（`cover-hero.webp`）**：
    - 必须从**未压缩的高分辨率原始照片**按 **`3.2:1`（`2400×750`，WebP 质量 `86`）** 单独裁切，严禁拿 `4:3` 缩略图硬撑。
    - 构图时确保核心景物完整入画、不贴边不被裁，且左下角区域避开画面核心主体（预留给白字标题区），在 `TravelTrip.heroCover` 填写 `./photos/<trip-id>/cover-hero.webp`。

@@ -1069,12 +1069,6 @@ export const trip2026NorwayIceland: TravelTrip = {
           location: '蓝色秘境瀑布 · 冰岛',
         },
         {
-          src: './photos/2026-norway-iceland/day06-04-strokkur-geyser.webp',
-          aspect: 'portrait',
-          caption: '间歇泉地热孔积蓄瞬间垂直破水而出的热泉水柱',
-          location: '盖歇尔间歇泉 · 冰岛',
-        },
-        {
           src: './photos/2026-norway-iceland/day06-05-icelandic-horse.webp',
           aspect: 'portrait',
           caption: '黄金圈牧场栏杆旁顶着蓬松长刘海的小冰岛马',

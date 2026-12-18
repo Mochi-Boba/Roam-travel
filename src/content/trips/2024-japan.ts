@@ -583,12 +583,6 @@ export const trip2024Japan: TravelTrip = {
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-japan/day05-02-eras-tour-dome.webp',
-          caption: 'Taylor Swift 东京巨蛋演唱会现场如星海般同时点亮的看台灯海',
-          location: '东京巨蛋 · 东京',
-          aspect: 'landscape',
-        },
-        {
           src: './photos/2024-japan/day05-03-kaminarimon.webp',
           caption: '雷门大红灯笼下人来人往的浅草仲见世通入口',
           location: '雷门 · 东京',

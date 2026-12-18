@@ -867,12 +867,6 @@ export const trip2026FranceGreece: TravelTrip = {
           caption: '戴高乐机场候机厅木墙上的告别语“PARIS NE VOUS OUBLIERA PAS”',
           location: '巴黎戴高乐机场 · 巴黎',
         },
-        {
-          src: './photos/2026-france-greece/may01-02-ionian-dusk.webp',
-          aspect: 'portrait',
-          caption: '暮色云隙透出一抹橘红晚霞，俯瞰爱奥尼亚海与扎金索斯海岸',
-          location: '高空降落 · 扎金索斯',
-        },
       ],
     },
     {

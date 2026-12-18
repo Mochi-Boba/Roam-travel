@@ -137,12 +137,6 @@ export const trip2025Korea: TravelTrip = {
           location: '高阳综合运动场 · 高阳',
           aspect: 'portrait',
         },
-        {
-          src: './photos/2025-korea/day01-06-coldplay-fireworks.webp',
-          caption: '尾声响彻高阳夜空的红绿尾迹烟花与场边“BELIEVE IN LOVE”灯牌',
-          location: '高阳综合运动场 · 高阳',
-          aspect: 'portrait',
-        },
       ],
     },
     {
@@ -157,12 +151,6 @@ export const trip2025Korea: TravelTrip = {
         {
           src: './photos/2025-korea/day02-01-bhc-cheese-chicken.webp',
           caption: '满满裹上金黄奶酪调味粉与欧芹碎的酥脆韩式炸鸡拼盘',
-          location: '江南区新沙洞 · 首尔',
-          aspect: 'portrait',
-        },
-        {
-          src: './photos/2025-korea/day02-02-bhc-cheese-balls.webp',
-          caption: '现炸外酥里糯、咬开满口温热拉丝芝士的焦糖色芝士球',
           location: '江南区新沙洞 · 首尔',
           aspect: 'portrait',
         },
