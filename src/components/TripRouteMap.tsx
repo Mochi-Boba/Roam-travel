@@ -207,6 +207,7 @@ export function TripRouteMap({
   className = '',
 }: TripRouteMapProps) {
   const mapData = trip.mapData
+  const tileMaxNativeZoom = trip.countryCodes.includes('KR') ? 13 : 16
   const wrapperRef = useRef<HTMLDivElement | null>(null)
   const containerRef = useRef<HTMLDivElement | null>(null)
   const mapRef = useRef<L.Map | null>(null)
@@ -286,6 +287,7 @@ export function TripRouteMap({
       'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
       {
         maxZoom: 18,
+        maxNativeZoom: tileMaxNativeZoom,
         minZoom: 2,
         attribution:
           'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, OpenStreetMap contributors',
@@ -327,7 +329,7 @@ export function TripRouteMap({
       markerLayerRef.current = null
       sightLayerRef.current = null
     }
-  }, [trip.id, mapData])
+  }, [trip.id, mapData, tileMaxNativeZoom])
 
   // Draw route segments & glide camera when selectedDay changes
   useEffect(() => {
@@ -385,7 +387,11 @@ export function TripRouteMap({
 
     if (focusCoords.length > 0) {
       const bounds = L.latLngBounds(focusCoords)
-      const maxZoom = isCityWalkDay ? 14 : selectedDay === null ? 7 : 10
+      const maxZoom = isCityWalkDay
+        ? Math.min(14, tileMaxNativeZoom)
+        : selectedDay === null
+          ? 7
+          : 10
       if (!hasFittedInitialRef.current) {
         map.fitBounds(bounds, {
           padding: [46, 46],
@@ -401,7 +407,7 @@ export function TripRouteMap({
         })
       }
     }
-  }, [mapData, primaryWaypoints, curvedSegments, selectedDay, activeDayObj, isCityWalkDay])
+  }, [mapData, primaryWaypoints, curvedSegments, selectedDay, activeDayObj, isCityWalkDay, tileMaxNativeZoom])
 
   // Draw city / transfer / hotel markers cleanly without label overlap
   useEffect(() => {

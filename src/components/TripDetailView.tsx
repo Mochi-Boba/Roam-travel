@@ -341,9 +341,9 @@ export function TripDetailView({
                     <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6E665C]">
                       {day.transport && (
                         <span className="inline-flex items-center gap-1.5">
-                          {day.transport.includes('飞机') ? (
+                          {day.transport.includes('飞机') || day.transport.includes('乘机') ? (
                             <Plane className="h-3.5 w-3.5 text-[#2B5B7D]" />
-                          ) : day.transport.includes('火车') || day.transport.includes('高铁') ? (
+                          ) : /(火车|高铁|地铁|港铁|电车|轻轨|新干线|JR|富士急行)/.test(day.transport) ? (
                             <TrainFront className="h-3.5 w-3.5 text-[#2B5B7D]" />
                           ) : (
                             <Bus className="h-3.5 w-3.5 text-[#C65B3B]" />

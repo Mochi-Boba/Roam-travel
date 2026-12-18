@@ -1,6 +1,6 @@
 const MEDIA_CACHE = 'roam-media-v1'
 const ASSETS_CACHE = 'roam-assets-v1'
-const TILE_CACHE = 'roam-tiles-v1'
+const TILE_CACHE = 'roam-tiles-v2'
 const SHELL_CACHE = 'roam-shell-v1'
 const KEEP_CACHES = new Set([MEDIA_CACHE, ASSETS_CACHE, TILE_CACHE, SHELL_CACHE])
 const MAX_MEDIA_ENTRIES = 600
