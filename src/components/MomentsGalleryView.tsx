@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { MapPin } from 'lucide-react'
-import { COUNTRY_BY_CODE } from '../data/countries'
 import { getThumbSrc, preloadImage } from '../utils/imageUrl'
 import type { MomentPhotoItem } from '../utils/travelStats'
 import type { LightboxInput } from './PhotoLightbox'
@@ -27,47 +26,25 @@ export function MomentsGalleryView({
   photos,
   onOpenLightbox,
 }: MomentsGalleryViewProps) {
-  const [selectedCountry, setSelectedCountry] = useState<string>('ALL')
   const [visibleCount, setVisibleCount] = useState<number>(INITIAL_BATCH)
   const loadMoreRef = useRef<HTMLDivElement | null>(null)
 
   const shuffledPhotos = useMemo(() => shufflePhotos(photos), [photos])
 
-  const availableCountries = useMemo(() => {
-    const codes = new Set<string>()
-    for (const p of photos) {
-      for (const c of p.countryCodes) codes.add(c)
-    }
-    return Array.from(codes)
-      .map((code) => COUNTRY_BY_CODE[code])
-      .filter((c): c is NonNullable<typeof c> => Boolean(c))
-  }, [photos])
-
-  const filteredPhotos = useMemo(() => {
-    if (selectedCountry === 'ALL') return shuffledPhotos
-    return shuffledPhotos.filter((p) =>
-      p.countryCodes.includes(selectedCountry)
-    )
-  }, [shuffledPhotos, selectedCountry])
-
   const visiblePhotos = useMemo(
-    () => filteredPhotos.slice(0, visibleCount),
-    [filteredPhotos, visibleCount]
+    () => shuffledPhotos.slice(0, visibleCount),
+    [shuffledPhotos, visibleCount]
   )
 
   useEffect(() => {
-    setVisibleCount(INITIAL_BATCH)
-  }, [selectedCountry])
-
-  useEffect(() => {
     const sentinel = loadMoreRef.current
-    if (!sentinel || visibleCount >= filteredPhotos.length) return
+    if (!sentinel || visibleCount >= shuffledPhotos.length) return
 
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
           setVisibleCount((prev) =>
-            Math.min(prev + BATCH_STEP, filteredPhotos.length)
+            Math.min(prev + BATCH_STEP, shuffledPhotos.length)
           )
         }
       },
@@ -75,11 +52,11 @@ export function MomentsGalleryView({
     )
     observer.observe(sentinel)
     return () => observer.disconnect()
-  }, [visibleCount, filteredPhotos.length])
+  }, [visibleCount, shuffledPhotos.length])
 
   const lightboxPhotos = useMemo(
     () =>
-      filteredPhotos.map((p) => ({
+      shuffledPhotos.map((p) => ({
         src: p.src,
         thumbSrc: getThumbSrc(p.src),
         caption: p.caption,
@@ -88,7 +65,7 @@ export function MomentsGalleryView({
         tripId: p.tripId,
         tripTitle: p.tripTitle,
       })),
-    [filteredPhotos]
+    [shuffledPhotos]
   )
 
   return (
@@ -103,39 +80,11 @@ export function MomentsGalleryView({
         <p className="mt-2 text-sm text-[#6E665C]">
           跨过年份与国界，把那些不想忘记的光线与风景铺成一面墙。
         </p>
-
-        <div className="mt-5 flex flex-wrap items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => setSelectedCountry('ALL')}
-            className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
-              selectedCountry === 'ALL'
-                ? 'bg-[#C65B3B] text-white'
-                : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
-            }`}
-          >
-            全部目的地
-          </button>
-          {availableCountries.map((c) => (
-            <button
-              key={c.code}
-              type="button"
-              onClick={() => setSelectedCountry(c.code)}
-              className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
-                selectedCountry === c.code
-                  ? 'bg-[#C65B3B] text-white'
-                  : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
-              }`}
-            >
-              {c.nameZh}
-            </button>
-          ))}
-        </div>
       </div>
 
-      {filteredPhotos.length === 0 ? (
+      {shuffledPhotos.length === 0 ? (
         <div className="mt-10 rounded-2xl border border-dashed border-[#D8D0C2] bg-[#FBF9F4]/60 px-6 py-14 text-center text-sm text-[#6E665C]">
-          暂无符合筛选条件的照片。
+          暂无照片。
         </div>
       ) : (
         <>
@@ -191,7 +140,7 @@ export function MomentsGalleryView({
             </button>
           ))}
           </div>
-          {visibleCount < filteredPhotos.length && (
+          {visibleCount < shuffledPhotos.length && (
             <div ref={loadMoreRef} className="h-8 w-full" aria-hidden="true" />
           )}
         </>

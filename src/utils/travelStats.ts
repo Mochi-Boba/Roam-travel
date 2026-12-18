@@ -19,7 +19,6 @@ export interface MomentPhotoItem {
   date: string
   tripId: string
   tripTitle: string
-  countryCodes: string[]
 }
 
 export interface TravelStats {
@@ -120,7 +119,6 @@ export function computeTravelStats(
           date: day.date,
           tripId: trip.id,
           tripTitle: trip.title,
-          countryCodes: trip.countryCodes,
         })
       })
     }
