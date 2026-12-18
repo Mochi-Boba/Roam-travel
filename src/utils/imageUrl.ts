@@ -7,10 +7,10 @@ const preloadingUrls = new Set<string>()
  */
 export function getThumbSrc(src: string): string {
   if (!src || src.includes('/thumbs/')) return src
-  const match = src.match(/^(\.\/photos\/[^/]+)\/([^/]+\.jpg)$/i)
+  const match = src.match(/^(\.\/photos\/[^/]+)\/([^/]+\.(?:jpg|jpeg|webp))$/i)
   if (!match) return src
   const [, folder, filename] = match
-  if (filename.toLowerCase() === 'cover-hero.jpg') return src
+  if (/^cover-hero\.(?:jpg|jpeg|webp)$/i.test(filename)) return src
   return `${folder}/thumbs/${filename}`
 }
 

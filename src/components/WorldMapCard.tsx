@@ -52,16 +52,18 @@ interface WorldMapSvgProps {
   visitedCodeSet: Set<string>
   tripsByCountry: Map<string, TravelTrip[]>
   svgRef: React.RefObject<SVGSVGElement | null>
+  onPointerDownSvg: (e: React.PointerEvent<SVGSVGElement>) => void
   onHoverCode: (code: string | null, e: React.MouseEvent<SVGSVGElement>) => void
-  onSelectVisitedCountry: (country: CountryInfo) => void
+  onTapOrClickCode: (code: string | null, e: React.MouseEvent<SVGSVGElement>) => void
 }
 
 const WorldMapSvg = memo(function WorldMapSvg({
   visitedCodeSet,
   tripsByCountry,
   svgRef,
+  onPointerDownSvg,
   onHoverCode,
-  onSelectVisitedCountry,
+  onTapOrClickCode,
 }: WorldMapSvgProps) {
   const handleMouseOver = (e: React.MouseEvent<SVGSVGElement>) => {
     const target = (e.target as Element | null)?.closest<SVGElement>('[data-code]')
@@ -70,12 +72,7 @@ const WorldMapSvg = memo(function WorldMapSvg({
 
   const handleClick = (e: React.MouseEvent<SVGSVGElement>) => {
     const target = (e.target as Element | null)?.closest<SVGElement>('[data-code]')
-    const code = target?.dataset.code
-    if (!code) return
-    const country = COUNTRY_BY_CODE[code]
-    if (country && (tripsByCountry.get(code)?.length ?? 0) > 0) {
-      onSelectVisitedCountry(country)
-    }
+    onTapOrClickCode(target?.dataset.code ?? null, e)
   }
 
   return (
@@ -85,6 +82,7 @@ const WorldMapSvg = memo(function WorldMapSvg({
       className="h-auto w-full select-none overflow-visible"
       role="img"
       aria-label="世界旅行足迹地图"
+      onPointerDown={onPointerDownSvg}
       onMouseOver={handleMouseOver}
       onClick={handleClick}
     >
@@ -141,11 +139,13 @@ export const WorldMapCard = memo(function WorldMapCard({
   onSelectVisitedCountry,
 }: WorldMapCardProps) {
   const [hoveredCountry, setHoveredCountry] = useState<CountryInfo | null>(null)
+  const [isTouchActive, setIsTouchActive] = useState(false)
   const containerRef = useRef<HTMLDivElement | null>(null)
   const svgRef = useRef<SVGSVGElement | null>(null)
   const tooltipRef = useRef<HTMLDivElement | null>(null)
   const lastPointerRef = useRef<{ x: number; y: number } | null>(null)
   const hoveredCodeRef = useRef<string | null>(null)
+  const lastPointerTypeRef = useRef<'mouse' | 'touch'>('mouse')
 
   const setDomHoverState = useCallback((code: string | null) => {
     const svg = svgRef.current
@@ -188,7 +188,7 @@ export const WorldMapCard = memo(function WorldMapCard({
     if (hoveredCountry) {
       positionTooltip()
     }
-  }, [hoveredCountry, positionTooltip])
+  }, [hoveredCountry, isTouchActive, positionTooltip])
 
   const updatePointerFromEvent = useCallback((e: React.MouseEvent<Element>) => {
     const container = containerRef.current
@@ -200,18 +200,29 @@ export const WorldMapCard = memo(function WorldMapCard({
     }
   }, [])
 
+  const handlePointerDownSvg = useCallback(
+    (e: React.PointerEvent<SVGSVGElement>) => {
+      lastPointerTypeRef.current = e.pointerType === 'touch' ? 'touch' : 'mouse'
+    },
+    []
+  )
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (hoveredCodeRef.current === null) return
+    if (hoveredCodeRef.current === null || lastPointerTypeRef.current === 'touch') {
+      return
+    }
     updatePointerFromEvent(e)
     positionTooltip()
   }
 
   const handleHoverCode = useCallback(
     (code: string | null, e: React.MouseEvent<SVGSVGElement>) => {
+      if (lastPointerTypeRef.current === 'touch') return
       if (!code) {
         if (hoveredCodeRef.current !== null) {
           setDomHoverState(null)
           lastPointerRef.current = null
+          setIsTouchActive(false)
           setHoveredCountry(null)
         }
         return
@@ -219,10 +230,58 @@ export const WorldMapCard = memo(function WorldMapCard({
       updatePointerFromEvent(e)
       if (hoveredCodeRef.current !== code) {
         setDomHoverState(code)
+        setIsTouchActive(false)
         setHoveredCountry(COUNTRY_BY_CODE[code] ?? null)
       }
     },
     [setDomHoverState, updatePointerFromEvent]
+  )
+
+  const handleTapOrClickCode = useCallback(
+    (code: string | null, e: React.MouseEvent<SVGSVGElement>) => {
+      const country = code ? COUNTRY_BY_CODE[code] ?? null : null
+      const hasTrips = Boolean(
+        country && (tripsByCountry.get(country.code)?.length ?? 0) > 0
+      )
+
+      if (lastPointerTypeRef.current !== 'touch') {
+        if (country && hasTrips) {
+          onSelectVisitedCountry(country)
+        }
+        return
+      }
+
+      if (!code || !country) {
+        setDomHoverState(null)
+        lastPointerRef.current = null
+        setIsTouchActive(false)
+        setHoveredCountry(null)
+        return
+      }
+
+      if (hoveredCodeRef.current === code) {
+        if (hasTrips) {
+          onSelectVisitedCountry(country)
+        } else {
+          setDomHoverState(null)
+          lastPointerRef.current = null
+          setIsTouchActive(false)
+          setHoveredCountry(null)
+        }
+        return
+      }
+
+      updatePointerFromEvent(e)
+      setDomHoverState(code)
+      setIsTouchActive(true)
+      setHoveredCountry(country)
+    },
+    [
+      tripsByCountry,
+      onSelectVisitedCountry,
+      setDomHoverState,
+      updatePointerFromEvent,
+    ]
   )
 
   const hoveredTrips = hoveredCountry
@@ -240,6 +299,7 @@ export const WorldMapCard = memo(function WorldMapCard({
       onMouseLeave={() => {
         setDomHoverState(null)
         lastPointerRef.current = null
+        setIsTouchActive(false)
         setHoveredCountry(null)
       }}
     >
@@ -247,14 +307,17 @@ export const WorldMapCard = memo(function WorldMapCard({
         visitedCodeSet={visitedCodeSet}
         tripsByCountry={tripsByCountry}
         svgRef={svgRef}
+        onPointerDownSvg={handlePointerDownSvg}
         onHoverCode={handleHoverCode}
-        onSelectVisitedCountry={onSelectVisitedCountry}
+        onTapOrClickCode={handleTapOrClickCode}
       />
 
       {hoveredCountry && (
         <div
           ref={tooltipRef}
-          className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full rounded-xl border border-[#E5DFD3] bg-[#FBF9F4]/95 px-3 py-2 text-xs shadow-lg backdrop-blur-sm"
+          className={`${
+            isTouchActive ? 'pointer-events-auto' : 'pointer-events-none'
+          } absolute z-20 -translate-x-1/2 -translate-y-full rounded-xl border border-[#E5DFD3] bg-[#FBF9F4]/95 px-3 py-2 text-xs shadow-lg backdrop-blur-sm`}
         >
           <div className="flex items-center gap-2 whitespace-nowrap font-semibold text-[#1E1B18]">
             <span
@@ -275,6 +338,18 @@ export const WorldMapCard = memo(function WorldMapCard({
                   : '去过'
               : '尚未踏足'}
           </div>
+          {isTouchActive && isHoveredVisited && hoveredTrips.length > 0 && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation()
+                onSelectVisitedCountry(hoveredCountry)
+              }}
+              className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-[#C65B3B] px-2.5 py-0.5 text-[11px] font-medium text-white"
+            >
+              查看游记 →
+            </button>
+          )}
         </div>
       )}
     </div>

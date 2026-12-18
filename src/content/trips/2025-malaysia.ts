@@ -9,8 +9,8 @@ export const trip2025Malaysia: TravelTrip = {
   daysCount: 3,
   countryCodes: ['MY'],
   routeSummary: ['槟城乔治市', '北海', '升旗山', '吉隆坡'],
-  cover: './photos/2025-malaysia/day01-03-strait-golden-sun.jpg',
-  heroCover: './photos/2025-malaysia/cover-hero.jpg',
+  cover: './photos/2025-malaysia/day01-03-strait-golden-sun.webp',
+  heroCover: './photos/2025-malaysia/cover-hero.webp',
   summary:
     '端午假期在槟城度过两天热带慢时光：乔治市午后剖开黑刺与猫山王、北海海滩迎一场橘红日落，次日喝完亚依淡亚参叻沙搭缆车登上升旗山雨林遇见乌叶猴；第三天乘高铁南下吉隆坡，穿过双子塔喷泉水雾再吃一顿榴莲山竹，夜里从吉隆坡国际机场离开。',
   mapData: {
@@ -190,19 +190,19 @@ export const trip2025Malaysia: TravelTrip = {
       note: '上午在乔治市老街喝下一整颗冰镇青椰解暑，中午挤进街口小摊排队，下午两点的桌面立刻摆满现开的黑刺、猫山王和奶油黄果肉。回海峡岸酒店放好行李时已近黄昏，阳台望向对岸乔治市的海岸线洒满金色波光；索性赶到北海清洁海滩等落日，红日沉进海面后整片天际由金橙渐变为温柔的珊瑚紫粉，两艘货轮缓缓停在海平面剪影里，连路边花坛空调机上都躲着一只警惕又好奇的小狸花猫。',
       photos: [
         {
-          src: './photos/2025-malaysia/day01-02-george-town-durian.jpg',
+          src: './photos/2025-malaysia/day01-02-george-town-durian.webp',
           caption: '乔治市老街小摊一次摊开的三种金黄饱满榴莲果肉',
           location: '乔治市 · 槟城',
           aspect: 'portrait',
         },
         {
-          src: './photos/2025-malaysia/day01-03-strait-golden-sun.jpg',
+          src: './photos/2025-malaysia/day01-03-strait-golden-sun.webp',
           caption: '酒店窗口俯瞰夕阳西下时海峡对岸乔治市天际线与海面金光',
           location: '槟城海峡城皇冠假日酒店 · 槟城',
           aspect: 'landscape',
         },
         {
-          src: './photos/2025-malaysia/day01-04-pantai-bersih-sunset.jpg',
+          src: './photos/2025-malaysia/day01-04-pantai-bersih-sunset.webp',
           caption: '太阳落入海峡水线一刻将海浪映成碎金的北海暮色',
           location: '北海清洁海滩 · 槟城',
           aspect: 'portrait',
@@ -219,37 +219,37 @@ export const trip2025Malaysia: TravelTrip = {
       note: '中午直奔极乐寺脚下的亚依淡巴刹，在半露天档口捧起一碗热辣酸香的亚参叻沙。两点多乘绿色登山缆车一路穿过浓密热带树冠爬上八百多米高的升旗山顶，乔治市建筑群与长长的槟威跨海大桥清清楚楚铺在海湾另一端。随后沿 The Habitat 雨林小径往深处走，湿润林荫间开满垂坠的艳红蝎尾蕉，抬头竟遇见一只长尾乌叶猴静静蹲在树枝间歪头张望，毛茸茸的白眼圈可爱极了。下山夜里再去中路大排档找老板现开三筐猫山王配冰山竹，回到酒店顶楼无边泳池边吹着海峡夜风收尾。',
       photos: [
         {
-          src: './photos/2025-malaysia/day02-01-penang-hill-view.jpg',
+          src: './photos/2025-malaysia/day02-01-penang-hill-view.webp',
           caption: '升旗山观景台俯瞰乔治市高楼群、海峡港湾与横跨海面的槟威大桥',
           location: '升旗山山顶 · 槟城',
           aspect: 'landscape',
         },
         {
-          src: './photos/2025-malaysia/day02-02-rooftop-pool-night.jpg',
+          src: './photos/2025-malaysia/day02-02-rooftop-pool-night.webp',
           caption: '皇冠假日酒店顶楼蓝色无边泳池与海峡对岸绵延不绝的城市夜灯',
           location: '槟城海峡城皇冠假日酒店 · 槟城',
           aspect: 'landscape',
         },
         {
-          src: './photos/2025-malaysia/day02-03-air-itam-laksa.jpg',
+          src: './photos/2025-malaysia/day02-03-air-itam-laksa.webp',
           caption: '酸甜鲜辣、撒满青瓜丝与薄荷叶的亚依淡巴刹招牌亚参叻沙',
           location: '亚依淡巴刹 · 槟城',
           aspect: 'portrait',
         },
         {
-          src: './photos/2025-malaysia/day02-04-penang-hill-funicular.jpg',
+          src: './photos/2025-malaysia/day02-04-penang-hill-funicular.webp',
           caption: '从升旗山山腰望见绿色林海间缓缓下行的白色登山缆车',
           location: '升旗山缆车轨道 · 槟城',
           aspect: 'portrait',
         },
         {
-          src: './photos/2025-malaysia/day02-05-rainforest-heliconia.jpg',
+          src: './photos/2025-malaysia/day02-05-rainforest-heliconia.webp',
           caption: '雨林步道旁沐浴在午后光影里炽烈盛放的红黄蝎尾蕉',
           location: 'The Habitat 热带雨林 · 槟城',
           aspect: 'portrait',
         },
         {
-          src: './photos/2025-malaysia/day02-06-dusky-leaf-monkey.jpg',
+          src: './photos/2025-malaysia/day02-06-dusky-leaf-monkey.webp',
           caption: '躲在斑驳绿叶高枝间睁着白眼圈静静回望的野生乌叶猴',
           location: '升旗山雨林深处 · 槟城',
           aspect: 'portrait',
@@ -265,31 +265,31 @@ export const trip2025Malaysia: TravelTrip = {
       note: '清早告别北海微橘的晨曦，乘高铁一路南下抵达吉隆坡，第一站便冲去排队吃闻名已久的 Village Park 香料炸鸡椰浆饭——油纸包上热米饭、脆炸鸡腿与微辣参巴酱，吃得格外满足。午后逛进武吉免登柏威年与 KLCC 城中城公园，水池对岸绿荫尽头渐渐现出双子塔的玻璃幕墙，走到塔前广场喷泉池边仰望，阳光从云缝探出照亮银灰色双塔与空中天桥。傍晚回武吉免登街角再点两盒猫山王搭青椰汁和山竹，晚上抵达吉隆坡国际机场吃完一桌南洋咖喱叻沙、咖椰黄油吐司与葡式蛋挞，才心满意足登机返程。',
       photos: [
         {
-          src: './photos/2025-malaysia/day03-01-village-park-nasi-lemak.jpg',
+          src: './photos/2025-malaysia/day03-01-village-park-nasi-lemak.webp',
           caption: '油纸上盛着酥脆香料炸鸡腿、半熟蛋与浓郁参巴辣酱的椰浆饭',
           location: 'Village Park Restaurant · 吉隆坡',
           aspect: 'landscape',
         },
         {
-          src: './photos/2025-malaysia/day03-02-kl-durian-feast.jpg',
+          src: './photos/2025-malaysia/day03-02-kl-durian-feast.webp',
           caption: '武吉免登街边竹篮里金黄绵密的猫山王、冰青椰与紫红山竹',
           location: '武吉免登 · 吉隆坡',
           aspect: 'landscape',
         },
         {
-          src: './photos/2025-malaysia/day03-03-kl-skybridge-street.jpg',
+          src: './photos/2025-malaysia/day03-03-kl-skybridge-street.webp',
           caption: '从武吉免登行人天桥俯瞰车流不息、摩天楼夹道的吉隆坡街道',
           location: '武吉免登 · 吉隆坡',
           aspect: 'portrait',
         },
         {
-          src: './photos/2025-malaysia/day03-04-klcc-park-reflection.jpg',
+          src: './photos/2025-malaysia/day03-04-klcc-park-reflection.webp',
           caption: '城中城公园湖水与繁茂绿树后方次第排开的吉隆坡天际线',
           location: 'KLCC 城中城公园 · 吉隆坡',
           aspect: 'portrait',
         },
         {
-          src: './photos/2025-malaysia/day03-05-petronas-towers-fountain.jpg',
+          src: './photos/2025-malaysia/day03-05-petronas-towers-fountain.webp',
           caption: '阳光广场喷泉水花与对称矗立的 452 米吉隆坡国油双子塔',
           location: '国油双子塔 · 吉隆坡',
           aspect: 'portrait',

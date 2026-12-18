@@ -9,8 +9,8 @@ export const trip2024Japan: TravelTrip = {
   daysCount: 6,
   countryCodes: ['JP'],
   routeSummary: ['大阪', '奈良', '京都', '东京', '河口湖', '成田'],
-  cover: './photos/2024-japan/day06-01-fuji-torii.jpg',
-  heroCover: './photos/2024-japan/cover-hero.jpg',
+  cover: './photos/2024-japan/day06-01-fuji-torii.webp',
+  heroCover: './photos/2024-japan/cover-hero.webp',
   summary:
     '春节前从大阪环球影城与道顿堀出发，六天里经奈良公园与京都八坂神社乘新干线东行，在芝公园仰望东京塔亮灯、赴一场东京巨蛋的音乐之夜，最终在新仓山浅间公园与日川时计店街口遇见雪后富士山。',
   mapData: {
@@ -449,25 +449,25 @@ export const trip2024Japan: TravelTrip = {
       note: '清早七点半赶到大阪环球影城门口，冬日晨光里穿过环形拱门直奔超级任天堂世界——一穿过绿色水管，层层叠叠的彩色砖块平台、食人花与栗宝宝便铺满整面山坡。下午钻进小黄人乐园与哈利·波特魔法世界，灰色尖顶城堡与厚厚积雪屋檐顶着淡蓝晴空，在城堡斜坡下的三把扫帚木檐间来回绕了好几圈。入夜后任天堂园区亮起暖黄与翠绿灯光，回到大门口再回头看一眼夜幕下泛着蓝紫光的地球仪，整整逛满十二小时才搭电车回中之岛休息。',
       photos: [
         {
-          src: './photos/2024-japan/day01-01-nintendo-world.jpg',
+          src: './photos/2024-japan/day01-01-nintendo-world.webp',
           caption: '晴空下层叠矗立的超级任天堂世界山坡，问号砖块、金币与栗宝宝一览无余',
           location: '超级任天堂世界 · 大阪环球影城',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-japan/day01-02-hogwarts-castle.jpg',
+          src: './photos/2024-japan/day01-02-hogwarts-castle.webp',
           caption: '冬日淡蓝天空下依岩而立的霍格沃茨城堡全貌',
           location: '哈利·波特的魔法世界 · 大阪环球影城',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-japan/day01-04-hogwarts-spires.jpg',
+          src: './photos/2024-japan/day01-04-hogwarts-spires.webp',
           caption: '晴空衬托下高耸入云的霍格沃茨灰石尖塔',
           location: '霍格沃茨城堡 · 大阪环球影城',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-japan/day01-06-usj-globe-night.jpg',
+          src: './photos/2024-japan/day01-06-usj-globe-night.webp',
           caption: '夜幕降临后在环球影城广场前缓缓旋转的蓝紫光影地球仪',
           location: '环球影城广场 · 大阪',
           aspect: 'landscape',
@@ -484,19 +484,19 @@ export const trip2024Japan: TravelTrip = {
       note: '连续早起之后这一天睡到十点过才出门逛梅田，先吃上一碗热乎乎的酱油叉烧拉面暖胃，下午就在百货与药妆店里边逛边消食。傍晚沿着心斋桥一路向南走到道顿堀，运河两岸密密麻麻竖满巨型灯牌：高举双臂的格力高跑人、爬出红砖外墙的巨型红章鱼，还有十字路口转角屏幕上探出脑袋张望的裸眼 3D 小柴犬。晚饭在难波吃了一顿黑毛和牛石板烤肉，一直逛到快十一点店招依然亮如白昼，才慢悠悠走去地铁站回酒店。',
       photos: [
         {
-          src: './photos/2024-japan/day02-01-dotonbori-glico.jpg',
+          src: './photos/2024-japan/day02-01-dotonbori-glico.webp',
           caption: '道顿堀运河边灯火通明的巨型招牌群与蓝白夜光格力高看板',
           location: '道顿堀 · 大阪',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-japan/day02-02-shinsaibashi-shiba.jpg',
+          src: './photos/2024-japan/day02-02-shinsaibashi-shiba.webp',
           caption: '深夜心斋桥十字路口大楼屏幕上探头张望的可爱柴犬画面',
           location: '心斋桥 · 大阪',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-japan/day02-03-dotonbori-octopus.jpg',
+          src: './photos/2024-japan/day02-03-dotonbori-octopus.webp',
           caption: '爬出外墙、脚踩街角灯箱招牌的道顿堀巨型大章鱼',
           location: '道顿堀 · 大阪',
           aspect: 'landscape',
@@ -513,31 +513,31 @@ export const trip2024Japan: TravelTrip = {
       note: '上午乘近铁电车抵达奈良，出站口金色小鹿壁画还没看够，拐出老巷就在冰室神社旁遇见第一群悠闲打盹的小鹿。穿过游人如织的东大寺南大门，沿着若草山麓石阶一路走进春日大社的苔藓石灯笼参道，小鹿湿漉漉的黑鼻头凑近镜头讨鹿饼，一点都不怕生。傍晚转乘近铁北上京都办好入住，趁夜色走到祇园八坂神社——朱红西楼门在夜空下显得格外沉稳，跨进舞殿四周上百盏献灯整齐亮起暖白微光，再沿着花见小路与四条河原町吃一顿香脆炸猪排结束充实的一天。',
       photos: [
         {
-          src: './photos/2024-japan/day03-01-todaiji-gate.jpg',
+          src: './photos/2024-japan/day03-01-todaiji-gate.webp',
           caption: '古朴厚重的东大寺木构南大门与门前漫步的几头奈良鹿',
           location: '东大寺南大门 · 奈良',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-japan/day03-02-yasaka-lanterns.jpg',
+          src: './photos/2024-japan/day03-02-yasaka-lanterns.webp',
           caption: '夜色下八坂神社舞殿四周层层悬垂、暖光通明的数百盏提灯',
           location: '八坂神社 · 京都',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-japan/day03-03-nara-deer.jpg',
+          src: './photos/2024-japan/day03-03-nara-deer.webp',
           caption: '若草山脚石阶林间好奇凑近镜头的小鹿',
           location: '奈良公园 · 奈良',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-japan/day03-04-kasuga-taisha.jpg',
+          src: './photos/2024-japan/day03-04-kasuga-taisha.webp',
           caption: '顺着高大松林石阶延展的春日大社朱红殿门与参道',
           location: '春日大社 · 奈良',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-japan/day03-05-yasaka-west-gate.jpg',
+          src: './photos/2024-japan/day03-05-yasaka-west-gate.webp',
           caption: '四条通尽头在夜晚泛起暖橙灯光的八坂神社西楼门',
           location: '八坂神社 · 京都',
           aspect: 'landscape',
@@ -554,13 +554,13 @@ export const trip2024Japan: TravelTrip = {
       note: '中午在京都四条乌丸慢悠悠喝了壶花茶、吃完一大块水果千层，下午三点从京都站登上东海道新干线一路向东。天刚黑就住进了东京湾洲际酒店，拉开窗帘正是竹芝海湾与晴海大桥泛着银白夜色的江面天际线，远处亮着灯的晴空塔在夜空里格外醒目。放下行李便迫不及待走向芝公园——从几栋安静的写字楼夹道抬头看去，通体亮起橙红色灯光的东京塔笔直刺进墨黑夜空，顺着麻布十番边走边抬头换了好几个街口角度，最后在深夜街头拐进一家小店吃掉热腾腾的拉面和鲷鱼烧回酒店。',
       photos: [
         {
-          src: './photos/2024-japan/day04-01-tokyo-bay-night.jpg',
+          src: './photos/2024-japan/day04-01-tokyo-bay-night.webp',
           caption: '东京湾洲际酒店窗外泛着桥灯倒影的竹芝海滨夜景与远处晴空塔',
           location: '竹芝海滨 · 东京',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-japan/day04-03-tokyo-tower-shiba.jpg',
+          src: './photos/2024-japan/day04-03-tokyo-tower-shiba.webp',
           caption: '在芝公园附近步行街角抬头望见通体透亮的塔身',
           location: '芝公园 · 东京',
           aspect: 'portrait',
@@ -577,37 +577,37 @@ export const trip2024Japan: TravelTrip = {
       note: '白昼把时间留给晴朗得没有一丝云的浅草：先钻过人潮熙攘的雷门和仲见世商店街，买一颗现包大颗红草莓大福边走边咬，转进正殿旁一侧抬眼，飞檐、五重塔与远处修长的晴空塔刚好在同一片钴蓝天空下同框，连石阶边晒太阳的小鸽子都透着懒洋洋的冬意。午后沿着隅田川望见岸边闪亮的朝日啤酒大楼，四点赶往东京巨蛋汇入满场粉色与亮片人潮——当 Taylor Swift The Eras Tour 场馆灯光暗下，五万多只随着节奏同时变幻的荧光手环汇成一整片翻涌星海，唱到嗓音发哑走出巨蛋时，夜风里还留着手腕上那条写着“2024.2.8”的白色织带微光。',
       photos: [
         {
-          src: './photos/2024-japan/day05-01-sensoji-skytree.jpg',
+          src: './photos/2024-japan/day05-01-sensoji-skytree.webp',
           caption: '从浅草寺飞檐间望向湛蓝晴空下并肩矗立的东京晴空塔',
           location: '浅草寺 · 东京',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-japan/day05-02-eras-tour-dome.jpg',
+          src: './photos/2024-japan/day05-02-eras-tour-dome.webp',
           caption: 'Taylor Swift 东京巨蛋演唱会现场如星海般同时点亮的看台灯海',
           location: '东京巨蛋 · 东京',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-japan/day05-03-kaminarimon.jpg',
+          src: './photos/2024-japan/day05-03-kaminarimon.webp',
           caption: '雷门大红灯笼下人来人往的浅草仲见世通入口',
           location: '雷门 · 东京',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-japan/day05-04-sensoji-pagoda.jpg',
+          src: './photos/2024-japan/day05-04-sensoji-pagoda.webp',
           caption: '冬日轻云下静立在寺院长廊后方的浅草五重塔',
           location: '浅草寺五重塔 · 东京',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-japan/day05-05-tokyo-dome-exterior.jpg',
+          src: './photos/2024-japan/day05-05-tokyo-dome-exterior.webp',
           caption: '挂起时代巡演巨幅横幅的东京巨蛋白色弧顶场馆正门',
           location: '东京巨蛋 · 东京',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-japan/day05-06-eras-wristband.jpg',
+          src: './photos/2024-japan/day05-06-eras-wristband.webp',
           caption: '散场回到酒店桌上依然闪着冰蓝微光的 2024.2.8 演唱会荧光手环',
           location: '东京湾洲际酒店 · 东京',
           aspect: 'landscape',
@@ -624,37 +624,37 @@ export const trip2024Japan: TravelTrip = {
       note: '清早搭高速巴士出东京西行，河口湖昨夜刚下过一场大雪，路边堆起半人高的雪堆，在罗森门前抬头恰好撞见山腰轻云缭绕、山巅白雪分明的富士山。走到大池公园湖畔，湖面清冷透亮，对岸木质小鸟居和积雪草地安安静静框住整座山影；午后乘富士急行线到下吉田，先在“本町二丁目”街口的电线杆和旧商店街木牌之间仰望直通云天的雪峰，再一步步走上新仓山浅间公园的木灯笼石阶，等阳光顺着云隙洒下来时，深红鸟居一角恰好伴着富士山稳稳落在眼前。下山时在积雪道口等过一班彩色富士急行电车，傍晚经巴士转乘前往成田入住。',
       photos: [
         {
-          src: './photos/2024-japan/day06-01-fuji-torii.jpg',
+          src: './photos/2024-japan/day06-01-fuji-torii.webp',
           caption: '新仓山浅间公园中央高天原遥拜地前，暗红鸟居与云间富士雪峰同框',
           location: '新仓山浅间公园 · 富士吉田',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-japan/day06-02-kawaguchiko-lake.jpg',
+          src: './photos/2024-japan/day06-02-kawaguchiko-lake.webp',
           caption: '河口湖岸未融雪地旁的欢迎路牌与淡雾里的远方富士山麓',
           location: '河口湖大池公园 · 山梨',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-japan/day06-03-hikawa-clock-street.jpg',
+          src: './photos/2024-japan/day06-03-hikawa-clock-street.webp',
           caption: '富士吉田本町二丁目挂着路灯与“日川时计店”招牌的雪后直街正对富士山',
           location: '日川时计店街口 · 富士吉田',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-japan/day06-04-kawaguchiko-torii.jpg',
+          src: './photos/2024-japan/day06-04-kawaguchiko-torii.webp',
           caption: '河口湖畔雪堆夹道间朝向山脚的朱红木鸟居',
           location: '河口湖畔 · 山梨',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-japan/day06-05-sengen-lanterns.jpg',
+          src: './photos/2024-japan/day06-05-sengen-lanterns.webp',
           caption: '新仓山浅间公园林间挂起一对红灯笼的上山木牌石阶',
           location: '新仓山浅间公园 · 富士吉田',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-japan/day06-06-fujikyu-crossing.jpg',
+          src: './photos/2024-japan/day06-06-fujikyu-crossing.webp',
           caption: '下吉田积雪铁道平交道口、路边等车的行人及远处群山',
           location: '下吉田站平交道 · 富士吉田',
           aspect: 'landscape',

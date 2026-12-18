@@ -1,4 +1,14 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react'
+import {
+  Suspense,
+  lazy,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
+import { BackToTopButton } from './components/BackToTopButton'
 import { BrandMark } from './components/BrandMark'
 import { FootprintOverview } from './components/FootprintOverview'
 import { Navbar, type NavRoute } from './components/Navbar'
@@ -17,6 +27,8 @@ const MomentsGalleryView = lazy(() =>
     default: m.MomentsGalleryView,
   }))
 )
+
+const DEFAULT_TITLE = '汤圆🍡&粽🍙 · 世界足迹与旅行手账'
 
 type AppRoute =
   | { view: 'footprint' }
@@ -39,9 +51,19 @@ export function App() {
   const [countryFilter, setCountryFilter] = useState<string | null>(null)
   const [lightboxInput, setLightboxInput] = useState<LightboxInput | null>(null)
 
+  const currentViewRef = useRef<AppRoute['view']>(route.view)
+  const footprintScrollYRef = useRef<number>(0)
+  const restoreFootprintScrollRef = useRef<boolean>(false)
+
+  currentViewRef.current = route.view
+
   useEffect(() => {
     const onHashChange = () => {
-      setRoute(parseHashRoute(window.location.hash))
+      const nextRoute = parseHashRoute(window.location.hash)
+      if (currentViewRef.current === 'trip' && nextRoute.view === 'footprint') {
+        restoreFootprintScrollRef.current = true
+      }
+      setRoute(nextRoute)
     }
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
@@ -52,15 +74,24 @@ export function App() {
     []
   )
 
-  const navigate = useCallback((hash: string) => {
-    setCountryFilter(null)
-    if (window.location.hash !== hash) {
-      window.location.hash = hash
-    } else {
-      setRoute(parseHashRoute(hash))
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }, [])
+  const navigate = useCallback(
+    (hash: string, options?: { scrollToTop?: boolean }) => {
+      const scrollToTop = options?.scrollToTop ?? true
+      if (scrollToTop) {
+        restoreFootprintScrollRef.current = false
+      }
+      setCountryFilter(null)
+      if (window.location.hash !== hash) {
+        window.location.hash = hash
+      } else {
+        setRoute(parseHashRoute(hash))
+      }
+      if (scrollToTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
+    },
+    []
+  )
 
   const handleClearCountryFilter = useCallback(() => {
     setCountryFilter(null)
@@ -68,6 +99,10 @@ export function App() {
 
   const handleOpenTrip = useCallback(
     (tripId: string) => {
+      if (currentViewRef.current === 'footprint') {
+        footprintScrollYRef.current = window.scrollY
+      }
+      restoreFootprintScrollRef.current = false
       navigate(`#/trip/${encodeURIComponent(tripId)}`)
     },
     [navigate]
@@ -77,6 +112,10 @@ export function App() {
     (country: { code: string }) => {
       const relatedTrips = stats.tripsByCountry.get(country.code) ?? []
       if (relatedTrips.length === 1) {
+        if (currentViewRef.current === 'footprint') {
+          footprintScrollYRef.current = window.scrollY
+        }
+        restoreFootprintScrollRef.current = false
         navigate(`#/trip/${encodeURIComponent(relatedTrips[0].id)}`)
       } else {
         setCountryFilter(country.code)
@@ -89,7 +128,8 @@ export function App() {
   )
 
   const handleBackToFootprint = useCallback(() => {
-    navigate('#/')
+    restoreFootprintScrollRef.current = true
+    navigate('#/', { scrollToTop: false })
   }, [navigate])
 
   const handleCloseLightbox = useCallback(() => {
@@ -102,6 +142,26 @@ export function App() {
     route.view === 'trip'
       ? ALL_TRIPS.find((t) => t.id === route.tripId) ?? null
       : null
+
+  useLayoutEffect(() => {
+    if (route.view === 'footprint' && restoreFootprintScrollRef.current) {
+      restoreFootprintScrollRef.current = false
+      const targetY = footprintScrollYRef.current
+      window.requestAnimationFrame(() => {
+        window.scrollTo({ top: targetY, behavior: 'auto' })
+      })
+    }
+  }, [route.view])
+
+  useEffect(() => {
+    if (route.view === 'trip' && currentTrip) {
+      document.title = `${currentTrip.title} · ${SITE_CONFIG.brandName}`
+    } else if (route.view === 'moments') {
+      document.title = `旅途瞬间 · ${SITE_CONFIG.brandName}`
+    } else {
+      document.title = DEFAULT_TITLE
+    }
+  }, [route.view, currentTrip])
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F6F3EC] text-[#1E1B18]">
@@ -156,6 +216,8 @@ export function App() {
         onClose={handleCloseLightbox}
         onOpenTrip={handleOpenTrip}
       />
+
+      <BackToTopButton hidden={Boolean(lightboxInput)} />
     </div>
   )
 }

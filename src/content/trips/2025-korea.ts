@@ -9,8 +9,8 @@ export const trip2025Korea: TravelTrip = {
   daysCount: 2,
   countryCodes: ['KR'],
   routeSummary: ['首尔圣水洞', '高阳综合运动场', '首尔江南'],
-  cover: './photos/2025-korea/day01-01-coldplay-hearts.jpg',
-  heroCover: './photos/2025-korea/cover-hero.jpg',
+  cover: './photos/2025-korea/day01-01-coldplay-hearts.webp',
+  heroCover: './photos/2025-korea/cover-hero.webp',
   summary:
     '春日周末飞往首尔：第一天在圣水洞喝完热气腾腾的水芹菜牛肉汤，乘地铁北上高阳综合运动场，在酷玩乐队 Moon Goggles 折射出的漫天彩虹爱心、彩色巨型气球与看台星海里大合唱到十点；次日留在江南新沙洞慢逛吃炸鸡。',
   mapData: {
@@ -108,37 +108,37 @@ export const trip2025Korea: TravelTrip = {
       note: '下午三点多先在圣水洞吃了一顿很地道的水芹菜烤肉与牛肉汤——清亮汤底飘着整锅切得细碎的新鲜水芹，旁边拌上生牛肉配脆萝卜片，热乎又清爽。随后一路搭地铁北上高阳综合运动场，六点进场时夕阳刚退去，圆形大屏打起“#ColdplaySeoul”蓝底彩虹条。随着看台几万只手环同时亮起荧光，主舞台喷出红紫彩烟、空中飘来五彩大星球，戴上散光眼镜，灯光瞬间化作一重又一重彩虹心形光晕把全场裹在里面，最后以“BELIEVE IN LOVE”夜空烟花收尾，嗓子喊哑才搭地铁回到江南新沙洞的沃科酒店。',
       photos: [
         {
-          src: './photos/2025-korea/day01-01-coldplay-hearts.jpg',
+          src: './photos/2025-korea/day01-01-coldplay-hearts.webp',
           caption: '透过 Moon Goggles 望见满场荧光与舞台灯光化作一重重彩虹爱心',
           location: '高阳综合运动场 · 高阳',
           aspect: 'landscape',
         },
         {
-          src: './photos/2025-korea/day01-02-seongsu-minari-beef.jpg',
+          src: './photos/2025-korea/day01-02-seongsu-minari-beef.webp',
           caption: '开唱前在圣水洞吃到的青绿水芹菜牛肉汤、生拌牛肉与橙黄烤红薯片',
           location: '圣水洞 · 首尔',
           aspect: 'landscape',
         },
         {
-          src: './photos/2025-korea/day01-03-coldplay-seoul-screen.jpg',
+          src: './photos/2025-korea/day01-03-coldplay-seoul-screen.webp',
           caption: '开场前亮起“#ColdplaySeoul”与四色爱心的巨大圆形主屏',
           location: '高阳综合运动场 · 高阳',
           aspect: 'portrait',
         },
         {
-          src: './photos/2025-korea/day01-04-coldplay-confetti-smoke.jpg',
+          src: './photos/2025-korea/day01-04-coldplay-confetti-smoke.webp',
           caption: '夜场高潮处主舞台冲天而起的绯红与堇紫烟花彩雾',
           location: '高阳综合运动场 · 高阳',
           aspect: 'portrait',
         },
         {
-          src: './photos/2025-korea/day01-05-coldplay-wristband-sea.jpg',
+          src: './photos/2025-korea/day01-05-coldplay-wristband-sea.webp',
           caption: '体育场看台上下连成一片的白紫星光灯海与内场大彩球',
           location: '高阳综合运动场 · 高阳',
           aspect: 'portrait',
         },
         {
-          src: './photos/2025-korea/day01-06-coldplay-fireworks.jpg',
+          src: './photos/2025-korea/day01-06-coldplay-fireworks.webp',
           caption: '尾声响彻高阳夜空的红绿尾迹烟花与场边“BELIEVE IN LOVE”灯牌',
           location: '高阳综合运动场 · 高阳',
           aspect: 'portrait',
@@ -155,13 +155,13 @@ export const trip2025Korea: TravelTrip = {
       note: '前夜演唱会唱到十点多散场，周六上午踏踏实实睡到午后，只在江南新沙与论岘洞几条小街慢慢散步。下午四点多拐进炸鸡店，直接点了一大盘刚炸好的 BHC 金黄芝士粉鸡腿鸡翅配爆浆芝士球，咸甜浓郁、外皮酥到掉渣。晚间再去新沙洞林荫道周边和 Olive Young 顺路扫货补齐日用品，拎着战利品溜达回沃科酒店休息。',
       photos: [
         {
-          src: './photos/2025-korea/day02-01-bhc-cheese-chicken.jpg',
+          src: './photos/2025-korea/day02-01-bhc-cheese-chicken.webp',
           caption: '满满裹上金黄奶酪调味粉与欧芹碎的酥脆韩式炸鸡拼盘',
           location: '江南区新沙洞 · 首尔',
           aspect: 'portrait',
         },
         {
-          src: './photos/2025-korea/day02-02-bhc-cheese-balls.jpg',
+          src: './photos/2025-korea/day02-02-bhc-cheese-balls.webp',
           caption: '现炸外酥里糯、咬开满口温热拉丝芝士的焦糖色芝士球',
           location: '江南区新沙洞 · 首尔',
           aspect: 'portrait',

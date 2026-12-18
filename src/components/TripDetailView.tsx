@@ -5,8 +5,10 @@ import {
   Calendar,
   ChevronLeft,
   ChevronRight,
+  Map as MapIcon,
   Plane,
   TrainFront,
+  X,
 } from 'lucide-react'
 import { COUNTRY_BY_CODE } from '../data/countries'
 import type { DayPhoto, TravelTrip, TripDay } from '../types/travel'
@@ -15,6 +17,23 @@ import { HotelBadge } from './HotelBadge'
 import type { LightboxInput } from './PhotoLightbox'
 import { SmartImage } from './SmartImage'
 import { TripRouteMap } from './TripRouteMap'
+
+function useIsDesktop(): boolean {
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(min-width: 1024px)').matches
+      : true
+  )
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const onChange = () => setIsDesktop(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
+  return isDesktop
+}
 
 interface TripDetailViewProps {
   trip: TravelTrip | null
@@ -27,9 +46,11 @@ export function TripDetailView({
   onBack,
   onOpenLightbox,
 }: TripDetailViewProps) {
+  const isDesktop = useIsDesktop()
   const [selectedDay, setSelectedDay] = useState<number | null>(
     trip?.mapData ? null : (trip?.days[0]?.day ?? null)
   )
+  const [mobileMapOpen, setMobileMapOpen] = useState(false)
   const heroRef = useRef<HTMLDivElement | null>(null)
   const dayBarRefs = useRef<Record<number, HTMLButtonElement | null>>({})
   const dayArticleRefs = useRef<Record<number, HTMLElement | null>>({})
@@ -41,6 +62,7 @@ export function TripDetailView({
   useEffect(() => {
     const firstDay = trip?.days[0]?.day ?? null
     setSelectedDay(trip?.mapData ? null : firstDay)
+    setMobileMapOpen(false)
     dayBarRefs.current = {}
     dayArticleRefs.current = {}
     currentObservedDayRef.current = null
@@ -48,6 +70,16 @@ export function TripDetailView({
     programmaticScrollUntilRef.current = 0
     window.scrollTo({ top: 0, behavior: 'auto' })
   }, [trip?.id, trip?.mapData])
+
+  // Lock page scroll while mobile map sheet is open
+  useEffect(() => {
+    if (!mobileMapOpen || isDesktop) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prevOverflow
+    }
+  }, [mobileMapOpen, isDesktop])
 
   // Keep active Day pill visible in horizontal scroll bar
   useEffect(() => {
@@ -252,6 +284,18 @@ export function TripDetailView({
             })}
           </div>
 
+          {trip.mapData && (
+            <button
+              type="button"
+              onClick={() => setMobileMapOpen(true)}
+              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#E5DFD3] bg-[#FBF9F4] px-3 py-1.5 text-xs font-medium text-[#1E1B18] shadow-sm transition hover:border-[#C65B3B]/45 hover:text-[#C65B3B] lg:hidden"
+              aria-label="打开路线地图"
+            >
+              <MapIcon className="h-3.5 w-3.5 text-[#C65B3B]" />
+              <span>地图</span>
+            </button>
+          )}
+
           <div className="hidden shrink-0 items-center gap-1 sm:flex">
             <button
               type="button"
@@ -277,9 +321,9 @@ export function TripDetailView({
         </div>
       </div>
 
-      {/* Organic Split-Stage Layout: Sticky Map on Left + Reading Stream on Right */}
+      {/* Organic Split-Stage Layout: Sticky Map on Left (Desktop) + Reading Stream */}
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {trip.mapData && (
+        {trip.mapData && isDesktop && (
           <div className="lg:col-span-5">
             <div className="h-[320px] lg:sticky lg:top-[132px] lg:h-[calc(100vh-156px)] lg:min-h-[480px]">
               <TripRouteMap
@@ -295,7 +339,7 @@ export function TripDetailView({
         {/* Right Reading Stream */}
         <div
           className={`space-y-6 ${
-            trip.mapData ? 'lg:col-span-7' : 'lg:col-span-12'
+            trip.mapData && isDesktop ? 'lg:col-span-7' : 'lg:col-span-12'
           }`}
         >
           {trip.days.map((day) => {
@@ -378,6 +422,42 @@ export function TripDetailView({
           })}
         </div>
       </div>
+
+      {/* Mobile Full-Screen Route Map Sheet */}
+      {trip.mapData && !isDesktop && mobileMapOpen && (
+        <div className="fixed inset-0 z-40 flex flex-col bg-[#F6F3EC] lg:hidden">
+          <div className="flex items-center justify-between border-b border-[#E5DFD3] bg-[#FBF9F4] px-4 py-3">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#1E1B18]">
+              <MapIcon className="h-4 w-4 text-[#C65B3B]" />
+              <span>
+                路线地图 ·{' '}
+                {selectedDay !== null
+                  ? `Day ${String(selectedDay).padStart(2, '0')}`
+                  : '全景'}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setMobileMapOpen(false)}
+              className="inline-flex items-center gap-1 rounded-full border border-[#E5DFD3] bg-[#F6F3EC] px-3 py-1 text-xs font-medium text-[#3A3530]"
+            >
+              <X className="h-3.5 w-3.5" />
+              <span>关闭</span>
+            </button>
+          </div>
+          <div className="flex-1 p-3">
+            <TripRouteMap
+              trip={trip}
+              selectedDay={selectedDay}
+              onResetOverview={handleOverviewMode}
+              onMapPickDay={(day) => {
+                setMobileMapOpen(false)
+                handleJumpToDay(day)
+              }}
+            />
+          </div>
+        </div>
+      )}
     </div>
   )
 }

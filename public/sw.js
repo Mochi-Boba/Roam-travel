@@ -1,4 +1,4 @@
-const MEDIA_CACHE = 'roam-media-v1'
+const MEDIA_CACHE = 'roam-media-v2'
 const ASSETS_CACHE = 'roam-assets-v1'
 const TILE_CACHE = 'roam-tiles-v2'
 const SHELL_CACHE = 'roam-shell-v1'

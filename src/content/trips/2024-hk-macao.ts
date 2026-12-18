@@ -9,8 +9,8 @@ export const trip2024HkMacao: TravelTrip = {
   daysCount: 6,
   countryCodes: ['CN'],
   routeSummary: ['香港九龙', '香港岛', '澳门半岛', '路氹城'],
-  cover: './photos/2024-hk-macao/day03-01-victoria-harbour-night.jpg',
-  heroCover: './photos/2024-hk-macao/cover-hero.jpg',
+  cover: './photos/2024-hk-macao/day03-01-victoria-harbour-night.webp',
+  heroCover: './photos/2024-hk-macao/cover-hero.webp',
   summary:
     '五一假期在香港与澳门走了六天：先在油麻地警署、九龙城与旺角夜色里吃遍狗仔粉、烧腊与港式糖水，再沿着西环泳棚、坚尼地城斜坡逛到中环叮叮车与维港晚渡；乘喷射飞航过海后，夜晚仰望大三巴与东望洋斜巷，在巴黎人铁塔、威尼斯人大运河、永利缆车喷泉与新葡京暮色里收尾。',
   mapData: {
@@ -340,25 +340,25 @@ export const trip2024HkMacao: TravelTrip = {
       note: '傍晚抵九龙放好行李便扎进佐敦与油麻地的闹市巷尾。老旧唐楼二楼的阳台外亮着串串暖红灯笼，在十八座狗仔粉领回一碗浓稠滚烫、撒着菜脯的粉条配火鸭翅；顺着街角走过，广东道与众坊街交界的百年油麻地警署静静立在暮色路灯下，再买上两颗流心芝士挞、找一家旺角老馆子吃过饱满脆皮烧腊煲仔饭才回住处歇息。',
       photos: [
         {
-          src: './photos/2024-hk-macao/day01-01-mongkok-roast-rice.jpg',
+          src: './photos/2024-hk-macao/day01-01-mongkok-roast-rice.webp',
           caption: '油香满溢的叉烧拼烧鹅搭一钵热气腾腾的旺角煲仔饭',
           location: '旺角 · 香港',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-hk-macao/day01-02-yau-ma-tei-buildings.jpg',
+          src: './photos/2024-hk-macao/day01-02-yau-ma-tei-buildings.webp',
           caption: '九龙旧街层层叠叠挂满晾衣架与红灯笼的老唐楼立面',
           location: '佐敦 · 香港',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-hk-macao/day01-03-yau-ma-tei-police.jpg',
+          src: './photos/2024-hk-macao/day01-03-yau-ma-tei-police.webp',
           caption: '黄昏路灯下灰白墙面依旧庄重的百年油麻地警署大门',
           location: '油麻地 · 香港',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-hk-macao/day01-04-gouzaifen-bowl.jpg',
+          src: './photos/2024-hk-macao/day01-04-gouzaifen-bowl.webp',
           caption: '街头热辣浓稠、飘着冬菇与猪油渣香气的十八座狗仔粉',
           location: '佐敦 · 香港',
           aspect: 'portrait',
@@ -375,25 +375,25 @@ export const trip2024HkMacao: TravelTrip = {
       note: '周日遇上阴沉多云的海港天，午后在尖沙咀码头买支红白雪糕车上的软雪糕，沿着海运大厦海堤看白色邮轮靠港、对面港岛高楼浸在薄薄海雾里。下午坐双层巴士二层前排一路开往九龙城和深水埗，在街角窄巷穿过晾衣铁栏，钻进铺着花格桌布的糖水老店喝一碗浓郁芒果芋圆西米露、再去公和荳品厂端一杯热乎顺滑的招牌炖奶；入夜回到旺角天桥俯瞰，整条弥敦道正塞满缓缓亮灯滑行的双层红色巴士。',
       photos: [
         {
-          src: './photos/2024-hk-macao/day02-01-victoria-harbour-cruise.jpg',
+          src: './photos/2024-hk-macao/day02-01-victoria-harbour-cruise.webp',
           caption: '阴雨微风下靠泊尖沙咀海运码头的白色大邮轮与雾气中的港岛剪影',
           location: '海港城 · 香港',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-hk-macao/day02-02-ice-cream-truck.jpg',
+          src: './photos/2024-hk-macao/day02-02-ice-cream-truck.webp',
           caption: '海滨路旁响着经典音乐的红色富豪雪糕车',
           location: '尖沙咀海旁 · 香港',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-hk-macao/day02-03-kowloon-alley.jpg',
+          src: './photos/2024-hk-macao/day02-03-kowloon-alley.webp',
           caption: '老住宅外墙之间垂满冷气机架、窄得只容一人并行的九龙后巷',
           location: '九龙城 · 香港',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-hk-macao/day02-04-mongkok-night-buses.jpg',
+          src: './photos/2024-hk-macao/day02-04-mongkok-night-buses.webp',
           caption: '夜色下旺角霓虹与沿着马路中线鱼贯前行的红色双层巴士阵',
           location: '旺角天桥 · 香港',
           aspect: 'portrait',
@@ -410,37 +410,37 @@ export const trip2024HkMacao: TravelTrip = {
       note: '清早拎回一罐尖沙咀珍妮曲奇便渡海向港岛西边进发：沿着大口环碎石岸线一路走到西环泳棚，细长木桥笔直探进碧绿涌浪的海湾，远处的离岛与货轮在厚云下安静停泊。午后走进坚尼地城与西营盘——两条高楼夹住的斜坡长街尽头刚好露出一整框大海与蓝绿海风，绿色小巴排着队等在红绿灯前；到中环站在天桥上看红色老式皇冠的士拐过路口、叮叮车慢悠悠摇进街道。晚上乘天星小轮穿过风浪回九龙，两岸摩天楼群把倒影一并泼在起伏的维港黑水里。',
       photos: [
         {
-          src: './photos/2024-hk-macao/day03-01-victoria-harbour-night.jpg',
+          src: './photos/2024-hk-macao/day03-01-victoria-harbour-night.webp',
           caption: '夜间望向维多利亚港两岸，蓝紫与金黄灯光碎落在微澜海面',
           location: '维多利亚港 · 香港',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-hk-macao/day03-02-sai-wan-swimming-shed.jpg',
+          src: './photos/2024-hk-macao/day03-02-sai-wan-swimming-shed.webp',
           caption: '西环泳棚木桥凌空伸出海面，与绿意浓重的远方离岛货轮相望',
           location: '西环泳棚 · 香港岛',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-hk-macao/day03-03-kennedy-town-sea-street.jpg',
+          src: './photos/2024-hk-macao/day03-03-kennedy-town-sea-street.webp',
           caption: '坚尼地城红白唐楼夹道尽头的一片海湾与排队驶过的绿色小巴',
           location: '坚尼地城 · 香港岛',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-hk-macao/day03-04-sai-ying-pun-slope.jpg',
+          src: './photos/2024-hk-macao/day03-04-sai-ying-pun-slope.webp',
           caption: '西营盘陡直窄斜坡两旁拔地而起的高楼住宅与街道剪影',
           location: '西营盘 · 香港岛',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-hk-macao/day03-05-central-red-taxi.jpg',
+          src: './photos/2024-hk-macao/day03-05-central-red-taxi.webp',
           caption: '中环干诺道中天桥下蓝色指示路牌与迎面驶过的红的士',
           location: '中环 · 香港岛',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-hk-macao/day03-06-harbour-ferris-night.jpg',
+          src: './photos/2024-hk-macao/day03-06-harbour-ferris-night.webp',
           caption: '中环摩天轮暖粉光环点缀在夜色高楼脚下的海滨轮廓',
           location: '中环海滨 · 香港岛',
           aspect: 'portrait',
@@ -457,25 +457,25 @@ export const trip2024HkMacao: TravelTrip = {
       note: '中午趁雨前再去走了一遍星光大道，和海边的香港电影金像奖女神与铜猪麦兜合影；下午从上环港澳码头登上红色双体喷射飞航，透过雨雾舷窗望见港珠澳大桥长桥一节节划破灰白海天。抵达澳门放好东西便走路穿进夜色老城——褪去白日喧闹的大三巴牌坊被底部暖光灯打亮得纤毫毕现，背后玻璃廊框进远处高楼灯影；顺着望德堂斜坡碎石小巷往下逛，每转过一盏欧式铸铁街灯，就能看见新葡京发着钴蓝光的尖顶矗立在窄街尽头，晚饭一锅浓香咖喱牛腩煲吃得暖意十足。',
       photos: [
         {
-          src: './photos/2024-hk-macao/day04-01-ruins-of-st-paul-night.jpg',
+          src: './photos/2024-hk-macao/day04-01-ruins-of-st-paul-night.webp',
           caption: '夜灯照亮花岗岩浮雕壁龛的大三巴牌坊与人潮散去的宽阔石阶',
           location: '大三巴牌坊 · 澳门',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-hk-macao/day04-02-hk-film-statue.jpg',
+          src: './photos/2024-hk-macao/day04-02-hk-film-statue.webp',
           caption: '细雨将至前静立在尖沙咀海滨的香港电影金像奖女神铜像',
           location: '星光大道 · 香港',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-hk-macao/day04-03-macau-street-grand-lisboa.jpg',
+          src: './photos/2024-hk-macao/day04-03-macau-street-grand-lisboa.webp',
           caption: '望德堂区老楼晾晒的衣物、铸铁暖光壁灯与街头蓝光新葡京尖塔同框',
           location: '望德堂区 · 澳门半岛',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-hk-macao/day04-04-macau-cobble-alley.jpg',
+          src: './photos/2024-hk-macao/day04-04-macau-cobble-alley.webp',
           caption: '静谧夜色下亮起暖黄街灯与蓝白葡式门牌的澳门碎石窄巷',
           location: '澳门老城 · 澳门',
           aspect: 'portrait',
@@ -492,37 +492,37 @@ export const trip2024HkMacao: TravelTrip = {
       note: '五一这天把步数留给了从早亮到深夜的路氹金光大道：午后先逛过半岛美高梅金色大厅，随后沿路氹连贯公路逐一穿过 1:2 比例复刻的巴黎人埃菲尔铁塔与蓝光海神圆顶喷泉；走进威尼斯人二楼人造蓝天天幕下，圣路卡运河上正有一艘贡多拉小船伴着船夫歌声划过石拱桥。傍晚华灯亮起，伦敦人外墙整排哥特式拱窗与伊丽莎白大本钟染上温暖琥珀灯影，搭上永利皇宫免费金色观光缆车在表演湖喷泉水柱上空缓缓绕回，夜里快十点还绕去海边渔人码头看看亮灯的仿古罗马柱廊。',
       photos: [
         {
-          src: './photos/2024-hk-macao/day05-01-venetian-canal.jpg',
+          src: './photos/2024-hk-macao/day05-01-venetian-canal.webp',
           caption: '永恒蓝天白云天幕下荡漾着碧绿运河与贡多拉的澳门威尼斯人拱廊',
           location: '澳门威尼斯人 · 路氹城',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-hk-macao/day05-02-londoner-night.jpg',
+          src: './photos/2024-hk-macao/day05-02-londoner-night.webp',
           caption: '暮色云层下亮起璀璨金灯的澳门伦敦人建筑群与伊丽莎白大本钟',
           location: '澳门伦敦人 · 路氹城',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-hk-macao/day05-03-parisian-tower.jpg',
+          src: './photos/2024-hk-macao/day05-03-parisian-tower.webp',
           caption: '阴天云隙间耸立在路氹街头绿树之上的巴黎人铁塔',
           location: '澳门巴黎人 · 路氹城',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-hk-macao/day05-04-parisian-rotunda.jpg',
+          src: './photos/2024-hk-macao/day05-04-parisian-rotunda.webp',
           caption: '巴黎人正门大堂穹顶繁复壁画下的深蓝色海神喷泉群雕',
           location: '澳门巴黎人 · 路氹城',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-hk-macao/day05-05-wynn-palace-cablecar.jpg',
+          src: './photos/2024-hk-macao/day05-05-wynn-palace-cablecar.webp',
           caption: '凌空滑过绩效湖水面上方、背后是棕色楼体金框的永利皇宫观光缆车',
           location: '永利皇宫 · 路氹城',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-hk-macao/day05-06-fishermans-wharf-night.jpg',
+          src: './photos/2024-hk-macao/day05-06-fishermans-wharf-night.webp',
           caption: '临近午夜依旧温润亮灯的澳门渔人码头石柱拱门',
           location: '渔人码头 · 澳门半岛',
           aspect: 'portrait',
@@ -539,25 +539,25 @@ export const trip2024HkMacao: TravelTrip = {
       note: '最后一天在路氹新濠影汇转完卡通市集，手捧还带着滚烫余温与黑焦糖斑点的酥皮葡挞和冰奶油猪扒包一路边走边吃。傍晚重新回到南湾湖边，恰好看着天色从浅灰转为微蓝，新葡京硕大的金莲花穹顶渐次披上万点流光溢彩；夜幕落定后南湾湖尽头立着纤细透亮的澳门旅游塔，赶回永利皇宫表演湖边正好看完压轴水柱随音乐腾空而起，买上热乎乎的猪扒包作夜宵，心满意足告别澳门。',
       photos: [
         {
-          src: './photos/2024-hk-macao/day06-01-wynn-fountain-night.jpg',
+          src: './photos/2024-hk-macao/day06-01-wynn-fountain-night.webp',
           caption: '夜色下伴随金色灯框建筑群迎面升起的永利皇宫表演湖大型喷泉',
           location: '永利皇宫绩效湖 · 路氹城',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-hk-macao/day06-02-macau-egg-tart.jpg',
+          src: './photos/2024-hk-macao/day06-02-macau-egg-tart.webp',
           caption: '酥脆层层起酥、表皮烘出焦糖虎斑的经典澳门热葡挞',
           location: '路氹城 · 澳门',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-hk-macao/day06-03-grand-lisboa-dusk.jpg',
+          src: './photos/2024-hk-macao/day06-03-grand-lisboa-dusk.webp',
           caption: '暮色蓝调渐起时开始亮灯的莲花金顶新葡京与对面老葡京圆楼',
           location: '南湾 · 澳门半岛',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-hk-macao/day06-04-macau-tower-night.jpg',
+          src: './photos/2024-hk-macao/day06-04-macau-tower-night.webp',
           caption: '夜幕下倒映在南湾湖静水里的细长澳门旅游塔灯影',
           location: '南湾湖畔 · 澳门半岛',
           aspect: 'portrait',

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { MapPin } from 'lucide-react'
+import { MapPin, Shuffle } from 'lucide-react'
 import { getThumbSrc, preloadImage } from '../utils/imageUrl'
 import type { MomentPhotoItem } from '../utils/travelStats'
 import type { LightboxInput } from './PhotoLightbox'
@@ -58,10 +58,14 @@ export function MomentsGalleryView({
   onOpenLightbox,
 }: MomentsGalleryViewProps) {
   const [visibleCount, setVisibleCount] = useState<number>(INITIAL_BATCH)
+  const [shuffleSeed, setShuffleSeed] = useState<number>(0)
   const loadMoreRef = useRef<HTMLDivElement | null>(null)
   const columnCount = useColumnCount()
 
-  const shuffledPhotos = useMemo(() => shufflePhotos(photos), [photos])
+  const shuffledPhotos = useMemo(() => {
+    void shuffleSeed
+    return shufflePhotos(photos)
+  }, [photos, shuffleSeed])
 
   const visiblePhotos = useMemo(
     () => shuffledPhotos.slice(0, visibleCount),
@@ -121,16 +125,32 @@ export function MomentsGalleryView({
 
   return (
     <div className="mx-auto max-w-[1240px] px-5 pb-20 pt-9 sm:px-8">
-      <div className="border-b border-[#E5DFD3] pb-6">
-        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#6E665C]">
-          Visual Moments
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5DFD3] pb-6">
+        <div>
+          <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#6E665C]">
+            Visual Moments
+          </div>
+          <h1 className="mt-1.5 font-serif-editorial text-3xl font-bold text-[#1E1B18] sm:text-4xl">
+            旅途瞬间
+          </h1>
+          <p className="mt-2 text-sm text-[#6E665C]">
+            跨过年份与国界，把那些不想忘记的光线与风景铺成一面墙。
+          </p>
         </div>
-        <h1 className="mt-1.5 font-serif-editorial text-3xl font-bold text-[#1E1B18] sm:text-4xl">
-          旅途瞬间
-        </h1>
-        <p className="mt-2 text-sm text-[#6E665C]">
-          跨过年份与国界，把那些不想忘记的光线与风景铺成一面墙。
-        </p>
+
+        {shuffledPhotos.length > 1 && (
+          <button
+            type="button"
+            onClick={() => {
+              setShuffleSeed((s) => s + 1)
+              setVisibleCount(INITIAL_BATCH)
+            }}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#E5DFD3] bg-[#FBF9F4] px-3.5 py-1.5 text-xs font-medium text-[#6E665C] transition hover:border-[#C65B3B]/45 hover:text-[#C65B3B]"
+          >
+            <Shuffle className="h-3.5 w-3.5" />
+            <span>换个顺序</span>
+          </button>
+        )}
       </div>
 
       {shuffledPhotos.length === 0 ? (

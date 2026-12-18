@@ -18,8 +18,8 @@ export const trip2024AustriaHungary: TravelTrip = {
     '国王湖',
     '哈尔施塔特',
   ],
-  cover: './photos/2024-austria-hungary/day04-01-bled-panorama.jpg',
-  heroCover: './photos/2024-austria-hungary/cover-hero.jpg',
+  cover: './photos/2024-austria-hungary/day04-01-bled-panorama.webp',
+  heroCover: './photos/2024-austria-hungary/cover-hero.webp',
   summary:
     '年末从布达佩斯出发，九天里经由布拉迪斯拉发走进维也纳老城、斯洛文尼亚的卢布尔雅那与布莱德湖、萨尔茨堡及奥德交界的雪山湖区，最后乘火车重返维也纳看《歌剧魅影》、在布达佩斯的多瑙河漫步收尾。',
   mapData: {
@@ -663,25 +663,25 @@ export const trip2024AustriaHungary: TravelTrip = {
       note: '从布达佩斯乘大巴向西，正午在布拉迪斯拉发短暂停留。晴朗的冬日天空蓝得很彻底，先在老城街头撞见带着圣诞彩灯驶过的红色老式电车，又爬上山坡俯瞰城堡广场与多瑙河大桥，傍晚前赶到像奶油蓝蛋糕一样的圣伊丽莎白蓝色教堂。夜里抵达维也纳入住洲际，顺着黑夜里闪闪发亮的巨型红蝴蝶结和圣诞树灯光走了一圈。',
       photos: [
         {
-          src: './photos/2024-austria-hungary/day01-01-tram.jpg',
+          src: './photos/2024-austria-hungary/day01-01-tram.webp',
           caption: '晴空下驶过老城广场的红色复古有轨电车',
           location: '布拉迪斯拉发',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-austria-hungary/day01-02-castle.jpg',
+          src: './photos/2024-austria-hungary/day01-02-castle.webp',
           caption: '阳光斜照在布拉迪斯拉发城堡前的骑士铜像上',
           location: '布拉迪斯拉发城堡',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-austria-hungary/day01-03-blue-church.jpg',
+          src: './photos/2024-austria-hungary/day01-03-blue-church.webp',
           caption: '夕阳余晖打在圣伊丽莎白蓝色教堂的钟楼顶上',
           location: '布拉迪斯拉发',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-austria-hungary/day01-04-vienna-bow.jpg',
+          src: './photos/2024-austria-hungary/day01-04-vienna-bow.webp',
           caption: '夜晚抵达维也纳，街头建筑上挂着巨大的红色圣诞蝴蝶结灯饰',
           location: '维也纳老城',
           aspect: 'portrait',
@@ -703,37 +703,37 @@ export const trip2024AustriaHungary: TravelTrip = {
       note: '一整天把维也纳从街头童话走到皇家宫殿：上午先看色彩像积木一样的百水公寓，随后进圣史蒂芬大教堂仰望高耸入云的哥特尖顶与彩绘琉璃瓦屋顶；午后经过晴空下优雅的卡尔教堂，再一路走到美景宫长廊，看着远处的城市天际线在黄昏泛起金光。入夜后老城依然热闹，圣伯多禄教堂内的圣诞树与金色圣光，和霍夫堡亮起整排灯火的立面一路铺展开来。',
       photos: [
         {
-          src: './photos/2024-austria-hungary/day02-01-belvedere.jpg',
+          src: './photos/2024-austria-hungary/day02-01-belvedere.webp',
           caption: '午后落日斜照在美景宫花园尽头的维也纳城市天际线',
           location: '美景宫',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-austria-hungary/day02-02-hofburg-night.jpg',
+          src: './photos/2024-austria-hungary/day02-02-hofburg-night.webp',
           caption: '入夜后亮起整排暖黄灯光的霍夫堡广场，行人剪影穿梭其间',
           location: '霍夫堡',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-austria-hungary/day02-03-hundertwasser.jpg',
+          src: './photos/2024-austria-hungary/day02-03-hundertwasser.webp',
           caption: '像彩色积木拼贴在一起的百水公寓外墙与树冠阳台',
           location: '百水公寓',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-austria-hungary/day02-04-stephansdom.jpg',
+          src: './photos/2024-austria-hungary/day02-04-stephansdom.webp',
           caption: '蓝天下精雕细琢的圣史蒂芬大教堂哥特式南塔尖顶',
           location: '圣史蒂芬大教堂',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-austria-hungary/day02-05-peterskirche.jpg',
+          src: './photos/2024-austria-hungary/day02-05-peterskirche.webp',
           caption: '圣伯多禄教堂内金光闪耀的巴洛克主祭坛与两旁圣诞松树',
           location: '圣伯多禄教堂',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-austria-hungary/day02-06-karlskirche.jpg',
+          src: './photos/2024-austria-hungary/day02-06-karlskirche.webp',
           caption: '晴空下优雅的卡尔教堂铜绿穹顶与巴洛克浮雕立柱',
           location: '卡尔教堂',
           aspect: 'portrait',
@@ -753,25 +753,25 @@ export const trip2024AustriaHungary: TravelTrip = {
       note: '一早告别维也纳乘大巴南下，穿过阿尔卑斯东麓抵达卢布尔雅那。这座袖珍首都比想象中更温柔：四点多刚入夜，卢布尔雅那河两岸就亮起成串星芒灯饰，半山腰的城堡在夜色里泛着蓝紫微光；广场上粉红色的圣方济会报喜教堂和挂满星星灯海的圣诞树围满人群，沿着河岸走到青铜飞龙桥，整座小城都在静静地迎新年。',
       photos: [
         {
-          src: './photos/2024-austria-hungary/day03-01-castle-lights.jpg',
+          src: './photos/2024-austria-hungary/day03-01-castle-lights.webp',
           caption: '夜色里的卢布尔雅那桥头、市集灯火与半山腰城堡轮廓',
           location: '三重桥广场',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-austria-hungary/day03-02-franciscan.jpg',
+          src: './photos/2024-austria-hungary/day03-02-franciscan.webp',
           caption: '普列舍仁广场上粉红立面的圣方济会报喜教堂与星光树阵',
           location: '普列舍仁广场',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-austria-hungary/day03-03-river-bridge.jpg',
+          src: './photos/2024-austria-hungary/day03-03-river-bridge.webp',
           caption: '蓝色暮光倒映在安静的卢布尔雅那河面与老城弧形街角',
           location: '卢布尔雅那河岸',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-austria-hungary/day03-04-dragon-bridge.jpg',
+          src: './photos/2024-austria-hungary/day03-04-dragon-bridge.webp',
           caption: '夜灯下昂首驻守在桥头石柱上的卢布尔雅那青铜飞龙',
           location: '飞龙桥',
           aspect: 'portrait',
@@ -791,19 +791,19 @@ export const trip2024AustriaHungary: TravelTrip = {
       note: '从卢布尔雅那乘大巴往返布莱德湖，在万里无云的大晴天里告别 2024。上午沿湖散步时遇见游近岸边的白天鹅，湖心小岛教堂和悬崖古堡静静映在雪山脚下；中午爬上西侧山林观景台俯瞰整片蓝宝石湖湾，下山时正好赶上冬日斜阳把天边和湖面染成一片柔柔的淡金色。',
       photos: [
         {
-          src: './photos/2024-austria-hungary/day04-01-bled-panorama.jpg',
+          src: './photos/2024-austria-hungary/day04-01-bled-panorama.webp',
           caption: '从半山观景台俯瞰布莱德湖全景，雪山、悬崖古堡与湖心小岛同框',
           location: '布莱德湖观景台',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-austria-hungary/day04-03-bled-swan.jpg',
+          src: './photos/2024-austria-hungary/day04-03-bled-swan.webp',
           caption: '晴空与雪山倒影之间，优雅游过水面的白天鹅',
           location: '布莱德湖',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-austria-hungary/day04-04-bled-golden.jpg',
+          src: './photos/2024-austria-hungary/day04-04-bled-golden.webp',
           caption: '午后斜阳把布莱德湖心岛镀上一层清透的淡金色',
           location: '布莱德湖畔',
           aspect: 'portrait',
@@ -823,13 +823,13 @@ export const trip2024AustriaHungary: TravelTrip = {
       note: '2025 年第一天下午，从卢布尔雅那乘大巴一路北上回到奥地利，抵达萨尔茨堡入住假日酒店。天黑后在老城街头散步，宫殿楼前立着挂满暖光灯串的高大圣诞树，街角草坪上的现代青铜雕塑静静对着身后圣三一教堂的巴洛克双塔夜灯，街巷冷清却很安稳。',
       photos: [
         {
-          src: './photos/2024-austria-hungary/day05-01-salzburg-tree.jpg',
+          src: './photos/2024-austria-hungary/day05-01-salzburg-tree.webp',
           caption: '新年夜晚，萨尔茨堡米拉贝尔广场旁的宫殿立面与金光圣诞树',
           location: '萨尔茨堡',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-austria-hungary/day05-02-trinity-church.jpg',
+          src: './photos/2024-austria-hungary/day05-02-trinity-church.webp',
           caption: '马卡特广场草坪上的雕塑剪影与灯火通明的圣三一教堂双塔',
           location: '萨尔茨堡老城',
           aspect: 'landscape',
@@ -849,25 +849,25 @@ export const trip2024AustriaHungary: TravelTrip = {
       note: '一早从萨尔茨堡乘大巴跨进巴伐利亚去看国王湖。湖畔一排覆满积雪的小木船屋静静停在冷冽的碧绿湖水上，电动游船缓缓驶进幽深雪山峡湾，两侧峭壁如刀削般直插云里；上岸后近距离看见红葱头顶的圣巴多罗买礼拜堂，再沿着厚雪小径往林间深处走，白雪覆盖着白色小礼拜堂，天地间只剩脚下踩雪的沙沙声。',
       photos: [
         {
-          src: './photos/2024-austria-hungary/day06-01-boathouses.jpg',
+          src: './photos/2024-austria-hungary/day06-01-boathouses.webp',
           caption: '晨雾与积雪里整齐排开在湖岸边的木质船屋倒影',
           location: '国王湖码头',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-austria-hungary/day06-02-fjord.jpg',
+          src: './photos/2024-austria-hungary/day06-02-fjord.webp',
           caption: '游船驶入幽深静谧的国王湖峡湾，雪峰紧贴墨色水面',
           location: '国王湖峡湾',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-austria-hungary/day06-03-bartholoma.jpg',
+          src: './photos/2024-austria-hungary/day06-03-bartholoma.webp',
           caption: '陡峭的瓦茨曼雪山壁脚下乖巧立着的圣巴多罗买红顶礼拜堂',
           location: '红葱头教堂',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-austria-hungary/day06-04-snow-chapel.jpg',
+          src: './photos/2024-austria-hungary/day06-04-snow-chapel.webp',
           caption: '往林间雪径深处走去时，藏在松枝白雪里的小小森林礼拜堂',
           location: '国王湖雪林',
           aspect: 'portrait',
@@ -888,25 +888,25 @@ export const trip2024AustriaHungary: TravelTrip = {
       note: '从萨尔茨堡乘大巴在巴德伊舍（Bad Ischl）换乘，一路来到大雪刚歇的哈尔施塔特。湖边一群大天鹅在冰凉水岸旁踱步，乘缆车登顶观景台俯瞰，覆雪尖顶木屋小镇像是嵌在墨蓝湖湾与雪崖之间的微缩模型；傍晚蓝调时刻悄然降临，一扇扇窗户亮起温暖橘光，把漆黑湖水染成满池流动的金色波纹。',
       photos: [
         {
-          src: './photos/2024-austria-hungary/day07-01-hallstatt-aerial.jpg',
+          src: './photos/2024-austria-hungary/day07-01-hallstatt-aerial.webp',
           caption: '观景台远眺大雪覆盖的哈尔施塔特镇角与深沉湖湾',
           location: '哈尔施塔特观景台',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-austria-hungary/day07-02-hallstatt-dusk.jpg',
+          src: './photos/2024-austria-hungary/day07-02-hallstatt-dusk.webp',
           caption: '日落前后雪山环抱的小镇全景，湖岸灯火一盏接一盏亮起',
           location: '哈尔施塔特',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-austria-hungary/day07-03-hallstatt-swans.jpg',
+          src: './photos/2024-austria-hungary/day07-03-hallstatt-swans.webp',
           caption: '白雪木屋背景前，三只大天鹅在岸边浅水里悠闲散步',
           location: '哈尔施塔特湖畔',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-austria-hungary/day07-04-hallstatt-twilight.jpg',
+          src: './photos/2024-austria-hungary/day07-04-hallstatt-twilight.webp',
           caption: '蓝调夜幕下教堂尖顶与湖畔灯火倒映出暖金色长影',
           location: '哈尔施塔特',
           aspect: 'portrait',
@@ -927,25 +927,25 @@ export const trip2024AustriaHungary: TravelTrip = {
       note: '一早从萨尔茨堡乘火车折返维也纳，下午专门留给雷蒙德剧院的德语版《歌剧魅影》。红丝绒观众席坐满人时，头顶那盏华丽的水晶大吊灯与金色舞台幕布格外耀眼，剧场外红光映照的剧院立面也张力十足。散场后乘大巴向东返回布达佩斯，夜里还在街头偶遇了一辆车身满是彩色积木人偶涂装的夜班工程电车。',
       photos: [
         {
-          src: './photos/2024-austria-hungary/day08-01-theater-hall.jpg',
+          src: './photos/2024-austria-hungary/day08-01-theater-hall.webp',
           caption: '开演前的雷蒙德剧院红丝绒大厅与璀璨舞台大幕',
           location: '维也纳 · 雷蒙德剧院',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-austria-hungary/day08-02-lego-tram.jpg',
+          src: './photos/2024-austria-hungary/day08-02-lego-tram.webp',
           caption: '夜晚抵达布达佩斯街头偶遇的彩色乐高涂装电车',
           location: '布达佩斯街头',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-austria-hungary/day08-03-chandelier.jpg',
+          src: './photos/2024-austria-hungary/day08-03-chandelier.webp',
           caption: '剧中标志性的华丽水晶大吊灯与垂落舞台幕布',
           location: '维也纳 · 雷蒙德剧院',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-austria-hungary/day08-04-raimund-exterior.jpg',
+          src: './photos/2024-austria-hungary/day08-04-raimund-exterior.webp',
           caption: '散场走出剧场，夜色中亮着鲜红灯光的雷蒙德剧院外墙海报',
           location: '维也纳 · 雷蒙德剧院',
           aspect: 'portrait',
@@ -967,37 +967,37 @@ export const trip2024AustriaHungary: TravelTrip = {
       note: '完整的一整天留给布达佩斯慢逛：上午看着黄色出租车驶过塞切尼链桥，沿多瑙河走到新哥特式的匈牙利国会大厦，也坐进了复古明黄色的 2 号线有轨电车；傍晚登上布达高地，赶上马加什教堂被深蓝夜空与暖光点亮的一刻；入夜后从自由女神雕像山顶俯瞰整条多瑙河，塞切尼链桥的灯串、游船和金光闪耀的国会大厦同框铺开在夜色里。',
       photos: [
         {
-          src: './photos/2024-austria-hungary/day09-01-matthias-twilight.jpg',
+          src: './photos/2024-austria-hungary/day09-01-matthias-twilight.webp',
           caption: '蓝调时刻刚亮起暖光的马加什教堂尖塔与彩瓦屋顶',
           location: '马加什教堂',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-austria-hungary/day09-02-danube-panorama.jpg',
+          src: './photos/2024-austria-hungary/day09-02-danube-panorama.webp',
           caption: '盖勒特山俯瞰多瑙河夜景，链桥灯火与对岸金色国会大厦同框',
           location: '盖勒特山',
           aspect: 'landscape',
         },
         {
-          src: './photos/2024-austria-hungary/day09-03-chain-bridge-taxi.jpg',
+          src: './photos/2024-austria-hungary/day09-03-chain-bridge-taxi.webp',
           caption: '冬日清晨驶上塞切尼链桥的一抹明黄色布达佩斯出租车',
           location: '塞切尼链桥',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-austria-hungary/day09-04-yellow-tram.jpg',
+          src: './photos/2024-austria-hungary/day09-04-yellow-tram.webp',
           caption: '穿过佩斯老建筑街角的经典明黄色有轨电车',
           location: '佩斯老街',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-austria-hungary/day09-05-parliament-day.jpg',
+          src: './photos/2024-austria-hungary/day09-05-parliament-day.webp',
           caption: '近距离仰望精巧繁复的匈牙利国会大厦哥特尖塔群',
           location: '国会大厦',
           aspect: 'portrait',
         },
         {
-          src: './photos/2024-austria-hungary/day09-06-parliament-night.jpg',
+          src: './photos/2024-austria-hungary/day09-06-parliament-night.webp',
           caption: '隔河正望夜色里宛如金色宫殿般闪耀的国会大厦与河面倒影',
           location: '多瑙河西岸',
           aspect: 'portrait',
