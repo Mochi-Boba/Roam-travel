@@ -24,7 +24,7 @@ import type { LightboxInput } from './PhotoLightbox'
 import { SmartImage } from './SmartImage'
 import { TripRouteMap } from './TripRouteMap'
 
-const TRIP_TAILPIECE_IDS = new Set([
+const TRIP_ILLUSTRATION_IDS = new Set([
   '2026-norway-iceland',
   '2026-france-greece',
   '2025-egypt-uae',
@@ -608,6 +608,19 @@ export function TripDetailView({
             trip.mapData && isDesktop ? 'lg:col-span-7' : 'lg:col-span-12'
           }`}
         >
+          {TRIP_ILLUSTRATION_IDS.has(trip.id) && (
+            <div className="flex justify-center px-2 pt-1">
+              <img
+                src={`./illustrations/trip-${trip.id}.webp`}
+                alt=""
+                aria-hidden="true"
+                loading="eager"
+                decoding="async"
+                className="max-h-[168px] w-auto max-w-full select-none object-contain mix-blend-multiply sm:max-h-[192px]"
+              />
+            </div>
+          )}
+
           {trip.days.map((day) => {
             const photoCount = day.photos.length
             const isActiveDay = selectedDay === day.day
@@ -694,22 +707,12 @@ export function TripDetailView({
       {/* End-of-Trip Hand-Drawn Trail Vignette */}
       <div className="my-10 flex justify-center">
         <img
-          src={
-            TRIP_TAILPIECE_IDS.has(trip.id)
-              ? `./illustrations/trip-${trip.id}.webp`
-              : './illustrations/end-of-trip-trail.webp'
-          }
-          onError={(e) => {
-            const target = e.currentTarget
-            if (!target.src.endsWith('/end-of-trip-trail.webp')) {
-              target.src = './illustrations/end-of-trip-trail.webp'
-            }
-          }}
+          src="./illustrations/end-of-trip-trail.webp"
           alt=""
           aria-hidden="true"
           loading="lazy"
           decoding="async"
-          className="h-auto w-full max-w-[440px] select-none mix-blend-multiply sm:max-w-[520px]"
+          className="h-auto w-full max-w-[360px] select-none mix-blend-multiply sm:max-w-[440px]"
         />
       </div>
 
