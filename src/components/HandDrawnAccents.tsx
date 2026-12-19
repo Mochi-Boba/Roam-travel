@@ -652,36 +652,176 @@ export function HandDrawnBrushBar({
   active?: boolean
 }) {
   const clamped = Math.max(0, Math.min(100, percent))
+  const endX = clamped > 0 ? Math.max(18, Math.min(234, (clamped / 100) * 234)) : 0
+  const midX = endX * 0.52
+  const fill = active ? '#B04C2E' : '#C65B3B'
+
   return (
-    <div className="relative mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#EAE3D7]">
+    <svg
+      viewBox="0 0 240 14"
+      preserveAspectRatio="xMidYMid meet"
+      className="mt-1.5 block h-3.5 w-full"
+      aria-hidden="true"
+    >
+      {/* Subtle hand-drawn ruler end ticks */}
+      <path
+        d="M2 4.4v5.2M238 4.6v4.8"
+        stroke="#CFC7B8"
+        strokeWidth="1.05"
+        strokeLinecap="round"
+        opacity="0.7"
+      />
+      {/* Pencil dashed track */}
+      <path
+        d="M3.5 7.2C48 6.4 98 7.9 148 6.8C188 6.1 216 7.5 236.5 7.0"
+        fill="none"
+        stroke="#CFC7B8"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeDasharray="3.2 4.2"
+      />
       {clamped > 0 && (
-        <div
-          className="relative h-full transition-all duration-500"
-          style={{ width: `${clamped}%` }}
-        >
-          <svg
-            viewBox="0 0 120 10"
-            preserveAspectRatio="none"
-            className="block h-full w-full"
-            aria-hidden="true"
-          >
-            <path
-              d="M1 5.2C1.2 2.4 5.5 1.8 18 2.1C42 2.6 74 1.4 102 2.3C113 2.6 118.8 3.2 119 5.3C119.2 7.4 114.2 8.1 101 7.9C72 7.5 39 8.6 15 7.8C5.2 7.5 0.9 7.5 1 5.2Z"
-              fill={active ? '#B04C2E' : '#C65B3B'}
-              fillOpacity={active ? '0.96' : '0.88'}
-            />
-            <path
-              d="M6 4.1C28 3.2 66 3.9 109 3.6"
-              stroke="#E5987A"
-              strokeWidth="1.1"
-              strokeLinecap="round"
-              strokeOpacity="0.48"
-              fill="none"
-            />
-          </svg>
-        </div>
+        <g>
+          {/* Tapered terracotta watercolor brush stroke */}
+          <path
+            d={`M2.5 7.1C2.6 4.7 6.2 4.1 ${midX.toFixed(1)} 4.5C${(endX - 4).toFixed(1)} 4.7 ${(endX + 0.5).toFixed(1)} 5.6 ${(endX + 0.5).toFixed(1)} 7.0C${(endX + 0.5).toFixed(1)} 8.6 ${(endX - 3.5).toFixed(1)} 9.4 ${midX.toFixed(1)} 9.5C6.5 9.8 2.4 9.5 2.5 7.1Z`}
+            fill={fill}
+            fillOpacity={active ? 0.94 : 0.86}
+          />
+          {/* Subtle lighter watercolor highlight */}
+          <path
+            d={`M6.5 6.0C${(midX * 0.8).toFixed(1)} 5.3 ${(endX - 6).toFixed(1)} 5.8 ${(endX - 3).toFixed(1)} 6.1`}
+            fill="none"
+            stroke="#E89F81"
+            strokeWidth="1.15"
+            strokeLinecap="round"
+            opacity="0.52"
+          />
+          {/* Hand-inked endpoint dot */}
+          <circle cx={endX + 1.5} cy={7} r={2.1} fill={fill} opacity={active ? 1 : 0.92} />
+        </g>
       )}
-    </div>
+    </svg>
+  )
+}
+
+export function HandDrawnWorldStamp({
+  percentLabel,
+  className = '',
+}: {
+  percentLabel: string
+  className?: string
+}) {
+  return (
+    <svg
+      viewBox="0 0 88 88"
+      className={`-rotate-[8deg] ${className}`}
+      fill="none"
+      aria-hidden="true"
+    >
+      {/* Outer imperfect solid rubber-stamp ring */}
+      <path
+        d="M44 6.5C64.2 6.2 81.4 22.8 81.5 43.8C81.6 64.9 65.1 81.8 44.2 81.5C23.1 81.2 6.3 64.7 6.5 43.6C6.7 22.7 23.6 6.8 44 6.5Z"
+        stroke="#B5583A"
+        strokeWidth="1.45"
+        strokeOpacity="0.68"
+      />
+      {/* Inner dashed stamp ring */}
+      <circle
+        cx="44"
+        cy="44"
+        r="32.5"
+        stroke="#B5583A"
+        strokeWidth="0.95"
+        strokeDasharray="2.5 2.8"
+        strokeOpacity="0.52"
+      />
+
+      {/* Tiny hand-drawn globe icon */}
+      <g transform="translate(44 26)" stroke="#B5583A" strokeOpacity="0.72" strokeWidth="1.05">
+        <circle cx="0" cy="0" r="8.2" />
+        <ellipse cx="0" cy="0" rx="3.8" ry="8.2" />
+        <path d="M-8 0h16" strokeLinecap="round" />
+      </g>
+
+      {/* Subtle inner divider ticks */}
+      <path
+        d="M17 44h4M67 44h4"
+        stroke="#B5583A"
+        strokeWidth="1"
+        strokeLinecap="round"
+        strokeOpacity="0.48"
+      />
+
+      {/* Centered percentage numeral */}
+      <text
+        x="44"
+        y="52"
+        textAnchor="middle"
+        fill="#A9482A"
+        fillOpacity="0.88"
+        fontFamily="Songti SC, Noto Serif SC, Georgia, serif"
+        fontSize="14.5"
+        fontWeight="700"
+        style={{ fontVariantNumeric: 'tabular-nums' }}
+      >
+        {percentLabel}
+      </text>
+
+      {/* Micro stamp label */}
+      <text
+        x="44"
+        y="65.5"
+        textAnchor="middle"
+        fill="#B5583A"
+        fillOpacity="0.72"
+        fontSize="6.1"
+        fontWeight="600"
+        letterSpacing="1.6"
+      >
+        WORLD LOG
+      </text>
+      <circle cx="24" cy="63.5" r="0.9" fill="#B5583A" fillOpacity="0.55" />
+      <circle cx="64" cy="63.5" r="0.9" fill="#B5583A" fillOpacity="0.55" />
+    </svg>
+  )
+}
+
+export function HandDrawnDashedRule({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 360 8"
+      preserveAspectRatio="none"
+      className={className}
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M1 4.3C62 3.1 124 5.2 192 3.8C256 2.9 312 5.1 359 3.9"
+        stroke="#D4CBB9"
+        strokeWidth="1.1"
+        strokeLinecap="round"
+        strokeDasharray="4 5"
+      />
+    </svg>
+  )
+}
+
+export function HandDrawnNumberHighlight({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 64 18"
+      preserveAspectRatio="none"
+      className={className}
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M2.2 10.6C12.8 6.4 42.5 5.2 61.6 7.4C62.8 10.2 61.9 13.8 59.5 14.9C41.2 16.4 13.2 16.2 3.4 14.8C1.2 14.2 1 12.1 2.2 10.6Z"
+        fill="#C65B3B"
+        fillOpacity="0.18"
+      />
+    </svg>
   )
 }
 
