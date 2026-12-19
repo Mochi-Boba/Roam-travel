@@ -20,12 +20,8 @@ export default defineConfig({
           if (norm.includes('/node_modules/leaflet/')) {
             return 'vendor-leaflet'
           }
-          if (
-            norm.includes('/node_modules/d3-geo/') ||
-            norm.includes('/node_modules/topojson-client/') ||
-            norm.includes('/node_modules/world-atlas/')
-          ) {
-            return 'vendor-world'
+          if (norm.includes('/src/data/worldMapPrebaked.ts')) {
+            return 'world-map-data'
           }
         },
       },

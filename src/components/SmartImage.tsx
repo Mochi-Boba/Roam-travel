@@ -3,6 +3,8 @@ import { isImageDecoded, markImageDecoded } from '../utils/imageUrl'
 
 interface SmartImageProps {
   src: string
+  srcSet?: string
+  sizes?: string
   fallbackSrc?: string
   alt: string
   className?: string
@@ -16,6 +18,8 @@ interface SmartImageProps {
  */
 export const SmartImage = memo(function SmartImage({
   src,
+  srcSet,
+  sizes,
   fallbackSrc,
   alt,
   className = '',
@@ -25,11 +29,13 @@ export const SmartImage = memo(function SmartImage({
   const imgRef = useRef<HTMLImageElement | null>(null)
   const [prevSrc, setPrevSrc] = useState<string>(src)
   const [activeSrc, setActiveSrc] = useState<string>(src)
+  const [useSrcSet, setUseSrcSet] = useState<boolean>(Boolean(srcSet))
   const [loaded, setLoaded] = useState<boolean>(() => isImageDecoded(src))
 
   if (prevSrc !== src) {
     setPrevSrc(src)
     setActiveSrc(src)
+    setUseSrcSet(Boolean(srcSet))
     setLoaded(isImageDecoded(src))
   }
 
@@ -50,6 +56,8 @@ export const SmartImage = memo(function SmartImage({
     <img
       ref={imgRef}
       src={activeSrc}
+      srcSet={useSrcSet ? srcSet : undefined}
+      sizes={useSrcSet ? sizes : undefined}
       alt={alt}
       loading={loading}
       decoding="async"
@@ -60,6 +68,7 @@ export const SmartImage = memo(function SmartImage({
       }}
       onError={() => {
         if (fallbackSrc && activeSrc !== fallbackSrc) {
+          setUseSrcSet(false)
           setActiveSrc(fallbackSrc)
           setLoaded(isImageDecoded(fallbackSrc))
         }

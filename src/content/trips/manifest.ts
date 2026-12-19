@@ -10,6 +10,7 @@ export const TRIP_METAS: TripMeta[] = [
     daysCount: 11,
     countryCodes: ['NO', 'IS', 'SE', 'DE'],
     cover: './photos/2026-norway-iceland/day02-02-bergen-bryggen-night.webp',
+    cardCover: './photos/2026-norway-iceland/cover-card.webp',
     heroCover: './photos/2026-norway-iceland/cover-hero.webp',
   },
   {
@@ -21,6 +22,7 @@ export const TRIP_METAS: TripMeta[] = [
     daysCount: 9,
     countryCodes: ['FR', 'GR', 'TR', 'PH'],
     cover: './photos/2026-france-greece/day06-01-navagio-cliff.webp',
+    cardCover: './photos/2026-france-greece/cover-card.webp',
     heroCover: './photos/2026-france-greece/cover-hero.webp',
   },
   {
@@ -32,6 +34,7 @@ export const TRIP_METAS: TripMeta[] = [
     daysCount: 3,
     countryCodes: ['MY'],
     cover: './photos/2025-malaysia/day01-03-strait-golden-sun.webp',
+    cardCover: './photos/2025-malaysia/cover-card.webp',
     heroCover: './photos/2025-malaysia/cover-hero.webp',
   },
   {
@@ -43,6 +46,7 @@ export const TRIP_METAS: TripMeta[] = [
     daysCount: 2,
     countryCodes: ['KR'],
     cover: './photos/2025-korea/day01-01-coldplay-hearts.webp',
+    cardCover: './photos/2025-korea/cover-card.webp',
     heroCover: './photos/2025-korea/cover-hero.webp',
   },
   {
@@ -54,6 +58,7 @@ export const TRIP_METAS: TripMeta[] = [
     daysCount: 8,
     countryCodes: ['EG', 'AE'],
     cover: './photos/2025-egypt-uae/day05-01-giza-pyramids.webp',
+    cardCover: './photos/2025-egypt-uae/cover-card.webp',
     heroCover: './photos/2025-egypt-uae/cover-hero.webp',
   },
   {
@@ -65,6 +70,7 @@ export const TRIP_METAS: TripMeta[] = [
     daysCount: 9,
     countryCodes: ['AT', 'HU', 'SI', 'SK', 'DE'],
     cover: './photos/2024-austria-hungary/day04-01-bled-panorama.webp',
+    cardCover: './photos/2024-austria-hungary/cover-card.webp',
     heroCover: './photos/2024-austria-hungary/cover-hero.webp',
   },
   {
@@ -76,6 +82,7 @@ export const TRIP_METAS: TripMeta[] = [
     daysCount: 6,
     countryCodes: ['CN'],
     cover: './photos/2024-hk-macao/day03-01-victoria-harbour-night.webp',
+    cardCover: './photos/2024-hk-macao/cover-card.webp',
     heroCover: './photos/2024-hk-macao/cover-hero.webp',
   },
   {
@@ -87,6 +94,7 @@ export const TRIP_METAS: TripMeta[] = [
     daysCount: 6,
     countryCodes: ['JP'],
     cover: './photos/2024-japan/day06-01-fuji-torii.webp',
+    cardCover: './photos/2024-japan/cover-card.webp',
     heroCover: './photos/2024-japan/cover-hero.webp',
   },
 ].sort((a, b) => b.startDate.localeCompare(a.startDate))

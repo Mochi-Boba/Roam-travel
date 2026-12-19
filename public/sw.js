@@ -103,7 +103,7 @@ self.addEventListener('fetch', (event) => {
 
   if (url.origin === self.location.origin) {
     if (url.pathname.includes('/photos/')) {
-      if (url.pathname.endsWith('/cover-hero.webp')) {
+      if (/\/cover-(?:hero(?:-sm)?|card)\.webp$/.test(url.pathname)) {
         event.respondWith(
           staleWhileRevalidate(event, request, MEDIA_CACHE, MAX_MEDIA_ENTRIES)
         )

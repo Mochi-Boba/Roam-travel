@@ -3,7 +3,7 @@ import { Calendar, X } from 'lucide-react'
 import { prefetchTripById } from '../content/trips'
 import { CONTINENTS, COUNTRY_BY_CODE } from '../data/countries'
 import type { ContinentId, CountryInfo, TripMeta } from '../types/travel'
-import { getThumbSrc, preloadImage } from '../utils/imageUrl'
+import { getThumbSrc, preloadHeroImage } from '../utils/imageUrl'
 import type { TravelStats } from '../utils/travelStats'
 import { SmartImage } from './SmartImage'
 import { WorldMapCard } from './WorldMapCard'
@@ -67,7 +67,7 @@ export function FootprintOverview({
   const prefetchTrip = (trip: TripMeta) => {
     void import('./TripDetailView')
     prefetchTripById(trip.id)
-    preloadImage(trip.heroCover || trip.cover)
+    preloadHeroImage(trip.heroCover, trip.cover)
   }
 
   return (
@@ -262,8 +262,8 @@ export function FootprintOverview({
                 >
                   <div className="relative h-52 w-full overflow-hidden bg-[#EAE3D7]">
                     <SmartImage
-                      src={getThumbSrc(trip.cover)}
-                      fallbackSrc={trip.cover}
+                      src={trip.cardCover ?? getThumbSrc(trip.cover)}
+                      fallbackSrc={getThumbSrc(trip.cover)}
                       alt={trip.title}
                       loading={idx < 3 ? 'eager' : 'lazy'}
                       fetchPriority={idx < 3 ? 'high' : undefined}

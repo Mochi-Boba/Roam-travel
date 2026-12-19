@@ -15,10 +15,11 @@
 - `src/content/site.ts`：站点配置与未写游记但去过的国家/地区列表。
 - `src/content/trips/manifest.ts`：首页轻量元数据索引（各趟旅程详情数据按需分包懒加载）。
 - `src/content/trips/*.ts`：每趟旅程一个独立文件（地图轨迹与每日随笔、路线 `stops`、照片 `photos`）。
-- `public/photos/<trip-id>/`：全站图片采用 **WebP** 轻量化流水线，分级存放 `1600px` 正文大图、`thumbs/` `960px` 网格缩略图与 `cover-hero.webp`（`2880×900` 宽屏头图）。
+- `public/photos/<trip-id>/`：全站图片采用 **WebP** 轻量化流水线，分级存放 `1600px` 正文大图、`thumbs/` `960px` 网格缩略图、`cover-card.webp`（`760×420` 首页轻量卡片封面）以及响应式宽屏头图 `cover-hero.webp`（`2880×900`）/ `cover-hero-sm.webp`（`1440×450`）。
 - `public/favicon.svg` & `public/og-cover.jpg`：站内自定义汤圆&粽矢量标签页图标及社交分享预览封面。
-- `public/sw.js`：为站内 WebP 正文图与地图瓦片（Esri + CartoDB Voyager）提供 Cache-First 秒开缓存，对 `cover-hero.webp` 头图采用 Stale-While-Revalidate 后台无感更新。
-- `scripts/audit.mjs`：通过 `npm run audit` 自动校验行程元数据、引用完整性、头图 `2880×900` 尺寸与缩略图一一对应（已接入 GitHub Actions）。
+- `public/sw.js`：为站内 WebP 正文图与地图瓦片（Esri + CartoDB Voyager）提供 Cache-First 秒开缓存，对 `cover-card.webp` / `cover-hero-sm.webp` / `cover-hero.webp` 采用 Stale-While-Revalidate 后台无感更新。
+- `scripts/generate-world-map.mjs`：通过 `npm run gen:world` 构建期预烘焙世界地图相对路径 SVG 与大洲聚焦参数到 `src/data/worldMapPrebaked.ts`，浏览器零 `d3-geo` / `topojson` 运行时开销。
+- `scripts/audit.mjs`：通过 `npm run audit` 自动校验行程元数据、引用完整性、头图/卡片封面尺寸与缩略图一一对应（已接入 GitHub Actions）。
 
 ## 本地预览与自动部署
 

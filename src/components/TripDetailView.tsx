@@ -13,7 +13,7 @@ import {
 import { TRIP_METAS, prefetchTripById } from '../content/trips'
 import { COUNTRY_BY_CODE } from '../data/countries'
 import type { TravelTrip, TripDay } from '../types/travel'
-import { getThumbSrc, preloadImage } from '../utils/imageUrl'
+import { getHeroSmSrc, getThumbSrc, preloadHeroImage } from '../utils/imageUrl'
 import { buildTripSightPhotoIndex } from '../utils/sightPhotoMatch'
 import { EditorialPhotoGrid } from './EditorialPhotoGrid'
 import { HotelBadge } from './HotelBadge'
@@ -32,7 +32,7 @@ function useIsDesktop(): boolean {
     const mq = window.matchMedia('(min-width: 1024px)')
     const onChange = () => setIsDesktop(mq.matches)
     mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
+  return () => mq.removeEventListener('change', onChange)
   }, [])
 
   return isDesktop
@@ -111,7 +111,7 @@ export function TripDetailView({
           block: 'start',
         })
       })
-      return () => window.cancelAnimationFrame(rafId)
+  return () => window.cancelAnimationFrame(rafId)
     }
 
     setSelectedDay(trip?.mapData ? null : firstDay)
@@ -125,7 +125,7 @@ export function TripDetailView({
     if (!mobileMapOpen || isDesktop) return
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    return () => {
+  return () => {
       document.body.style.overflow = prevOverflow
     }
   }, [mobileMapOpen, isDesktop])
@@ -190,7 +190,7 @@ export function TripDetailView({
     window.addEventListener('scroll', onScrollOrResize, { passive: true })
     window.addEventListener('resize', onScrollOrResize, { passive: true })
 
-    return () => {
+  return () => {
       window.removeEventListener('scroll', onScrollOrResize)
       window.removeEventListener('resize', onScrollOrResize)
       if (rafId !== null) {
@@ -267,7 +267,7 @@ export function TripDetailView({
   )
 
   if (!trip) {
-    return (
+  return (
       <div className="mx-auto max-w-[1360px] px-5 py-20 text-center sm:px-8">
         <p className="text-sm text-[#6E665C]">没有找到这趟旅程的记录。</p>
         <button
@@ -299,6 +299,8 @@ export function TripDetailView({
         ? trip.days[0].day
         : null
 
+  const heroSmSrc = getHeroSmSrc(trip.heroCover)
+
   return (
     <div className="mx-auto max-w-[1360px] px-5 pb-24 pt-6 sm:px-8">
       <button
@@ -317,6 +319,12 @@ export function TripDetailView({
       >
         <SmartImage
           src={trip.heroCover || trip.cover}
+          srcSet={
+            heroSmSrc && trip.heroCover
+              ? `${heroSmSrc} 1440w, ${trip.heroCover} 2880w`
+              : undefined
+          }
+          sizes="(max-width: 1360px) 100vw, 1296px"
           fallbackSrc={trip.heroCover ? trip.cover : undefined}
           alt={trip.title}
           loading="eager"
@@ -362,7 +370,7 @@ export function TripDetailView({
 
             {trip.days.map((d) => {
               const isSelected = selectedDay === d.day
-              return (
+  return (
                 <button
                   key={d.day}
                   ref={(el) => {
@@ -448,7 +456,7 @@ export function TripDetailView({
             const photoCount = day.photos.length
             const isActiveDay = selectedDay === day.day
 
-            return (
+  return (
               <article
                 key={day.day}
                 id={`trip-day-${day.day}`}
@@ -539,11 +547,11 @@ export function TripDetailView({
               type="button"
               onMouseEnter={() => {
                 prefetchTripById(nextTrip.id)
-                preloadImage(nextTrip.heroCover || nextTrip.cover)
+                preloadHeroImage(nextTrip.heroCover, nextTrip.cover)
               }}
               onFocus={() => {
                 prefetchTripById(nextTrip.id)
-                preloadImage(nextTrip.heroCover || nextTrip.cover)
+                preloadHeroImage(nextTrip.heroCover, nextTrip.cover)
               }}
               onClick={() => onOpenTrip(nextTrip.id)}
               className="card-editorial group flex items-center gap-3 rounded-2xl p-5 text-left transition hover:-translate-y-0.5 hover:border-[#C65B3B]/45"
@@ -567,11 +575,11 @@ export function TripDetailView({
               type="button"
               onMouseEnter={() => {
                 prefetchTripById(prevTrip.id)
-                preloadImage(prevTrip.heroCover || prevTrip.cover)
+                preloadHeroImage(prevTrip.heroCover, prevTrip.cover)
               }}
               onFocus={() => {
                 prefetchTripById(prevTrip.id)
-                preloadImage(prevTrip.heroCover || prevTrip.cover)
+                preloadHeroImage(prevTrip.heroCover, prevTrip.cover)
               }}
               onClick={() => onOpenTrip(prevTrip.id)}
               className="card-editorial group flex items-center justify-end gap-3 rounded-2xl p-5 text-right transition hover:-translate-y-0.5 hover:border-[#C65B3B]/45"

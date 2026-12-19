@@ -192,8 +192,14 @@ export function MomentsGalleryView({ onOpenLightbox }: MomentsGalleryViewProps) 
                   <button
                     key={item.id}
                     type="button"
-                    onMouseEnter={() => preloadImage(item.src)}
-                    onFocus={() => preloadImage(item.src)}
+                    onMouseEnter={() => {
+                      void import('./PhotoLightbox')
+                      preloadImage(item.src)
+                    }}
+                    onFocus={() => {
+                      void import('./PhotoLightbox')
+                      preloadImage(item.src)
+                    }}
                     onClick={() =>
                       onOpenLightbox({
                         photos: lightboxPhotos,

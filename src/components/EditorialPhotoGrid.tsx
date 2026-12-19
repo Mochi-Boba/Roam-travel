@@ -69,6 +69,7 @@ export const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
         key={index}
         className={`group relative w-full overflow-hidden rounded-xl border border-[#E5DFD3] bg-[#EAE3D7] ${buttonClass}`}
         onMouseEnter={() => {
+          void import('./PhotoLightbox')
           preloadImage(photo.src)
           if (matchedSight) onHoverPhotoSight?.(matchedSight.id)
         }}
@@ -79,6 +80,7 @@ export const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
         <button
           type="button"
           onFocus={() => {
+            void import('./PhotoLightbox')
             preloadImage(photo.src)
             if (matchedSight) onHoverPhotoSight?.(matchedSight.id)
           }}

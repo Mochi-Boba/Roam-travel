@@ -5,6 +5,10 @@ const PUB_PHOTOS = 'public/photos'
 const TRIPS_DIR = 'src/content/trips'
 const HERO_WIDTH = 2880
 const HERO_HEIGHT = 900
+const HERO_SM_WIDTH = 1440
+const HERO_SM_HEIGHT = 450
+const CARD_WIDTH = 760
+const CARD_HEIGHT = 420
 
 function readWebpSize(filePath) {
   const buf = Buffer.alloc(32)
@@ -82,6 +86,13 @@ for (const file of srcFiles) {
 }
 
 // 3. Validate trip metadata & referenced assets
+const indexHtmlTxt = fs.readFileSync('index.html', 'utf8')
+for (const m of indexHtmlTxt.matchAll(/href="\.\/photos\/([^"]+\.webp)"/g)) {
+  if (!fs.existsSync(path.join(PUB_PHOTOS, m[1]))) {
+    errors.push(`Broken preload image in index.html: ${m[1]}`)
+  }
+}
+
 const referenced = new Set()
 for (const m of manifestTxt.matchAll(/\.\/photos\/([^'"\s]+\.webp)/g)) {
   referenced.add(m[1])
@@ -164,6 +175,9 @@ for (const d of fs.readdirSync(PUB_PHOTOS).sort()) {
 
   const fullDayFiles = new Set()
   const thumbFiles = new Set()
+  let hasHero = false
+  let hasHeroSm = false
+  let hasCard = false
 
   for (const file of fs.readdirSync(dir)) {
     const fp = path.join(dir, file)
@@ -187,22 +201,43 @@ for (const d of fs.readdirSync(PUB_PHOTOS).sort()) {
         errors.push(`Leftover JPG photo: ${d}/${file}`)
       } else if (file.endsWith('.webp')) {
         fullCount++
-        if (!referenced.has(`${d}/${file}`)) {
-          errors.push(`Orphan photo: ${d}/${file}`)
-        }
         if (file === 'cover-hero.webp') {
+          hasHero = true
+          if (!referenced.has(`${d}/${file}`)) errors.push(`Orphan photo: ${d}/${file}`)
           const size = readWebpSize(fp)
           if (!size || size.width !== HERO_WIDTH || size.height !== HERO_HEIGHT) {
             errors.push(
               `Invalid hero size for ${d}/${file}: ${size ? `${size.width}x${size.height}` : 'unreadable'} (expected ${HERO_WIDTH}x${HERO_HEIGHT})`
             )
           }
+        } else if (file === 'cover-hero-sm.webp') {
+          hasHeroSm = true
+          const size = readWebpSize(fp)
+          if (!size || size.width !== HERO_SM_WIDTH || size.height !== HERO_SM_HEIGHT) {
+            errors.push(
+              `Invalid hero-sm size for ${d}/${file}: ${size ? `${size.width}x${size.height}` : 'unreadable'} (expected ${HERO_SM_WIDTH}x${HERO_SM_HEIGHT})`
+            )
+          }
+        } else if (file === 'cover-card.webp') {
+          hasCard = true
+          if (!referenced.has(`${d}/${file}`)) errors.push(`Orphan photo: ${d}/${file}`)
+          const size = readWebpSize(fp)
+          if (!size || size.width !== CARD_WIDTH || size.height !== CARD_HEIGHT) {
+            errors.push(
+              `Invalid card cover size for ${d}/${file}: ${size ? `${size.width}x${size.height}` : 'unreadable'} (expected ${CARD_WIDTH}x${CARD_HEIGHT})`
+            )
+          }
         } else {
+          if (!referenced.has(`${d}/${file}`)) errors.push(`Orphan photo: ${d}/${file}`)
           fullDayFiles.add(file)
         }
       }
     }
   }
+
+  if (!hasHero) errors.push(`Missing cover-hero.webp in ${d}`)
+  if (!hasHeroSm) errors.push(`Missing cover-hero-sm.webp in ${d}`)
+  if (!hasCard) errors.push(`Missing cover-card.webp in ${d}`)
 
   for (const f of fullDayFiles) {
     if (!thumbFiles.has(f)) errors.push(`Missing thumb for ${d}/${f}`)

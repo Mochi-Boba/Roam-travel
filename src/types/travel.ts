@@ -84,6 +84,7 @@ export interface TripMeta {
   daysCount: number
   countryCodes: string[]
   cover: string
+  cardCover?: string
   heroCover?: string
 }
 

@@ -6,17 +6,15 @@
   "scripts": {
     "dev": "vite",
     "audit": "node scripts/audit.mjs",
+    "gen:world": "node scripts/generate-world-map.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
-    "d3-geo": "^3.1.1",
     "leaflet": "^1.9.4",
     "lucide-react": "^0.475.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "topojson-client": "^3.1.0",
-    "world-atlas": "^2.0.2"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.9",
@@ -26,8 +24,11 @@
     "@types/react-dom": "^19.0.4",
     "@types/topojson-client": "^3.1.5",
     "@vitejs/plugin-react": "^4.3.4",
+    "d3-geo": "^3.1.1",
     "tailwindcss": "^4.0.9",
+    "topojson-client": "^3.1.0",
     "typescript": "^5.7.3",
-    "vite": "^6.1.1"
+    "vite": "^6.1.1",
+    "world-atlas": "^2.0.2"
   }
 }

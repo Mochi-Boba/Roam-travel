@@ -49,10 +49,13 @@
 2. **网格轻量缩略图（`thumbs/dayXX-NN-slug.webp`）**：
    - 与每张 `day*.webp` 一一对应放在 `public/photos/<trip-id>/thumbs/` 下。
    - 长边 `960px` 等比高质量重采样与锐化（WebP 质量 `82`），详情页 3–4 列网格与「瞬间」瀑布流加载缩略图，单图及双列宽幅大图位直接加载 `1600px` 原图；点开 Lightbox 时先以缩略图秒开铺底，后台无感替换为 `1600px` 原图，配合 `public/sw.js` 的 Cache-First 缓存避免重复拉图。
-3. **详情页宽屏头图（`cover-hero.webp`）**：
+3. **详情页宽屏头图（`cover-hero.webp` & `cover-hero-sm.webp`）**：
    - 必须从 **4000px+ 高分辨率原始照片**按 **`3.2:1`（`2880×900`，WebP 质量 `90`）** 直接一步裁切导出，严禁拿 `4:3` 缩略图或高倍率数码变焦雾片硬撑。
+   - 同时由 `cover-hero.webp` 导出响应式 **`1440×450`（WebP 质量 `84`）** 的 `cover-hero-sm.webp`，供移动端与普通屏幕通过 `srcset` 自动加载。
    - 构图时确保核心景物完整入画、不贴边不被裁，且左下角区域避开画面核心主体（预留给白字标题区），在 `TravelTrip.heroCover` 填写 `./photos/<trip-id>/cover-hero.webp`。
    - 生成后必须实际查看成图核验裁切比例与清晰度。
+4. **首页轻量卡片封面（`cover-card.webp`）**：
+   - 由对应旅程 `cover` 图片居中裁切导出为 **`760×420`（WebP 质量 `80`）** 的 `cover-card.webp`，并在 `manifest.ts` 中登记 `cardCover` 字段，确保首页卡片首屏秒开。
 
 ---
 

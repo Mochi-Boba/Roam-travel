@@ -1,9 +1,12 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { geoNaturalEarth1, geoPath } from 'd3-geo'
-import type { GeoPermissibleObjects } from 'd3-geo'
 import { Minus, Plus, RotateCcw } from 'lucide-react'
 import { CONTINENT_BY_ID, COUNTRY_BY_CODE } from '../data/countries'
-import { MICROSTATE_COUNTRIES, WORLD_FEATURES } from '../data/worldMap'
+import {
+  PREBAKED_CONTINENT_TRANSFORMS,
+  PREBAKED_MAP_PATHS,
+  PREBAKED_MICRO_DOTS,
+  type MapTransform,
+} from '../data/worldMapPrebaked'
 import type { ContinentId, CountryInfo, TripMeta } from '../types/travel'
 
 interface WorldMapCardProps {
@@ -14,26 +17,11 @@ interface WorldMapCardProps {
   onSelectVisitedCountry: (country: CountryInfo) => void
 }
 
-interface MapTransform {
-  k: number
-  tx: number
-  ty: number
-}
-
 const SVG_WIDTH = 900
 const SVG_HEIGHT = 440
 const IDENTITY_TRANSFORM: MapTransform = { k: 1, tx: 0, ty: 0 }
 const MIN_SCALE = 1
 const MAX_SCALE = 6
-
-const CONTINENT_BBOXES: Record<ContinentId, [[number, number], [number, number]]> = {
-  europe: [[-25, 71], [42, 34]],
-  asia: [[25, 58], [150, -10]],
-  africa: [[-20, 38], [54, -36]],
-  north_america: [[-168, 72], [-52, 7]],
-  south_america: [[-84, 14], [-32, -57]],
-  oceania: [[110, 0], [180, -48]],
-}
 
 function clampTransform(next: MapTransform): MapTransform {
   const k = Math.min(MAX_SCALE, Math.max(MIN_SCALE, next.k))
@@ -47,82 +35,19 @@ function clampTransform(next: MapTransform): MapTransform {
   }
 }
 
-const { STATIC_MAP_PATHS, STATIC_MICRO_DOTS, CONTINENT_TRANSFORMS } = (() => {
-  const fc = {
-    type: 'FeatureCollection' as const,
-    features: WORLD_FEATURES.map((entry) => entry.feature),
-  }
-  const proj = geoNaturalEarth1().fitExtent(
-    [
-      [10, 12],
-      [SVG_WIDTH - 10, SVG_HEIGHT - 12],
-    ],
-    fc as unknown as GeoPermissibleObjects
-  )
-  const gen = geoPath(proj)
+const STATIC_MAP_PATHS = PREBAKED_MAP_PATHS.map((entry) => ({
+  key: entry.key,
+  d: entry.d,
+  country: entry.code ? COUNTRY_BY_CODE[entry.code] ?? null : null,
+}))
 
-  const computedPaths = WORLD_FEATURES.map((entry) => ({
-    key: entry.key,
-    d: gen(entry.feature as unknown as GeoPermissibleObjects) ?? '',
-    country: entry.country,
-  }))
+const STATIC_MICRO_DOTS = PREBAKED_MICRO_DOTS.map((entry) => ({
+  country: COUNTRY_BY_CODE[entry.code],
+  cx: entry.cx,
+  cy: entry.cy,
+})).filter((item): item is { country: CountryInfo; cx: number; cy: number } => Boolean(item.country))
 
-  const dots = MICROSTATE_COUNTRIES.map((country) => {
-    const point = proj(country.coords)
-    return point
-      ? {
-          country,
-          cx: point[0],
-          cy: point[1],
-        }
-      : null
-  }).filter((item): item is { country: CountryInfo; cx: number; cy: number } => item !== null)
-
-  const continentTransforms = {} as Record<ContinentId, MapTransform>
-  for (const [id, [[lonMin, latMax], [lonMax, latMin]]] of Object.entries(
-    CONTINENT_BBOXES
-  ) as Array<[ContinentId, [[number, number], [number, number]]]>) {
-    const samples: Array<[number, number]> = [
-      [lonMin, latMax],
-      [lonMax, latMax],
-      [lonMin, latMin],
-      [lonMax, latMin],
-      [(lonMin + lonMax) / 2, latMax],
-      [(lonMin + lonMax) / 2, latMin],
-      [lonMin, (latMax + latMin) / 2],
-      [lonMax, (latMax + latMin) / 2],
-    ]
-    let minX = Infinity
-    let maxX = -Infinity
-    let minY = Infinity
-    let maxY = -Infinity
-    for (const pt of samples) {
-      const p = proj(pt)
-      if (!p) continue
-      if (p[0] < minX) minX = p[0]
-      if (p[0] > maxX) maxX = p[0]
-      if (p[1] < minY) minY = p[1]
-      if (p[1] > maxY) maxY = p[1]
-    }
-    const bw = Math.max(40, maxX - minX)
-    const bh = Math.max(40, maxY - minY)
-    const cx = (minX + maxX) / 2
-    const cy = (minY + maxY) / 2
-    const rawK = Math.min(SVG_WIDTH / (bw * 1.12), SVG_HEIGHT / (bh * 1.12))
-    const k = Math.min(5.2, Math.max(1, rawK))
-    continentTransforms[id] = clampTransform({
-      k,
-      tx: SVG_WIDTH / 2 - cx * k,
-      ty: SVG_HEIGHT / 2 - cy * k,
-    })
-  }
-
-  return {
-    STATIC_MAP_PATHS: computedPaths,
-    STATIC_MICRO_DOTS: dots,
-    CONTINENT_TRANSFORMS: continentTransforms,
-  }
-})()
+const CONTINENT_TRANSFORMS = PREBAKED_CONTINENT_TRANSFORMS
 
 interface WorldMapSvgProps {
   visitedCodeSet: Set<string>

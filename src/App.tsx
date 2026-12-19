@@ -12,7 +12,7 @@ import { BackToTopButton } from './components/BackToTopButton'
 import { BrandMark } from './components/BrandMark'
 import { FootprintOverview } from './components/FootprintOverview'
 import { Navbar, type NavRoute } from './components/Navbar'
-import { PhotoLightbox, type LightboxInput } from './components/PhotoLightbox'
+import type { LightboxInput } from './components/PhotoLightbox'
 import { SITE_CONFIG } from './content/site'
 import {
   TRIP_METAS,
@@ -31,6 +31,11 @@ const TripDetailView = lazy(() =>
 const MomentsGalleryView = lazy(() =>
   import('./components/MomentsGalleryView').then((m) => ({
     default: m.MomentsGalleryView,
+  }))
+)
+const PhotoLightbox = lazy(() =>
+  import('./components/PhotoLightbox').then((m) => ({
+    default: m.PhotoLightbox,
   }))
 )
 
@@ -248,11 +253,15 @@ export function App() {
         <BrandMark /> · {TAGLINE}
       </footer>
 
-      <PhotoLightbox
-        input={lightboxInput}
-        onClose={handleCloseLightbox}
-        onOpenTrip={handleOpenTrip}
-      />
+      {lightboxInput && (
+        <Suspense fallback={null}>
+          <PhotoLightbox
+            input={lightboxInput}
+            onClose={handleCloseLightbox}
+            onOpenTrip={handleOpenTrip}
+          />
+        </Suspense>
+      )}
 
       <BackToTopButton hidden={Boolean(lightboxInput)} />
     </div>
