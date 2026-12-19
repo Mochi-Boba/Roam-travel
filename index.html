@@ -28,18 +28,9 @@
       fetchpriority="high"
     />
     <link rel="dns-prefetch" href="https://server.arcgisonline.com" />
-    <script>
-      try {
-        if (localStorage.getItem('roam-theme') === 'dark') {
-          document.documentElement.classList.add('dark');
-          var m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.content = '#161412';
-        }
-      } catch (e) {}
-    </script>
     <title>汤圆🍡&粽🍙 · 世界足迹与旅行手账</title>
   </head>
-  <body class="bg-[var(--bg-page)] text-[var(--ink-1)] antialiased selection:bg-[var(--accent)]/20 selection:text-[var(--ink-1)]">
+  <body class="bg-[#F6F3EC] text-[#1E1B18] antialiased selection:bg-[#C65B3B]/20 selection:text-[#1E1B18]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

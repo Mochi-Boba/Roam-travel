@@ -42,7 +42,6 @@ function useIsDesktop(): boolean {
 interface TripDetailViewProps {
   trip: TravelTrip | null
   initialDay?: number
-  isDark?: boolean
   onBack: () => void
   onOpenTrip: (tripId: string, dayNumber?: number) => void
   onOpenLightbox: (input: LightboxInput) => void
@@ -51,7 +50,6 @@ interface TripDetailViewProps {
 export function TripDetailView({
   trip,
   initialDay,
-  isDark = false,
   onBack,
   onOpenTrip,
   onOpenLightbox,
@@ -300,13 +298,13 @@ export function TripDetailView({
   }, [outlineOpen])
 
   if (!trip) {
-    return (
+  return (
       <div className="mx-auto max-w-[1360px] px-5 py-20 text-center sm:px-8">
-        <p className="text-sm text-[var(--ink-3)]">没有找到这趟旅程的记录。</p>
+        <p className="text-sm text-[#6E665C]">没有找到这趟旅程的记录。</p>
         <button
           type="button"
           onClick={onBack}
-          className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[var(--inv-bg)] px-4 py-2 text-xs font-medium text-[var(--inv-fg)]"
+          className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#1E1B18] px-4 py-2 text-xs font-medium text-[#F6F3EC]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           返回足迹
@@ -339,7 +337,7 @@ export function TripDetailView({
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-3)] transition hover:text-[var(--ink-1)]"
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6E665C] transition hover:text-[#1E1B18]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         <span>返回足迹</span>
@@ -348,7 +346,7 @@ export function TripDetailView({
       {/* Compact Editorial Hero Banner */}
       <div
         ref={heroRef}
-        className="relative mt-3.5 h-60 overflow-hidden rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-media)] sm:h-[340px] lg:h-[405px]"
+        className="relative mt-3.5 h-60 overflow-hidden rounded-3xl border border-[#E5DFD3] bg-[#EAE3D7] sm:h-[340px] lg:h-[405px]"
       >
         <SmartImage
           src={trip.heroCover || trip.cover}
@@ -386,7 +384,7 @@ export function TripDetailView({
       {/* Single Unified Sticky Day Switcher Bar + Itinerary Outline Popover */}
       <div
         ref={outlineRef}
-        className="sticky top-16 z-20 -mx-5 mt-5 border-b border-[var(--border-hairline)] bg-[var(--bg-page-translucent)] px-5 py-3 backdrop-blur-md sm:-mx-8 sm:px-8"
+        className="sticky top-16 z-20 -mx-5 mt-5 border-b border-[#E5DFD3] bg-[#F6F3EC]/92 px-5 py-3 backdrop-blur-md sm:-mx-8 sm:px-8"
       >
         <div className="flex items-center justify-between gap-2.5 sm:gap-3">
           <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto pb-0.5">
@@ -396,8 +394,8 @@ export function TripDetailView({
                 onClick={handleOverviewMode}
                 className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
                   selectedDay === null
-                    ? 'bg-[var(--inv-bg)] text-[var(--inv-fg)]'
-                    : 'border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--ink-3)] hover:text-[var(--ink-1)]'
+                    ? 'bg-[#1E1B18] text-[#F6F3EC]'
+                    : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
                 }`}
               >
                 全景
@@ -406,7 +404,7 @@ export function TripDetailView({
 
             {trip.days.map((d) => {
               const isSelected = selectedDay === d.day
-              return (
+  return (
                 <button
                   key={d.day}
                   ref={(el) => {
@@ -417,8 +415,8 @@ export function TripDetailView({
                   onClick={() => handleJumpToDay(d.day)}
                   className={`tabular-nums shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition ${
                     isSelected
-                      ? 'bg-[var(--accent)] text-white shadow-sm'
-                      : 'border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--ink-3)] hover:border-[var(--accent)]/40 hover:text-[var(--ink-1)]'
+                      ? 'bg-[#C65B3B] text-white shadow-sm'
+                      : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:border-[#C65B3B]/40 hover:text-[#1E1B18]'
                   }`}
                 >
                   Day {String(d.day).padStart(2, '0')}
@@ -435,8 +433,8 @@ export function TripDetailView({
             title="行程目录"
             className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition ${
               outlineOpen
-                ? 'border-[var(--accent)] bg-[var(--accent)] text-white'
-                : 'border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--ink-2)] hover:border-[var(--accent)]/50 hover:text-[var(--accent)]'
+                ? 'border-[#C65B3B] bg-[#C65B3B] text-white'
+                : 'border-[#E5DFD3] bg-[#FBF9F4] text-[#3A3530] hover:border-[#C65B3B]/50 hover:text-[#C65B3B]'
             }`}
           >
             <List className="h-4 w-4" />
@@ -446,10 +444,10 @@ export function TripDetailView({
             <button
               type="button"
               onClick={handleOpenMobileMap}
-              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--ink-1)] shadow-sm transition hover:border-[var(--accent)]/45 hover:text-[var(--accent)] lg:hidden"
+              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#E5DFD3] bg-[#FBF9F4] px-3 py-1.5 text-xs font-medium text-[#1E1B18] shadow-sm transition hover:border-[#C65B3B]/45 hover:text-[#C65B3B] lg:hidden"
               aria-label="打开路线地图"
             >
-              <MapIcon className="h-3.5 w-3.5 text-[var(--accent)]" />
+              <MapIcon className="h-3.5 w-3.5 text-[#C65B3B]" />
               <span>地图</span>
             </button>
           )}
@@ -459,7 +457,7 @@ export function TripDetailView({
               type="button"
               disabled={prevDay === null}
               onClick={() => prevDay !== null && handleJumpToDay(prevDay)}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--ink-2)] transition hover:border-[var(--accent)]/50 hover:text-[var(--accent)] disabled:opacity-35 disabled:hover:border-[var(--border-hairline)] disabled:hover:text-[var(--ink-2)]"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5DFD3] bg-[#FBF9F4] text-[#3A3530] transition hover:border-[#C65B3B]/50 hover:text-[#C65B3B] disabled:opacity-35 disabled:hover:border-[#E5DFD3] disabled:hover:text-[#3A3530]"
               title="上一天"
               aria-label="上一天"
             >
@@ -469,7 +467,7 @@ export function TripDetailView({
               type="button"
               disabled={nextDay === null}
               onClick={() => nextDay !== null && handleJumpToDay(nextDay)}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--ink-2)] transition hover:border-[var(--accent)]/50 hover:text-[var(--accent)] disabled:opacity-35 disabled:hover:border-[var(--border-hairline)] disabled:hover:text-[var(--ink-2)]"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5DFD3] bg-[#FBF9F4] text-[#3A3530] transition hover:border-[#C65B3B]/50 hover:text-[#C65B3B] disabled:opacity-35 disabled:hover:border-[#E5DFD3] disabled:hover:text-[#3A3530]"
               title="下一天"
               aria-label="下一天"
             >
@@ -482,7 +480,7 @@ export function TripDetailView({
           <div
             role="menu"
             aria-label="行程目录"
-            className="absolute left-5 right-5 top-full z-30 mt-2 max-h-[65vh] overflow-y-auto rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-2 shadow-xl sm:left-auto sm:right-8 sm:w-[400px]"
+            className="absolute left-5 right-5 top-full z-30 mt-2 max-h-[65vh] overflow-y-auto rounded-2xl border border-[#E5DFD3] bg-[#FBF9F4] p-2 shadow-xl sm:left-auto sm:right-8 sm:w-[400px]"
           >
             {trip.mapData && (
               <button
@@ -494,8 +492,8 @@ export function TripDetailView({
                 }}
                 className={`mb-1 flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-medium transition ${
                   selectedDay === null
-                    ? 'bg-[var(--inv-bg)] text-[var(--inv-fg)]'
-                    : 'text-[var(--ink-2)] hover:bg-[var(--bg-subtle)]'
+                    ? 'bg-[#1E1B18] text-[#F6F3EC]'
+                    : 'text-[#3A3530] hover:bg-[#EFEAE0]'
                 }`}
               >
                 <span className="inline-flex items-center gap-1.5">
@@ -521,8 +519,8 @@ export function TripDetailView({
                     }}
                     className={`flex w-full items-start justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition ${
                       isSelected
-                        ? 'bg-[var(--accent)]/12 ring-1 ring-[var(--accent)]/25'
-                        : 'hover:bg-[var(--bg-subtle)]'
+                        ? 'bg-[#C65B3B]/12 ring-1 ring-[#C65B3B]/25'
+                        : 'hover:bg-[#EFEAE0]'
                     }`}
                   >
                     <div className="min-w-0 flex-1">
@@ -530,30 +528,30 @@ export function TripDetailView({
                         <span
                           className={`tabular-nums shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                             isSelected
-                              ? 'bg-[var(--accent)] text-white'
-                              : 'bg-[var(--bg-subtle)] text-[var(--ink-3)]'
+                              ? 'bg-[#C65B3B] text-white'
+                              : 'bg-[#EFEAE0] text-[#6E665C]'
                           }`}
                         >
                           Day {String(d.day).padStart(2, '0')}
                         </span>
-                        <span className="tabular-nums text-[11px] text-[var(--ink-4)]">
+                        <span className="tabular-nums text-[11px] text-[#8E8579]">
                           {d.date}
                         </span>
                       </div>
                       <div
                         className={`mt-1 truncate text-xs font-semibold ${
-                          isSelected ? 'text-[var(--accent-ink)]' : 'text-[var(--ink-1)]'
+                          isSelected ? 'text-[#9A4026]' : 'text-[#1E1B18]'
                         }`}
                       >
                         {d.title}
                       </div>
                       {stopsHint && (
-                        <div className="mt-0.5 truncate text-[11px] text-[var(--ink-4)]">
+                        <div className="mt-0.5 truncate text-[11px] text-[#8E8579]">
                           {stopsHint}
                         </div>
                       )}
                     </div>
-                    <span className="tabular-nums mt-0.5 shrink-0 text-[11px] text-[var(--ink-4)]">
+                    <span className="tabular-nums mt-0.5 shrink-0 text-[11px] text-[#8E8579]">
                       {d.photos.length} 图
                     </span>
                   </button>
@@ -575,7 +573,6 @@ export function TripDetailView({
                 photoBySightId={sightPhotoIndex?.photoBySightId}
                 hoveredSightId={hoveredSightId}
                 focusedSightRequest={focusedSightRequest}
-                isDark={isDark}
                 onResetOverview={handleOverviewMode}
                 onMapPickDay={handleJumpToDay}
                 onOpenSightPhoto={handleOpenSightPhoto}
@@ -604,7 +601,7 @@ export function TripDetailView({
                 }}
                 className={`card-editorial scroll-mt-36 rounded-2xl p-6 transition duration-300 sm:p-8 ${
                   isActiveDay
-                    ? 'border-[var(--accent)]/45 ring-1 ring-[var(--accent)]/15'
+                    ? 'border-[#C65B3B]/45 ring-1 ring-[#C65B3B]/15'
                     : ''
                 }`}
               >
@@ -619,29 +616,29 @@ export function TripDetailView({
                     <span
                       className={`tabular-nums rounded-full px-3 py-0.5 font-semibold transition ${
                         isActiveDay
-                          ? 'bg-[var(--accent)] text-white'
-                          : 'bg-[var(--bg-subtle)] text-[var(--ink-3)]'
+                          ? 'bg-[#C65B3B] text-white'
+                          : 'bg-[#EFEAE0] text-[#6E665C]'
                       }`}
                     >
                       Day {String(day.day).padStart(2, '0')}
                     </span>
-                    <span className="tabular-nums text-[var(--ink-4)]">{day.date}</span>
+                    <span className="tabular-nums text-[#8E8579]">{day.date}</span>
                   </div>
 
-                  <h2 className="mt-3 font-serif-editorial text-2xl font-bold text-[var(--ink-1)] sm:text-[26px]">
+                  <h2 className="mt-3 font-serif-editorial text-2xl font-bold text-[#1E1B18] sm:text-[26px]">
                     {day.title}
                   </h2>
 
                   {(day.transport || day.hotel) && (
-                    <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--ink-3)]">
+                    <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6E665C]">
                       {day.transport && (
                         <span className="inline-flex items-center gap-1.5">
                           {day.transport.includes('飞机') || day.transport.includes('乘机') ? (
-                            <Plane className="h-3.5 w-3.5 text-[var(--rail-icon)]" />
+                            <Plane className="h-3.5 w-3.5 text-[#2B5B7D]" />
                           ) : /(火车|高铁|地铁|港铁|电车|轻轨|新干线|JR|富士急行)/.test(day.transport) ? (
-                            <TrainFront className="h-3.5 w-3.5 text-[var(--rail-icon)]" />
+                            <TrainFront className="h-3.5 w-3.5 text-[#2B5B7D]" />
                           ) : (
-                            <Bus className="h-3.5 w-3.5 text-[var(--accent)]" />
+                            <Bus className="h-3.5 w-3.5 text-[#C65B3B]" />
                           )}
                           <span>{day.transport}</span>
                         </span>
@@ -652,7 +649,7 @@ export function TripDetailView({
                 </div>
 
                 {/* Reflection Note */}
-                <p className="mt-4 whitespace-pre-line text-sm leading-7 text-[var(--ink-2)] sm:text-[15px] sm:leading-8">
+                <p className="mt-4 whitespace-pre-line text-sm leading-7 text-[#3A3530] sm:text-[15px] sm:leading-8">
                   {day.note}
                 </p>
 
@@ -678,7 +675,7 @@ export function TripDetailView({
       {(prevTrip || nextTrip) && (
         <nav
           aria-label="切换旅程"
-          className="mt-12 grid grid-cols-1 gap-4 border-t border-[var(--border-hairline)] pt-8 sm:grid-cols-2"
+          className="mt-12 grid grid-cols-1 gap-4 border-t border-[#E5DFD3] pt-8 sm:grid-cols-2"
         >
           {nextTrip ? (
             <button
@@ -692,14 +689,14 @@ export function TripDetailView({
                 preloadHeroImage(nextTrip.heroCover, nextTrip.cover)
               }}
               onClick={() => onOpenTrip(nextTrip.id)}
-              className="card-editorial group flex items-center gap-3 rounded-2xl p-5 text-left transition hover:-translate-y-0.5 hover:border-[var(--accent)]/45"
+              className="card-editorial group flex items-center gap-3 rounded-2xl p-5 text-left transition hover:-translate-y-0.5 hover:border-[#C65B3B]/45"
             >
-              <ChevronLeft className="h-5 w-5 shrink-0 text-[var(--ink-4)] transition group-hover:-translate-x-0.5 group-hover:text-[var(--accent)]" />
+              <ChevronLeft className="h-5 w-5 shrink-0 text-[#8E8579] transition group-hover:-translate-x-0.5 group-hover:text-[#C65B3B]" />
               <div className="min-w-0">
-                <div className="text-[11px] font-medium text-[var(--ink-4)]">
+                <div className="text-[11px] font-medium text-[#8E8579]">
                   上一趟 · {nextTrip.seasonLabel}
                 </div>
-                <div className="mt-1 truncate font-serif-editorial text-base font-bold text-[var(--ink-1)] transition group-hover:text-[var(--accent)]">
+                <div className="mt-1 truncate font-serif-editorial text-base font-bold text-[#1E1B18] transition group-hover:text-[#C65B3B]">
                   {nextTrip.title}
                 </div>
               </div>
@@ -720,17 +717,17 @@ export function TripDetailView({
                 preloadHeroImage(prevTrip.heroCover, prevTrip.cover)
               }}
               onClick={() => onOpenTrip(prevTrip.id)}
-              className="card-editorial group flex items-center justify-end gap-3 rounded-2xl p-5 text-right transition hover:-translate-y-0.5 hover:border-[var(--accent)]/45"
+              className="card-editorial group flex items-center justify-end gap-3 rounded-2xl p-5 text-right transition hover:-translate-y-0.5 hover:border-[#C65B3B]/45"
             >
               <div className="min-w-0">
-                <div className="text-[11px] font-medium text-[var(--ink-4)]">
+                <div className="text-[11px] font-medium text-[#8E8579]">
                   下一趟 · {prevTrip.seasonLabel}
                 </div>
-                <div className="mt-1 truncate font-serif-editorial text-base font-bold text-[var(--ink-1)] transition group-hover:text-[var(--accent)]">
+                <div className="mt-1 truncate font-serif-editorial text-base font-bold text-[#1E1B18] transition group-hover:text-[#C65B3B]">
                   {prevTrip.title}
                 </div>
               </div>
-              <ChevronRight className="h-5 w-5 shrink-0 text-[var(--ink-4)] transition group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
+              <ChevronRight className="h-5 w-5 shrink-0 text-[#8E8579] transition group-hover:translate-x-0.5 group-hover:text-[#C65B3B]" />
             </button>
           )}
         </nav>
@@ -740,15 +737,15 @@ export function TripDetailView({
       {trip.mapData && !isDesktop && mobileMapEverOpened && (
         <div
           aria-hidden={!mobileMapOpen}
-          className={`fixed inset-0 z-40 flex flex-col bg-[var(--bg-page)] transition-opacity duration-200 lg:hidden ${
+          className={`fixed inset-0 z-40 flex flex-col bg-[#F6F3EC] transition-opacity duration-200 lg:hidden ${
             mobileMapOpen
               ? 'pointer-events-auto opacity-100'
               : 'pointer-events-none invisible opacity-0'
           }`}
         >
-          <div className="flex items-center justify-between border-b border-[var(--border-hairline)] bg-[var(--bg-card)] px-4 py-3">
-            <div className="flex items-center gap-2 text-sm font-semibold text-[var(--ink-1)]">
-              <MapIcon className="h-4 w-4 text-[var(--accent)]" />
+          <div className="flex items-center justify-between border-b border-[#E5DFD3] bg-[#FBF9F4] px-4 py-3">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#1E1B18]">
+              <MapIcon className="h-4 w-4 text-[#C65B3B]" />
               <span>
                 路线地图 ·{' '}
                 {selectedDay !== null
@@ -759,7 +756,7 @@ export function TripDetailView({
             <button
               type="button"
               onClick={() => setMobileMapOpen(false)}
-              className="inline-flex items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-page)] px-3 py-1 text-xs font-medium text-[var(--ink-2)]"
+              className="inline-flex items-center gap-1 rounded-full border border-[#E5DFD3] bg-[#F6F3EC] px-3 py-1 text-xs font-medium text-[#3A3530]"
             >
               <X className="h-3.5 w-3.5" />
               <span>关闭</span>
@@ -773,7 +770,6 @@ export function TripDetailView({
               hoveredSightId={hoveredSightId}
               focusedSightRequest={focusedSightRequest}
               isVisible={mobileMapOpen}
-              isDark={isDark}
               onResetOverview={handleOverviewMode}
               onMapPickDay={handleMobileMapPickDay}
               onOpenSightPhoto={handleMobileOpenSightPhoto}

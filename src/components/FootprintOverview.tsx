@@ -81,23 +81,23 @@ export function FootprintOverview({
         {/* Left Stats Card */}
         <div className="card-editorial flex flex-col justify-between rounded-2xl p-6 sm:p-7 lg:col-span-5">
           <div>
-            <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--ink-3)]">
+            <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#6E665C]">
               World Footprint
             </div>
 
-            <div className="mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-[var(--ink-1)]">
+            <div className="mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-[#1E1B18]">
               <span className="tabular-nums font-serif-editorial text-4xl font-bold tracking-tight">
                 {stats.visitedSovereignCount}
               </span>
-              <span className="tabular-nums text-base text-[var(--ink-3)]">
+              <span className="tabular-nums text-base text-[#6E665C]">
                 / {stats.sovereignTotal} 个国家
               </span>
-              <span className="text-[var(--border-strong)]">·</span>
-              <span className="tabular-nums text-sm font-medium text-[var(--ink-2)]">
+              <span className="text-[#C8BFB0]">·</span>
+              <span className="tabular-nums text-sm font-medium text-[#3A3530]">
                 {stats.totalTripsCount} 趟旅程
               </span>
-              <span className="text-[var(--border-strong)]">·</span>
-              <span className="tabular-nums text-sm font-medium text-[var(--ink-2)]">
+              <span className="text-[#C8BFB0]">·</span>
+              <span className="tabular-nums text-sm font-medium text-[#3A3530]">
                 {stats.totalDaysCount} 天
               </span>
             </div>
@@ -117,26 +117,26 @@ export function FootprintOverview({
                   aria-pressed={isFocused}
                   className={`block w-full rounded-xl px-2.5 py-1.5 text-left transition ${
                     isFocused
-                      ? 'bg-[var(--accent)]/12 ring-1 ring-[var(--accent)]/30'
-                      : 'hover:bg-[var(--bg-subtle)]/80'
+                      ? 'bg-[#C65B3B]/10 ring-1 ring-[#C65B3B]/25'
+                      : 'hover:bg-[#EFEAE0]/70'
                   }`}
                 >
                   <div className="flex items-center justify-between text-xs">
                     <span
                       className={`font-medium ${
-                        isFocused ? 'text-[var(--accent-ink)]' : 'text-[var(--ink-2)]'
+                        isFocused ? 'text-[#9A4026]' : 'text-[#3A3530]'
                       }`}
                     >
                       {bar.nameZh}{' '}
-                      <span className="font-normal text-[var(--ink-4)]">{bar.nameEn}</span>
+                      <span className="font-normal text-[#8E8579]">{bar.nameEn}</span>
                     </span>
-                    <span className="tabular-nums text-[var(--ink-3)]">
+                    <span className="tabular-nums text-[#6E665C]">
                       {bar.visited} / {bar.total}
                     </span>
                   </div>
-                  <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-media)]">
+                  <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#EAE3D7]">
                     <div
-                      className="h-full rounded-full bg-[var(--accent)] transition-all duration-500"
+                      className="h-full rounded-full bg-[#C65B3B] transition-all duration-500"
                       style={{
                         width: `${bar.visited > 0 ? Math.max(4, bar.percent) : 0}%`,
                       }}
@@ -162,12 +162,12 @@ export function FootprintOverview({
 
       {/* Unified Trips Grid */}
       <section id="trips-section" className="mt-8">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-hairline)] pb-4">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5DFD3] pb-4">
           <div>
-            <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--ink-3)]">
+            <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#6E665C]">
               Travel Archive
             </div>
-            <h2 className="mt-1 font-serif-editorial text-2xl font-bold text-[var(--ink-1)]">
+            <h2 className="mt-1 font-serif-editorial text-2xl font-bold text-[#1E1B18]">
               历年旅程
             </h2>
           </div>
@@ -177,7 +177,7 @@ export function FootprintOverview({
               <button
                 type="button"
                 onClick={onClearCountryFilter}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-3.5 py-1 text-xs font-medium text-white transition hover:bg-[var(--accent-hover)]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#C65B3B] px-3.5 py-1 text-xs font-medium text-white transition hover:bg-[#B04C2E]"
               >
                 <span>目的地：{activeCountryName}</span>
                 <X className="h-3.5 w-3.5" />
@@ -190,8 +190,8 @@ export function FootprintOverview({
                 onClick={() => setSelectedYear('ALL')}
                 className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
                   selectedYear === 'ALL'
-                    ? 'bg-[var(--inv-bg)] text-[var(--inv-fg)]'
-                    : 'border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--ink-3)] hover:text-[var(--ink-1)]'
+                    ? 'bg-[#1E1B18] text-[#F6F3EC]'
+                    : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
                 }`}
               >
                 全部年份
@@ -203,8 +203,8 @@ export function FootprintOverview({
                   onClick={() => setSelectedYear(year)}
                   className={`tabular-nums rounded-full px-3.5 py-1 text-xs font-medium transition ${
                     selectedYear === year
-                      ? 'bg-[var(--inv-bg)] text-[var(--inv-fg)]'
-                      : 'border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--ink-3)] hover:text-[var(--ink-1)]'
+                      ? 'bg-[#1E1B18] text-[#F6F3EC]'
+                      : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
                   }`}
                 >
                   {year}
@@ -212,7 +212,7 @@ export function FootprintOverview({
               ))}
             </div>
 
-            <span className="hidden text-[var(--border-strong)] sm:inline">|</span>
+            <span className="hidden text-[#D6CFC2] sm:inline">|</span>
 
             <div className="flex flex-wrap items-center gap-1.5">
               <button
@@ -220,8 +220,8 @@ export function FootprintOverview({
                 onClick={() => setSelectedContinent('ALL')}
                 className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
                   selectedContinent === 'ALL'
-                    ? 'bg-[var(--accent)] text-white'
-                    : 'border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--ink-3)] hover:text-[var(--ink-1)]'
+                    ? 'bg-[#C65B3B] text-white'
+                    : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
                 }`}
               >
                 全部大洲
@@ -233,8 +233,8 @@ export function FootprintOverview({
                   onClick={() => setSelectedContinent(c.id)}
                   className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
                     selectedContinent === c.id
-                      ? 'bg-[var(--accent)] text-white'
-                      : 'border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--ink-3)] hover:text-[var(--ink-1)]'
+                      ? 'bg-[#C65B3B] text-white'
+                      : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
                   }`}
                 >
                   {c.nameZh}
@@ -245,7 +245,7 @@ export function FootprintOverview({
         </div>
 
         {filteredTrips.length === 0 ? (
-          <div className="mt-6 rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-card)]/60 px-6 py-12 text-center text-sm text-[var(--ink-3)]">
+          <div className="mt-6 rounded-2xl border border-dashed border-[#D8D0C2] bg-[#FBF9F4]/60 px-6 py-12 text-center text-sm text-[#6E665C]">
             当前筛选条件下暂无对应的旅程记录。
           </div>
         ) : (
@@ -262,9 +262,9 @@ export function FootprintOverview({
                   onMouseEnter={() => prefetchTrip(trip)}
                   onFocus={() => prefetchTrip(trip)}
                   onClick={() => onOpenTrip(trip.id)}
-                  className="card-editorial group flex flex-col overflow-hidden rounded-2xl text-left transition duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)]/45"
+                  className="card-editorial group flex flex-col overflow-hidden rounded-2xl text-left transition duration-300 hover:-translate-y-0.5 hover:border-[#C65B3B]/45"
                 >
-                  <div className="relative h-52 w-full overflow-hidden bg-[var(--bg-media)]">
+                  <div className="relative h-52 w-full overflow-hidden bg-[#EAE3D7]">
                     <SmartImage
                       src={trip.cardCover ?? getThumbSrc(trip.cover)}
                       fallbackSrc={getThumbSrc(trip.cover)}
@@ -283,13 +283,13 @@ export function FootprintOverview({
                   </div>
 
                   <div className="p-5">
-                    <div className="flex items-center gap-1.5 tabular-nums text-[11px] text-[var(--ink-4)]">
+                    <div className="flex items-center gap-1.5 tabular-nums text-[11px] text-[#8E8579]">
                       <Calendar className="h-3 w-3" />
                       <span>
                         {trip.startDate} — {trip.endDate}
                       </span>
                     </div>
-                    <h3 className="mt-1.5 font-serif-editorial text-xl font-bold text-[var(--ink-1)] transition group-hover:text-[var(--accent)]">
+                    <h3 className="mt-1.5 font-serif-editorial text-xl font-bold text-[#1E1B18] transition group-hover:text-[#C65B3B]">
                       {trip.title}
                     </h3>
                   </div>

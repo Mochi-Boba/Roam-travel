@@ -224,7 +224,7 @@ const HOTEL_BRAND_SPECS: Record<Exclude<HotelBrand, 'default'>, BrandSpec> = {
 
 function HotelBrandIcon({ brand }: { brand: HotelBrand }) {
   if (brand === 'default') {
-    return <BedDouble className="h-3.5 w-3.5 shrink-0 text-[var(--ink-1)]" />
+    return <BedDouble className="h-3.5 w-3.5 shrink-0 text-[#1E1B18]" />
   }
 
   const spec = HOTEL_BRAND_SPECS[brand]
@@ -337,7 +337,7 @@ export function getHotelMapBadgeHtml(name: string): string {
 export function HotelBadge({ name }: { name: string }) {
   const brand = detectHotelBrand(name)
   return (
-    <span className="inline-flex items-center gap-1.5 font-medium text-[var(--ink-2)]">
+    <span className="inline-flex items-center gap-1.5 font-medium text-[#2C2722]">
       <HotelBrandIcon brand={brand} />
       <span>{name}</span>
     </span>

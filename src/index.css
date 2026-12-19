@@ -1,63 +1,9 @@
 @import "tailwindcss";
 
-:root {
-  --bg-page: #F6F3EC;
-  --bg-page-translucent: rgba(246, 243, 236, 0.92);
-  --bg-card: #FBF9F4;
-  --bg-card-translucent: rgba(251, 249, 244, 0.94);
-  --bg-subtle: #EFEAE0;
-  --bg-media: #EAE3D7;
-  --border-hairline: #E5DFD3;
-  --border-strong: #D8D0C2;
-  --ink-1: #1E1B18;
-  --ink-2: #3A3530;
-  --ink-3: #6E665C;
-  --ink-4: #8E8579;
-  --inv-bg: #1E1B18;
-  --inv-fg: #F6F3EC;
-  --accent: #C65B3B;
-  --accent-hover: #B04C2E;
-  --accent-ink: #9A4026;
-  --rail-icon: #2B5B7D;
-  --map-land: #E4DDD1;
-  --map-land-hover: #D6CFC2;
-  --map-dot-unvisited: #CFC8BA;
-  --shadow-card: 0 2px 14px -4px rgba(30, 27, 24, 0.05);
-  --scrollbar-thumb: #D8D0C2;
-  --scrollbar-thumb-hover: #BFB5A4;
-}
-
-html.dark {
-  --bg-page: #161412;
-  --bg-page-translucent: rgba(22, 20, 18, 0.90);
-  --bg-card: #1F1C19;
-  --bg-card-translucent: rgba(31, 28, 25, 0.94);
-  --bg-subtle: #2A2622;
-  --bg-media: #27231F;
-  --border-hairline: #332E28;
-  --border-strong: #463F37;
-  --ink-1: #EFE9DF;
-  --ink-2: #D5CEC3;
-  --ink-3: #A1988C;
-  --ink-4: #887F74;
-  --inv-bg: #EFE9DF;
-  --inv-fg: #161412;
-  --accent: #DF7452;
-  --accent-hover: #C9603E;
-  --accent-ink: #EB8A69;
-  --rail-icon: #6CA5CC;
-  --map-land: #2D2925;
-  --map-land-hover: #3B352F;
-  --map-dot-unvisited: #5A534B;
-  --shadow-card: 0 4px 18px -4px rgba(0, 0, 0, 0.45);
-  --scrollbar-thumb: #403A33;
-  --scrollbar-thumb-hover: #564E45;
-}
-
 @layer base {
   html {
-    background-color: var(--bg-page);
-    color: var(--ink-1);
+    background-color: #F6F3EC;
+    color: #1E1B18;
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
     scroll-behavior: smooth;
   }
@@ -65,8 +11,7 @@ html.dark {
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: var(--bg-page);
-    color: var(--ink-1);
+    background-color: #F6F3EC;
   }
 }
 
@@ -75,37 +20,33 @@ html.dark {
 }
 
 .card-editorial {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-hairline);
-  box-shadow: var(--shadow-card);
+  background-color: #FBF9F4;
+  border: 1px solid #E5DFD3;
+  box-shadow: 0 2px 14px -4px rgba(30, 27, 24, 0.05);
 }
 
-/* Harmonize Leaflet basemap tiles with warm paper / warm charcoal palette */
+/* Harmonize Esri World Topo basemap with warm paper palette */
 .roam-leaflet-map .leaflet-tile-pane {
   filter: sepia(0.14) saturate(0.86) brightness(1.01);
 }
 
-html.dark .roam-leaflet-map .leaflet-tile-pane {
-  filter: sepia(0.18) saturate(0.88) brightness(0.95) contrast(1.05);
-}
-
 .roam-leaflet-map .leaflet-control-attribution {
-  background: var(--bg-card-translucent) !important;
-  color: var(--ink-3) !important;
+  background: rgba(251, 249, 244, 0.85) !important;
+  color: #6E665C !important;
   font-size: 10px !important;
   border-top-left-radius: 6px;
 }
 
 .roam-leaflet-map .leaflet-control-attribution a {
-  color: var(--ink-3) !important;
+  color: #6E665C !important;
 }
 
 .roam-leaflet-tooltip {
-  background-color: var(--bg-card) !important;
-  border: 1px solid var(--border-hairline) !important;
+  background-color: #FBF9F4 !important;
+  border: 1px solid #E5DFD3 !important;
   border-radius: 10px !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22) !important;
-  color: var(--ink-1) !important;
+  box-shadow: 0 6px 20px rgba(30, 27, 24, 0.12) !important;
+  color: #1E1B18 !important;
   padding: 6px 10px !important;
   font-size: 12px !important;
 }
@@ -116,28 +57,28 @@ html.dark .roam-leaflet-map .leaflet-tile-pane {
 
 /* World map hover states updated via classList to avoid 200+ path React re-renders */
 .world-map-country {
-  fill: var(--map-land);
+  fill: #E4DDD1;
 }
 
 .world-map-country.is-hovered {
-  fill: var(--map-land-hover);
+  fill: #D6CFC2;
 }
 
 .world-map-country-visited {
-  fill: var(--accent);
+  fill: #C65B3B;
 }
 
 .world-map-country-visited.is-hovered {
-  fill: var(--accent-hover);
+  fill: #B04C2E;
 }
 
 .world-map-dot {
-  fill: var(--accent);
+  fill: #C65B3B;
   transition: fill 150ms, r 150ms;
 }
 
 .world-map-dot.is-hovered {
-  fill: var(--accent-hover);
+  fill: #B04C2E;
 }
 
 .moment-card-cv {
@@ -187,14 +128,14 @@ html.dark .roam-leaflet-map .leaflet-tile-pane {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-page);
+  background: #F6F3EC;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--scrollbar-thumb);
+  background: #D8D0C2;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-thumb-hover);
+  background: #BFB5A4;
 }

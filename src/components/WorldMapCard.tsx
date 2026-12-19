@@ -112,7 +112,7 @@ const WorldMapSvg = memo(function WorldMapSvg({
               key={key}
               d={d}
               data-code={country?.code}
-              stroke="var(--bg-card)"
+              stroke="#FBF9F4"
               strokeWidth={0.85}
               vectorEffect="non-scaling-stroke"
               className={
@@ -137,7 +137,7 @@ const WorldMapSvg = memo(function WorldMapSvg({
               cx={cx}
               cy={cy}
               r={baseDotRadius}
-              stroke="var(--bg-card)"
+              stroke="#FBF9F4"
               strokeWidth={dotStroke}
               className={`world-map-dot ${hasTrips ? 'cursor-pointer' : 'cursor-default'}`}
             />
@@ -597,7 +597,7 @@ export const WorldMapCard = memo(function WorldMapCard({
           type="button"
           onClick={() => zoomAtSvgPoint(1.5, SVG_WIDTH / 2, SVG_HEIGHT / 2)}
           disabled={transform.k >= MAX_SCALE - 0.05}
-          className="flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card-translucent)] text-[var(--ink-1)] shadow-sm transition hover:bg-[var(--bg-subtle)] disabled:opacity-40"
+          className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E5DFD3] bg-[#FBF9F4]/95 text-[#1E1B18] shadow-sm transition hover:bg-white disabled:opacity-40"
           title="放大地图"
           aria-label="放大世界地图"
         >
@@ -613,7 +613,7 @@ export const WorldMapCard = memo(function WorldMapCard({
             }
           }}
           disabled={transform.k <= 1.02}
-          className="flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card-translucent)] text-[var(--ink-1)] shadow-sm transition hover:bg-[var(--bg-subtle)] disabled:opacity-40"
+          className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E5DFD3] bg-[#FBF9F4]/95 text-[#1E1B18] shadow-sm transition hover:bg-white disabled:opacity-40"
           title="缩小地图"
           aria-label="缩小世界地图"
         >
@@ -623,7 +623,7 @@ export const WorldMapCard = memo(function WorldMapCard({
           <button
             type="button"
             onClick={handleReset}
-            className="flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card-translucent)] text-[var(--accent)] shadow-sm transition hover:bg-[var(--bg-subtle)]"
+            className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E5DFD3] bg-[#FBF9F4]/95 text-[#C65B3B] shadow-sm transition hover:bg-white"
             title="复位全球视图"
             aria-label="复位全球视图"
           >
@@ -637,18 +637,18 @@ export const WorldMapCard = memo(function WorldMapCard({
           ref={tooltipRef}
           className={`${
             isTouchActive ? 'pointer-events-auto' : 'pointer-events-none'
-          } absolute z-20 -translate-x-1/2 -translate-y-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card-translucent)] px-3 py-2 text-xs shadow-lg backdrop-blur-sm`}
+          } absolute z-20 -translate-x-1/2 -translate-y-full rounded-xl border border-[#E5DFD3] bg-[#FBF9F4]/95 px-3 py-2 text-xs shadow-lg backdrop-blur-sm`}
         >
-          <div className="flex items-center gap-2 whitespace-nowrap font-semibold text-[var(--ink-1)]">
+          <div className="flex items-center gap-2 whitespace-nowrap font-semibold text-[#1E1B18]">
             <span
               className={`inline-block h-2 w-2 rounded-full ${
-                isHoveredVisited ? 'bg-[var(--accent)]' : 'bg-[var(--map-dot-unvisited)]'
+                isHoveredVisited ? 'bg-[#C65B3B]' : 'bg-[#CFC8BA]'
               }`}
             />
             <span>{hoveredCountry.nameZh}</span>
-            <span className="font-normal text-[var(--ink-3)]">{hoveredCountry.nameEn}</span>
+            <span className="font-normal text-[#6E665C]">{hoveredCountry.nameEn}</span>
           </div>
-          <div className="mt-0.5 text-[11px] text-[var(--ink-3)]">
+          <div className="mt-0.5 text-[11px] text-[#6E665C]">
             {CONTINENT_BY_ID[hoveredCountry.continent].nameZh} ·{' '}
             {isHoveredVisited
               ? hoveredTrips.length > 0
@@ -665,7 +665,7 @@ export const WorldMapCard = memo(function WorldMapCard({
                 e.stopPropagation()
                 onSelectVisitedCountry(hoveredCountry)
               }}
-              className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-[var(--accent)] px-2.5 py-0.5 text-[11px] font-medium text-white"
+              className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-[#C65B3B] px-2.5 py-0.5 text-[11px] font-medium text-white"
             >
               查看游记 →
             </button>

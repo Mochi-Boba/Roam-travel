@@ -138,16 +138,16 @@ export function MomentsGalleryView({ onOpenLightbox }: MomentsGalleryViewProps) 
   )
 
   return (
-        <div className="mx-auto max-w-[1240px] px-5 pb-20 pt-9 sm:px-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-hairline)] pb-6">
+    <div className="mx-auto max-w-[1240px] px-5 pb-20 pt-9 sm:px-8">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5DFD3] pb-6">
         <div>
-          <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--ink-3)]">
+          <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#6E665C]">
             Visual Moments
           </div>
-          <h1 className="mt-1.5 font-serif-editorial text-3xl font-bold text-[var(--ink-1)] sm:text-4xl">
+          <h1 className="mt-1.5 font-serif-editorial text-3xl font-bold text-[#1E1B18] sm:text-4xl">
             旅途瞬间
           </h1>
-          <p className="mt-2 text-sm text-[var(--ink-3)]">
+          <p className="mt-2 text-sm text-[#6E665C]">
             跨过年份与国界，把那些不想忘记的光线与风景铺成一面墙。
           </p>
         </div>
@@ -159,7 +159,7 @@ export function MomentsGalleryView({ onOpenLightbox }: MomentsGalleryViewProps) 
               setShuffleSeed((s) => s + 1)
               setVisibleCount(INITIAL_BATCH)
             }}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-3)] transition hover:border-[var(--accent)]/45 hover:text-[var(--accent)]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#E5DFD3] bg-[#FBF9F4] px-3.5 py-1.5 text-xs font-medium text-[#6E665C] transition hover:border-[#C65B3B]/45 hover:text-[#C65B3B]"
           >
             <Shuffle className="h-3.5 w-3.5" />
             <span>换个顺序</span>
@@ -168,11 +168,11 @@ export function MomentsGalleryView({ onOpenLightbox }: MomentsGalleryViewProps) 
       </div>
 
       {photos === null ? (
-        <div className="mx-auto max-w-[1240px] px-5 py-20 text-center text-xs text-[var(--ink-4)]">
+        <div className="mx-auto max-w-[1240px] px-5 py-20 text-center text-xs text-[#8E8579]">
           加载中…
         </div>
       ) : shuffledPhotos.length === 0 ? (
-        <div className="mt-10 rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-card)]/60 px-6 py-14 text-center text-sm text-[var(--ink-3)]">
+        <div className="mt-10 rounded-2xl border border-dashed border-[#D8D0C2] bg-[#FBF9F4]/60 px-6 py-14 text-center text-sm text-[#6E665C]">
           暂无照片。
         </div>
       ) : (
@@ -206,10 +206,10 @@ export function MomentsGalleryView({ onOpenLightbox }: MomentsGalleryViewProps) 
                         initialIndex: originalIndex,
                       })
                     }
-                    className="card-editorial moment-card-cv group block w-full overflow-hidden rounded-2xl text-left transition duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)]/45"
+                    className="card-editorial moment-card-cv group block w-full overflow-hidden rounded-2xl text-left transition duration-300 hover:-translate-y-0.5 hover:border-[#C65B3B]/45"
                   >
                     <div
-                      className={`relative w-full overflow-hidden bg-[var(--bg-media)] ${
+                      className={`relative w-full overflow-hidden bg-[#EAE3D7] ${
                         item.aspect === 'portrait'
                           ? 'aspect-[3/4]'
                           : item.aspect === 'square'
@@ -232,14 +232,14 @@ export function MomentsGalleryView({ onOpenLightbox }: MomentsGalleryViewProps) 
                     </div>
 
                     <div className="p-4">
-                      <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--ink-4)]">
-                        <span className="inline-flex items-center gap-1 font-medium text-[var(--accent-ink)]">
+                      <div className="flex items-center justify-between gap-2 text-[11px] text-[#8E8579]">
+                        <span className="inline-flex items-center gap-1 font-medium text-[#9A4026]">
                           <MapPin className="h-3 w-3" />
                           {item.location}
                         </span>
                         <span className="tabular-nums">{item.date}</span>
                       </div>
-                      <p className="mt-1.5 line-clamp-1 text-sm font-medium text-[var(--ink-1)]">
+                      <p className="mt-1.5 line-clamp-1 text-sm font-medium text-[#1E1B18]">
                         {item.caption}
                       </p>
                     </div>

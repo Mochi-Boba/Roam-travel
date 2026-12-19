@@ -39,7 +39,7 @@ export function BackToTopButton({ hidden = false }: BackToTopButtonProps) {
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label="回到顶部"
       title="回到顶部"
-      className="fixed bottom-6 right-5 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card-translucent)] text-[var(--ink-2)] shadow-md backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-[var(--accent)]/50 hover:text-[var(--accent)] sm:bottom-8 sm:right-7"
+      className="fixed bottom-6 right-5 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-[#E5DFD3] bg-[#FBF9F4]/95 text-[#3A3530] shadow-md backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-[#C65B3B]/50 hover:text-[#C65B3B] sm:bottom-8 sm:right-7"
     >
       <ArrowUp className="h-4 w-4" />
     </button>

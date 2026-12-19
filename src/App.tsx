@@ -22,7 +22,6 @@ import {
 } from './content/trips'
 import type { TravelTrip } from './types/travel'
 import { computeTravelStats } from './utils/travelStats'
-import { applyTheme, getInitialTheme, type ThemeMode } from './utils/theme'
 
 const TripDetailView = lazy(() =>
   import('./components/TripDetailView').then((m) => ({
@@ -71,15 +70,6 @@ export function App() {
   const [countryFilter, setCountryFilter] = useState<string | null>(null)
   const [lightboxInput, setLightboxInput] = useState<LightboxInput | null>(null)
   const [loadedTrip, setLoadedTrip] = useState<TravelTrip | null>(null)
-  const [theme, setTheme] = useState<ThemeMode>(getInitialTheme)
-
-  const handleToggleTheme = useCallback(() => {
-    setTheme((prev) => {
-      const next: ThemeMode = prev === 'dark' ? 'light' : 'dark'
-      applyTheme(next)
-      return next
-    })
-  }, [])
 
   const currentViewRef = useRef<AppRoute['view']>(route.view)
   const footprintScrollYRef = useRef<number>(0)
@@ -211,18 +201,16 @@ export function App() {
   }, [route.view, tripMeta])
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg-page)] text-[var(--ink-1)]">
+    <div className="flex min-h-screen flex-col bg-[#F6F3EC] text-[#1E1B18]">
       <Navbar
         activeNav={activeNav}
-        theme={theme}
         onNavigate={navigate}
-        onToggleTheme={handleToggleTheme}
       />
 
       <main className="flex-1">
         <Suspense
           fallback={
-            <div className="mx-auto max-w-[1240px] px-5 py-20 text-center text-xs text-[var(--ink-4)]">
+            <div className="mx-auto max-w-[1240px] px-5 py-20 text-center text-xs text-[#8E8579]">
               加载中…
             </div>
           }
@@ -241,7 +229,7 @@ export function App() {
 
           {route.view === 'trip' &&
             (isTripLoading ? (
-              <div className="mx-auto max-w-[1240px] px-5 py-20 text-center text-xs text-[var(--ink-4)]">
+              <div className="mx-auto max-w-[1240px] px-5 py-20 text-center text-xs text-[#8E8579]">
                 加载中…
               </div>
             ) : (
@@ -249,7 +237,6 @@ export function App() {
                 key={activeTrip?.id ?? 'not-found'}
                 trip={activeTrip}
                 initialDay={route.view === 'trip' ? route.initialDay : undefined}
-                isDark={theme === 'dark'}
                 onBack={handleBackToFootprint}
                 onOpenTrip={handleOpenTrip}
                 onOpenLightbox={setLightboxInput}
@@ -262,7 +249,7 @@ export function App() {
         </Suspense>
       </main>
 
-      <footer className="border-t border-[var(--border-hairline)] py-8 text-center text-xs text-[var(--ink-3)]">
+      <footer className="border-t border-[#E5DFD3] py-8 text-center text-xs text-[#6E665C]">
         <BrandMark /> · {TAGLINE}
       </footer>
 
