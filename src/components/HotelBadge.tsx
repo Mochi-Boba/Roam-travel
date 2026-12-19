@@ -1,6 +1,6 @@
 import { BedDouble } from 'lucide-react'
 
-export type HotelBrand =
+type HotelBrand =
   | 'intercontinental'
   | 'crowne_plaza'
   | 'holiday_inn_express'
@@ -40,7 +40,7 @@ const BRAND_MATCHERS: Array<[Exclude<HotelBrand, 'default'>, string[]]> = [
   ['rihga', ['丽嘉', 'rihga']],
 ]
 
-export function detectHotelBrand(name: string): HotelBrand {
+function detectHotelBrand(name: string): HotelBrand {
   const lower = name.toLowerCase()
   for (const [brand, keywords] of BRAND_MATCHERS) {
     if (keywords.some((kw) => lower.includes(kw))) return brand

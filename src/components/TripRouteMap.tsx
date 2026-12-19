@@ -1,10 +1,10 @@
-import { memo, useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { Compass, Expand, Maximize2, Minus, Plus, X } from 'lucide-react'
 import type { TravelTrip, TripDay } from '../types/travel'
 import { getThumbSrc } from '../utils/imageUrl'
-import { buildTripSightPhotoIndex } from '../utils/sightPhotoMatch'
+import type { SightPhotoMatch } from '../utils/sightPhotoMatch'
 import {
   buildCurvedLatLngs,
   computeLabelRect,
@@ -18,6 +18,7 @@ import {
 interface TripRouteMapProps {
   trip: TravelTrip
   selectedDay: number | null
+  photoBySightId?: Map<string, SightPhotoMatch>
   hoveredSightId?: string | null
   focusedSightRequest?: { sightId: string; seq: number } | null
   isVisible?: boolean
@@ -26,6 +27,8 @@ interface TripRouteMapProps {
   onOpenSightPhoto?: (day: TripDay, photoIndex: number) => void
   className?: string
 }
+
+const EMPTY_SIGHT_PHOTO_MAP = new Map<string, SightPhotoMatch>()
 
 const OVERVIEW_MAX_ZOOM = 7
 const ESRI_TILE_URL =
@@ -44,6 +47,7 @@ function escapeHtml(raw: string): string {
 export const TripRouteMap = memo(function TripRouteMap({
   trip,
   selectedDay,
+  photoBySightId = EMPTY_SIGHT_PHOTO_MAP,
   hoveredSightId = null,
   focusedSightRequest = null,
   isVisible = true,
@@ -76,11 +80,6 @@ export const TripRouteMap = memo(function TripRouteMap({
   const [fallbackErrorCount, setFallbackErrorCount] = useState(0)
 
   selectedSightIdRef.current = selectedSightId
-
-  const { photoBySightId } = useMemo(
-    () => buildTripSightPhotoIndex(trip),
-    [trip]
-  )
 
   const primaryWaypoints = useMemo(
     () => (mapData ? mapData.waypoints.filter((w) => w.kind !== 'sight') : []),
@@ -264,6 +263,36 @@ export const TripRouteMap = memo(function TripRouteMap({
     tileLayerRef.current = fallbackLayer
   }, [usingFallbackTiles])
 
+  const computeFocusTarget = useCallback((): {
+    bounds: L.LatLngBounds
+    maxZoom: number
+  } | null => {
+    if (!mapData) return null
+    const focusCoords: Array<[number, number]> = []
+    if (selectedDay === null) {
+      primaryWaypoints.forEach((w) => focusCoords.push(w.coords))
+    } else {
+      if (activeDayObj?.mapFocusCoords?.length) {
+        focusCoords.push(...activeDayObj.mapFocusCoords)
+      }
+      mapData.segments
+        .filter((s) => s.day === selectedDay)
+        .forEach((s) => {
+          focusCoords.push(s.from, s.to)
+        })
+      mapData.waypoints
+        .filter((w) => w.dayNumbers?.includes(selectedDay))
+        .forEach((w) => focusCoords.push(w.coords))
+    }
+    if (focusCoords.length === 0) return null
+    const maxZoom = isCityWalkDay
+      ? Math.min(14, tileMaxNativeZoom)
+      : selectedDay === null
+        ? OVERVIEW_MAX_ZOOM
+        : 10
+    return { bounds: L.latLngBounds(focusCoords), maxZoom }
+  }, [mapData, primaryWaypoints, selectedDay, activeDayObj, isCityWalkDay, tileMaxNativeZoom])
+
   // Draw route segments & glide camera when selectedDay changes
   useEffect(() => {
     const map = mapRef.current
@@ -306,55 +335,24 @@ export const TripRouteMap = memo(function TripRouteMap({
       return
     }
 
-    const focusCoords: Array<[number, number]> = []
-    if (selectedDay === null) {
-      primaryWaypoints.forEach((w) => focusCoords.push(w.coords))
-    } else {
-      if (activeDayObj?.mapFocusCoords?.length) {
-        focusCoords.push(...activeDayObj.mapFocusCoords)
-      }
-      mapData.segments
-        .filter((s) => s.day === selectedDay)
-        .forEach((s) => {
-          focusCoords.push(s.from, s.to)
-        })
-      mapData.waypoints
-        .filter((w) => w.dayNumbers?.includes(selectedDay))
-        .forEach((w) => focusCoords.push(w.coords))
-    }
-
-    if (focusCoords.length > 0) {
-      const bounds = L.latLngBounds(focusCoords)
-      const maxZoom = isCityWalkDay
-        ? Math.min(14, tileMaxNativeZoom)
-        : selectedDay === null
-          ? OVERVIEW_MAX_ZOOM
-          : 10
+    const target = computeFocusTarget()
+    if (target) {
       if (!hasFittedInitialRef.current) {
-        map.fitBounds(bounds, {
+        map.fitBounds(target.bounds, {
           padding: [46, 46],
-          maxZoom,
+          maxZoom: target.maxZoom,
         })
         hasFittedInitialRef.current = true
         setZoomLevel(map.getZoom())
       } else {
-        map.flyToBounds(bounds, {
+        map.flyToBounds(target.bounds, {
           padding: [46, 46],
-          maxZoom,
+          maxZoom: target.maxZoom,
           duration: 0.65,
         })
       }
     }
-  }, [
-    mapData,
-    primaryWaypoints,
-    curvedSegments,
-    selectedDay,
-    activeDayObj,
-    isCityWalkDay,
-    tileMaxNativeZoom,
-    isVisible,
-  ])
+  }, [mapData, curvedSegments, selectedDay, isCityWalkDay, isVisible, computeFocusTarget])
 
   // Keep-alive mobile sheet: invalidate & refit when reopening
   useEffect(() => {
@@ -367,37 +365,17 @@ export const TripRouteMap = memo(function TripRouteMap({
       window.requestAnimationFrame(() => {
         map.invalidateSize({ animate: false })
         if (!refit) return
-        const focusCoords: Array<[number, number]> = []
-        if (selectedDay === null) {
-          primaryWaypoints.forEach((w) => focusCoords.push(w.coords))
-        } else {
-          if (activeDayObj?.mapFocusCoords?.length) {
-            focusCoords.push(...activeDayObj.mapFocusCoords)
-          }
-          mapData.segments
-            .filter((s) => s.day === selectedDay)
-            .forEach((s) => {
-              focusCoords.push(s.from, s.to)
-            })
-          mapData.waypoints
-            .filter((w) => w.dayNumbers?.includes(selectedDay))
-            .forEach((w) => focusCoords.push(w.coords))
-        }
-        if (focusCoords.length > 0) {
-          const maxZoom = isCityWalkDay
-            ? Math.min(14, tileMaxNativeZoom)
-            : selectedDay === null
-              ? OVERVIEW_MAX_ZOOM
-              : 10
-          map.fitBounds(L.latLngBounds(focusCoords), {
+        const target = computeFocusTarget()
+        if (target) {
+          map.fitBounds(target.bounds, {
             padding: [46, 46],
-            maxZoom,
+            maxZoom: target.maxZoom,
           })
           setZoomLevel(map.getZoom())
         }
       })
     }
-  }, [isVisible, mapData, primaryWaypoints, selectedDay, activeDayObj, isCityWalkDay, tileMaxNativeZoom])
+  }, [isVisible, mapData, computeFocusTarget])
 
   // External locate request from photo card's map-pin button
   useEffect(() => {

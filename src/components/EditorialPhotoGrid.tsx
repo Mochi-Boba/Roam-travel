@@ -169,11 +169,11 @@ export const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
     </div>
   )
 
-  const pairRow = (list: IndexedPhoto[], hiRes = false) =>
-    row(list, 'grid-cols-1 sm:grid-cols-2', 'aspect-[4/3]', hiRes)
+  const pairRow = (list: IndexedPhoto[]) =>
+    row(list, 'grid-cols-1 sm:grid-cols-2', 'aspect-[4/3]')
 
-  const portraitPair = (list: IndexedPhoto[], hiRes = false) =>
-    row(list, 'grid-cols-2', 'aspect-[4/5]', hiRes)
+  const portraitPair = (list: IndexedPhoto[]) =>
+    row(list, 'grid-cols-2', 'aspect-[4/5]')
 
   const landscapeTrio = (list: IndexedPhoto[]) =>
     row(list, 'grid-cols-1 sm:grid-cols-3', 'aspect-[4/3]')

@@ -235,19 +235,3 @@ export const COUNTRY_BY_CODE: Record<string, CountryInfo> = COUNTRIES.reduce(
   },
   {} as Record<string, CountryInfo>
 )
-
-export const COUNTRY_BY_NUMERIC_ID: Record<string, CountryInfo> = COUNTRIES.reduce(
-  (acc, item) => {
-    acc[item.numericId] = item
-    return acc
-  },
-  {} as Record<string, CountryInfo>
-)
-
-export const COUNTRY_BY_EN_NAME: Record<string, CountryInfo> = COUNTRIES.reduce(
-  (acc, item) => {
-    acc[item.nameEn.toLowerCase()] = item
-    return acc
-  },
-  {} as Record<string, CountryInfo>
-)

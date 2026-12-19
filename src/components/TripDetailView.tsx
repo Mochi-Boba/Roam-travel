@@ -266,6 +266,14 @@ export function TripDetailView({
     [trip, onOpenLightbox]
   )
 
+  const handleMobileOpenSightPhoto = useCallback(
+    (day: TripDay, idx: number) => {
+      setMobileMapOpen(false)
+      handleOpenSightPhoto(day, idx)
+    },
+    [handleOpenSightPhoto]
+  )
+
   if (!trip) {
   return (
       <div className="mx-auto max-w-[1360px] px-5 py-20 text-center sm:px-8">
@@ -436,6 +444,7 @@ export function TripDetailView({
               <TripRouteMap
                 trip={trip}
                 selectedDay={selectedDay}
+                photoBySightId={sightPhotoIndex?.photoBySightId}
                 hoveredSightId={hoveredSightId}
                 focusedSightRequest={focusedSightRequest}
                 onResetOverview={handleOverviewMode}
@@ -631,15 +640,13 @@ export function TripDetailView({
             <TripRouteMap
               trip={trip}
               selectedDay={selectedDay}
+              photoBySightId={sightPhotoIndex?.photoBySightId}
               hoveredSightId={hoveredSightId}
               focusedSightRequest={focusedSightRequest}
               isVisible={mobileMapOpen}
               onResetOverview={handleOverviewMode}
               onMapPickDay={handleMobileMapPickDay}
-              onOpenSightPhoto={(day, idx) => {
-                setMobileMapOpen(false)
-                handleOpenSightPhoto(day, idx)
-              }}
+              onOpenSightPhoto={handleMobileOpenSightPhoto}
             />
           </div>
         </div>

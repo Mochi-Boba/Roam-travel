@@ -41,7 +41,7 @@ export function buildCurvedLatLngs(
   return pts
 }
 
-export function getLabelPositionStyle(pos: LabelPos = 'right', offset = 18): string {
+function getLabelPositionStyle(pos: LabelPos = 'right', offset = 18): string {
   switch (pos) {
     case 'left':
       return `right:${offset}px;top:50%;transform:translateY(-50%);`

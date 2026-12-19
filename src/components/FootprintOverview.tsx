@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { Calendar, X } from 'lucide-react'
 import { prefetchTripById } from '../content/trips'
 import { CONTINENTS, COUNTRY_BY_CODE } from '../data/countries'
@@ -63,6 +63,10 @@ export function FootprintOverview({
   const activeCountryName = countryFilter
     ? COUNTRY_BY_CODE[countryFilter]?.nameZh ?? countryFilter
     : null
+
+  const handleClearContinentFocus = useCallback(() => {
+    setFocusedContinent(null)
+  }, [])
 
   const prefetchTrip = (trip: TripMeta) => {
     void import('./TripDetailView')
@@ -150,7 +154,7 @@ export function FootprintOverview({
             visitedCodeSet={stats.visitedCodeSet}
             tripsByCountry={stats.tripsByCountry}
             focusedContinent={focusedContinent}
-            onClearContinentFocus={() => setFocusedContinent(null)}
+            onClearContinentFocus={handleClearContinentFocus}
             onSelectVisitedCountry={onOpenTripsForCountry}
           />
         </div>
