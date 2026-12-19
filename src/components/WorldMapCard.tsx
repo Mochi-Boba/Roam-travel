@@ -3,11 +3,13 @@ import { Minus, Plus, RotateCcw } from 'lucide-react'
 import { CONTINENT_BY_ID, COUNTRY_BY_CODE } from '../data/countries'
 import {
   PREBAKED_CONTINENT_TRANSFORMS,
+  PREBAKED_GRATICULE_PATH,
   PREBAKED_MAP_PATHS,
   PREBAKED_MICRO_DOTS,
   type MapTransform,
 } from '../data/worldMapPrebaked'
 import type { ContinentId, CountryInfo, TripMeta } from '../types/travel'
+import { HandDrawnCompassRose } from './HandDrawnAccents'
 
 interface WorldMapCardProps {
   visitedCodeSet: Set<string>
@@ -97,10 +99,62 @@ const WorldMapSvg = memo(function WorldMapSvg({
       onMouseOver={handleMouseOver}
       onClick={handleClick}
     >
+      <defs>
+        <radialGradient id="roam-wash-a" cx="28%" cy="32%" r="58%">
+          <stop offset="0%" stopColor="#D87B5A" stopOpacity="0.62" />
+          <stop offset="100%" stopColor="#C65B3B" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="roam-wash-b" cx="76%" cy="68%" r="54%">
+          <stop offset="0%" stopColor="#A94326" stopOpacity="0.46" />
+          <stop offset="100%" stopColor="#C65B3B" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="roam-wash-c" cx="82%" cy="18%" r="40%">
+          <stop offset="0%" stopColor="#E29273" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="#C65B3B" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="roam-wash-h-a" cx="28%" cy="32%" r="58%">
+          <stop offset="0%" stopColor="#C86342" stopOpacity="0.58" />
+          <stop offset="100%" stopColor="#B04C2E" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="roam-wash-h-b" cx="76%" cy="68%" r="54%">
+          <stop offset="0%" stopColor="#9C3A1E" stopOpacity="0.5" />
+          <stop offset="100%" stopColor="#B04C2E" stopOpacity="0" />
+        </radialGradient>
+        <pattern
+          id="roam-atlas-wash"
+          width="140"
+          height="140"
+          patternUnits="userSpaceOnUse"
+        >
+          <rect width="140" height="140" fill="#C65B3B" />
+          <rect width="140" height="140" fill="url(#roam-wash-a)" />
+          <rect width="140" height="140" fill="url(#roam-wash-b)" />
+          <rect width="140" height="140" fill="url(#roam-wash-c)" />
+        </pattern>
+        <pattern
+          id="roam-atlas-wash-hover"
+          width="140"
+          height="140"
+          patternUnits="userSpaceOnUse"
+        >
+          <rect width="140" height="140" fill="#B04C2E" />
+          <rect width="140" height="140" fill="url(#roam-wash-h-a)" />
+          <rect width="140" height="140" fill="url(#roam-wash-h-b)" />
+        </pattern>
+      </defs>
       <g
         transform={`translate(${transform.tx} ${transform.ty}) scale(${transform.k})`}
         className={isDragging ? 'transition-none' : 'transition-transform duration-300 ease-out'}
       >
+        <path
+          d={PREBAKED_GRATICULE_PATH}
+          fill="none"
+          stroke="#C8BFB0"
+          strokeWidth={0.55}
+          strokeOpacity={0.36}
+          vectorEffect="non-scaling-stroke"
+          className="pointer-events-none"
+        />
         {STATIC_MAP_PATHS.map(({ key, d, country }) => {
           const isVisited = country ? visitedCodeSet.has(country.code) : false
           const hasTrips = Boolean(
@@ -112,8 +166,8 @@ const WorldMapSvg = memo(function WorldMapSvg({
               key={key}
               d={d}
               data-code={country?.code}
-              stroke="#FBF9F4"
-              strokeWidth={0.85}
+              stroke={isVisited ? '#9A4126' : '#BDB4A5'}
+              strokeWidth={isVisited ? 0.7 : 0.55}
               vectorEffect="non-scaling-stroke"
               className={
                 country
@@ -587,6 +641,8 @@ export const WorldMapCard = memo(function WorldMapCard({
         onHoverCode={handleHoverCode}
         onTapOrClickCode={handleTapOrClickCode}
       />
+
+      <HandDrawnCompassRose className="pointer-events-none absolute bottom-3 left-3 h-12 w-12 select-none opacity-80 sm:bottom-4 sm:left-4 sm:h-16 sm:w-16" />
 
       {/* Compact top-right zoom controls */}
       <div

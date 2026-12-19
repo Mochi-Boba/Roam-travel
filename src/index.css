@@ -12,6 +12,9 @@
     margin: 0;
     min-height: 100vh;
     background-color: #F6F3EC;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.038'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 240px 240px;
   }
 }
 
@@ -57,19 +60,21 @@
 
 /* World map hover states updated via classList to avoid 200+ path React re-renders */
 .world-map-country {
-  fill: #E4DDD1;
+  fill: #E8E1D5;
 }
 
 .world-map-country.is-hovered {
-  fill: #D6CFC2;
+  fill: #DAD2C4;
 }
 
 .world-map-country-visited {
   fill: #C65B3B;
+  fill: url(#roam-atlas-wash);
 }
 
 .world-map-country-visited.is-hovered {
   fill: #B04C2E;
+  fill: url(#roam-atlas-wash-hover);
 }
 
 .world-map-dot {

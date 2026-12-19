@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { geoNaturalEarth1, geoPath } from 'd3-geo'
+import { geoGraticule, geoNaturalEarth1, geoPath } from 'd3-geo'
 import { feature } from 'topojson-client'
 
 const SVG_WIDTH = 900
@@ -187,7 +187,12 @@ const mapPaths = filteredFeatures.map((feat, idx) => {
   }
 })
 
-// 3. Microstates not present as polygons
+// 3. Precompute graticule lines for the illustrated atlas
+const graticulePath = toRelativePath(
+  gen(geoGraticule().step([30, 30])()) ?? ''
+)
+
+// 4. Microstates not present as polygons
 const microDots = countries
   .filter((c) => !matchedCodes.has(c.code))
   .map((c) => {
@@ -196,7 +201,7 @@ const microDots = countries
   })
   .filter(Boolean)
 
-// 4. Precompute continent zoom transforms
+// 5. Precompute continent zoom transforms
 const continentTransforms = {}
 for (const [id, [[lonMin, latMax], [lonMax, latMin]]] of Object.entries(CONTINENT_BBOXES)) {
   const samples = [
@@ -254,6 +259,8 @@ export interface MapTransform {
   tx: number
   ty: number
 }
+
+export const PREBAKED_GRATICULE_PATH: string = ${JSON.stringify(graticulePath)}
 
 export const PREBAKED_CONTINENT_TRANSFORMS: Record<ContinentId, MapTransform> = ${JSON.stringify(continentTransforms, null, 2)}
 

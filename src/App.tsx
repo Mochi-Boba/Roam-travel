@@ -249,7 +249,15 @@ export function App() {
         </Suspense>
       </main>
 
-      <footer className="border-t border-[#E5DFD3] py-8 text-center text-xs text-[#6E665C]">
+      <footer className="border-t border-[#E5DFD3] px-5 pb-10 pt-8 text-center text-xs text-[#6E665C]">
+        <img
+          src="./illustrations/footer-companions.webp"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="mx-auto mb-3 h-20 w-auto select-none mix-blend-multiply sm:h-24"
+        />
         <BrandMark /> · {TAGLINE}
       </footer>
 

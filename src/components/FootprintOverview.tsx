@@ -245,7 +245,15 @@ export function FootprintOverview({
         </div>
 
         {filteredTrips.length === 0 ? (
-          <div className="mt-6 rounded-2xl border border-dashed border-[#D8D0C2] bg-[#FBF9F4]/60 px-6 py-12 text-center text-sm text-[#6E665C]">
+          <div className="mt-6 rounded-2xl border border-dashed border-[#D8D0C2] bg-[#FBF9F4]/60 px-6 py-10 text-center text-sm text-[#6E665C]">
+            <img
+              src="./illustrations/empty-state-search.webp"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              className="mx-auto mb-3 h-28 w-auto select-none mix-blend-multiply sm:h-32"
+            />
             当前筛选条件下暂无对应的旅程记录。
           </div>
         ) : (

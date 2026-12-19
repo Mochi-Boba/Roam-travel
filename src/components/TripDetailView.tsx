@@ -1,14 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowLeft,
-  Bus,
   Calendar,
   ChevronLeft,
   ChevronRight,
   List,
   Map as MapIcon,
-  Plane,
-  TrainFront,
   X,
 } from 'lucide-react'
 import { TRIP_METAS, prefetchTripById } from '../content/trips'
@@ -17,6 +14,7 @@ import type { TravelTrip, TripDay } from '../types/travel'
 import { getHeroSmSrc, getThumbSrc, preloadHeroImage } from '../utils/imageUrl'
 import { buildTripSightPhotoIndex } from '../utils/sightPhotoMatch'
 import { EditorialPhotoGrid } from './EditorialPhotoGrid'
+import { HandDrawnDivider, HandDrawnTransportIcon } from './HandDrawnAccents'
 import { HotelBadge } from './HotelBadge'
 import type { LightboxInput } from './PhotoLightbox'
 import { SmartImage } from './SmartImage'
@@ -298,8 +296,16 @@ export function TripDetailView({
   }, [outlineOpen])
 
   if (!trip) {
-  return (
-      <div className="mx-auto max-w-[1360px] px-5 py-20 text-center sm:px-8">
+    return (
+      <div className="mx-auto max-w-[1360px] px-5 py-16 text-center sm:px-8">
+        <img
+          src="./illustrations/empty-state-search.webp"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="mx-auto mb-3 h-28 w-auto select-none mix-blend-multiply sm:h-32"
+        />
         <p className="text-sm text-[#6E665C]">没有找到这趟旅程的记录。</p>
         <button
           type="button"
@@ -633,13 +639,10 @@ export function TripDetailView({
                     <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6E665C]">
                       {day.transport && (
                         <span className="inline-flex items-center gap-1.5">
-                          {day.transport.includes('飞机') || day.transport.includes('乘机') ? (
-                            <Plane className="h-3.5 w-3.5 text-[#2B5B7D]" />
-                          ) : /(火车|高铁|地铁|港铁|电车|轻轨|新干线|JR|富士急行)/.test(day.transport) ? (
-                            <TrainFront className="h-3.5 w-3.5 text-[#2B5B7D]" />
-                          ) : (
-                            <Bus className="h-3.5 w-3.5 text-[#C65B3B]" />
-                          )}
+                          <HandDrawnTransportIcon
+                            transport={day.transport}
+                            className="h-[18px] w-[18px] shrink-0"
+                          />
                           <span>{day.transport}</span>
                         </span>
                       )}
@@ -648,8 +651,10 @@ export function TripDetailView({
                   )}
                 </div>
 
+                <HandDrawnDivider className="mt-4" />
+
                 {/* Reflection Note */}
-                <p className="mt-4 whitespace-pre-line text-sm leading-7 text-[#3A3530] sm:text-[15px] sm:leading-8">
+                <p className="mt-3.5 whitespace-pre-line text-sm leading-7 text-[#3A3530] sm:text-[15px] sm:leading-8">
                   {day.note}
                 </p>
 
@@ -671,11 +676,23 @@ export function TripDetailView({
         </div>
       </div>
 
+      {/* End-of-Trip Hand-Drawn Trail Vignette */}
+      <div className="my-10 flex justify-center">
+        <img
+          src="./illustrations/end-of-trip-trail.webp"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="h-auto w-full max-w-[440px] select-none mix-blend-multiply sm:max-w-[520px]"
+        />
+      </div>
+
       {/* Prev / Next Trip Navigation (left = older, right = newer) */}
       {(prevTrip || nextTrip) && (
         <nav
           aria-label="切换旅程"
-          className="mt-12 grid grid-cols-1 gap-4 border-t border-[#E5DFD3] pt-8 sm:grid-cols-2"
+          className="mt-4 grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2"
         >
           {nextTrip ? (
             <button

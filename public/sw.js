@@ -80,7 +80,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url)
 
   if (url.origin === self.location.origin) {
-    if (url.pathname.includes('/photos/')) {
+    if (
+      url.pathname.includes('/photos/') ||
+      url.pathname.includes('/illustrations/')
+    ) {
       event.respondWith(cacheFirst(event, request, MEDIA_CACHE, MAX_MEDIA_ENTRIES))
       return
     }
