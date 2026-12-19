@@ -214,7 +214,7 @@ export function TripDetailView({
       {/* Compact Editorial Hero Banner */}
       <div
         ref={heroRef}
-        className="relative mt-3.5 h-56 overflow-hidden rounded-3xl border border-[#E5DFD3] bg-[#EAE3D7] sm:h-[320px] lg:h-[380px]"
+        className="relative mt-3.5 h-60 overflow-hidden rounded-3xl border border-[#E5DFD3] bg-[#EAE3D7] sm:h-[340px] lg:h-[405px]"
       >
         <SmartImage
           src={trip.heroCover || trip.cover}
@@ -222,9 +222,9 @@ export function TripDetailView({
           alt={trip.title}
           loading="eager"
           fetchPriority="high"
-          className="h-full w-full object-cover object-[50%_68%]"
+          className="h-full w-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
 
         <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
           <div className="flex flex-wrap items-center gap-2 text-xs text-white/85">
