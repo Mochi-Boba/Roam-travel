@@ -491,6 +491,12 @@ export const trip2024Japan: TravelTrip = {
           location: '道顿堀 · 大阪',
           aspect: 'landscape',
         },
+        {
+          src: './photos/2024-japan/day02-04-osaka-gyukatsu.webp',
+          caption: '在炽热小石板上滋滋煎出焦香外皮的大阪炸牛排',
+          location: '难波 · 大阪',
+          aspect: 'landscape',
+        },
       ],
     },
     {
@@ -554,6 +560,18 @@ export const trip2024Japan: TravelTrip = {
           caption: '在芝公园附近步行街角抬头望见通体透亮的塔身',
           location: '芝公园 · 东京',
           aspect: 'portrait',
+        },
+        {
+          src: './photos/2024-japan/day04-04-tokyo-tower-buildings.webp',
+          caption: '从两栋深色高楼剪影之间笔直亮起的橙红东京塔夜影',
+          location: '芝公园 · 东京',
+          aspect: 'portrait',
+        },
+        {
+          src: './photos/2024-japan/day04-05-tokyo-shoyu-ramen.webp',
+          caption: '夜风后一碗配着半熟溏心蛋与海苔的温热东京酱油拉面',
+          location: '港区 · 东京',
+          aspect: 'landscape',
         },
       ],
     },

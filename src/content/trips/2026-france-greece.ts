@@ -843,10 +843,22 @@ export const trip2026FranceGreece: TravelTrip = {
       note: '上午沿着歌剧院、老佛爷与巴黎春天一带再慢慢逛了一圈，午后前往戴高乐机场，候机厅木墙上印着一行白字：“PARIS NE VOUS OUBLIERA PAS”。先飞往雅典中转，傍晚八点多换乘短途航班降落扎金索斯，机翼外云层与大海之间透出一道暖橘色晚霞，把整片爱奥尼亚海岸线映得温柔而幽深。',
       photos: [
         {
+          src: './photos/2026-france-greece/may01-00-paris-rer-equation.webp',
+          aspect: 'portrait',
+          caption: '前往机场途中巴黎站台墙面上醒目的明黄色物理公式艺术涂装',
+          location: '巴黎地铁 · 巴黎',
+        },
+        {
           src: './photos/2026-france-greece/may01-01-cdg-farewell.webp',
           aspect: 'portrait',
           caption: '戴高乐机场候机厅木墙上的告别语“PARIS NE VOUS OUBLIERA PAS”',
           location: '巴黎戴高乐机场 · 巴黎',
+        },
+        {
+          src: './photos/2026-france-greece/may01-02-zakynthos-dusk-approach.webp',
+          aspect: 'portrait',
+          caption: '傍晚降落扎金索斯时舷窗外的海岛灯火与粉橘色暮云',
+          location: '扎金索斯上空 · 希腊',
         },
       ],
     },

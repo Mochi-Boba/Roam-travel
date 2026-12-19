@@ -785,6 +785,12 @@ export const trip2024AustriaHungary: TravelTrip = {
           location: '布莱德湖畔',
           aspect: 'portrait',
         },
+        {
+          src: './photos/2024-austria-hungary/day04-05-bled-castle-reflection.webp',
+          caption: '冬日枝桠框住悬崖顶上的布莱德城堡与湛蓝湖面倒影',
+          location: '布莱德城堡 · 布莱德湖',
+          aspect: 'portrait',
+        },
       ],
     },
     {
@@ -810,6 +816,12 @@ export const trip2024AustriaHungary: TravelTrip = {
           caption: '马卡特广场草坪上的雕塑剪影与灯火通明的圣三一教堂双塔',
           location: '萨尔茨堡老城',
           aspect: 'landscape',
+        },
+        {
+          src: './photos/2024-austria-hungary/day05-03-mozart-wohnhaus.webp',
+          caption: '夜色中暖灯映照的莫扎特故居石拱木门与门楣铭牌',
+          location: '莫扎特故居 · 萨尔茨堡',
+          aspect: 'portrait',
         },
       ],
     },

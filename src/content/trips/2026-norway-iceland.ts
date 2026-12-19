@@ -1028,6 +1028,18 @@ export const trip2026NorwayIceland: TravelTrip = {
       note: '清早告别橙金色的挪威晨曦，转机跨越北大西洋降落冰岛。提车驶入开阔迷蒙的火山苔原，先绕到褐红色火山渣岩围抱的凯里兹火山口湖边，一汪冷翡翠绿在阴天下冷得纯粹；再开向 Brúarfoss 蓝色秘境瀑布，从木桥往下看几乎不敢相信那是天然河流——奶蓝色激流正从乌黑玄武岩沟壑里涌出来。傍晚去盖歇尔看水柱轰然冲破蒸汽，路边和刘海遮眼的冰岛矮马打了个招呼，最后顶着狂风水雾站在双阶落差的黄金瀑布崖边。',
       photos: [
         {
+          src: './photos/2026-norway-iceland/day06-00-iceland-flight-sunrise.webp',
+          aspect: 'landscape',
+          caption: '清晨起飞飞向冰岛时舷窗外的金色云海日出与绵延山谷',
+          location: '北欧航线 · 飞往冰岛',
+        },
+        {
+          src: './photos/2026-norway-iceland/day06-00b-exit-to-iceland.webp',
+          aspect: 'portrait',
+          caption: '抵达凯夫拉维克机场迎面见到的深蓝“Exit to Iceland”轮廓路牌',
+          location: '凯夫拉维克国际机场 · 冰岛',
+        },
+        {
           src: './photos/2026-norway-iceland/day06-01-kerid-crater.webp',
           aspect: 'landscape',
           caption: '褐红火山壁与金黄草坡环抱着一池翡翠绿凯里兹湖水',
@@ -1079,6 +1091,12 @@ export const trip2026NorwayIceland: TravelTrip = {
           aspect: 'portrait',
           caption: '在荒原峡谷青苔悬壁旁涌出的乳青色溪流锡戈尔杜瀑布',
           location: '高地眼泪瀑布 · 冰岛',
+        },
+        {
+          src: './photos/2026-norway-iceland/day07-04b-highland-glacial-river.webp',
+          aspect: 'portrait',
+          caption: '黑色熔岩崖壁下奶蓝与灰褐双色交汇的内陆高地冰川河',
+          location: '冰岛内陆高地 · 冰岛',
         },
         {
           src: './photos/2026-norway-iceland/day07-05-vik-church.webp',

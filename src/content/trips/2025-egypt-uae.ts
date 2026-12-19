@@ -591,6 +591,12 @@ export const trip2025EgyptUae: TravelTrip = {
           location: '丹德拉哈托尔神庙',
           aspect: 'portrait',
         },
+        {
+          src: './photos/2025-egypt-uae/day04-05-dendera-exterior-capitals.webp',
+          caption: '湛蓝晴空下丹德拉神庙室外的女神柱头与砂岩浮雕外墙',
+          location: '丹德拉哈托尔神庙 · 丹德拉',
+          aspect: 'portrait',
+        },
       ],
     },
     {
@@ -711,6 +717,12 @@ export const trip2025EgyptUae: TravelTrip = {
           src: './photos/2025-egypt-uae/day07-03-seaworld-penguins.webp',
           caption: '冰屋极地展区里排排跳水游弋的企鹅',
           location: '阿布扎比海洋世界 · 亚斯岛',
+          aspect: 'portrait',
+        },
+        {
+          src: './photos/2025-egypt-uae/day07-04-seaworld-endless-ocean.webp',
+          caption: '阿布扎比海洋世界标志性的巨型圆形无尽海洋观景穹窗',
+          location: '阿布扎比海洋世界 · 阿布扎比',
           aspect: 'portrait',
         },
       ],

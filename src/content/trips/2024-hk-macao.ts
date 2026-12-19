@@ -441,6 +441,12 @@ export const trip2024HkMacao: TravelTrip = {
       note: '中午趁雨前再去走了一遍星光大道，和海边的香港电影金像奖女神与铜猪麦兜合影；下午从上环港澳码头登上红色双体喷射飞航，透过雨雾舷窗望见港珠澳大桥长桥一节节划破灰白海天。抵达澳门放好东西便走路穿进夜色老城——褪去白日喧闹的大三巴牌坊被底部暖光灯打亮得纤毫毕现，背后玻璃廊框进远处高楼灯影；顺着望德堂斜坡碎石小巷往下逛，每转过一盏欧式铸铁街灯，就能看见新葡京发着钴蓝光的尖顶矗立在窄街尽头，晚饭一锅浓香咖喱牛腩煲吃得暖意十足。',
       photos: [
         {
+          src: './photos/2024-hk-macao/day04-00-victoria-harbour-sailboat.webp',
+          caption: '阴云海面上驶过会展中心天际线前的单只白色帆船',
+          location: '星光大道 · 香港',
+          aspect: 'landscape',
+        },
+        {
           src: './photos/2024-hk-macao/day04-01-ruins-of-st-paul-night.webp',
           caption: '夜灯照亮花岗岩浮雕壁龛的大三巴牌坊与人潮散去的宽阔石阶',
           location: '大三巴牌坊 · 澳门',
@@ -455,6 +461,12 @@ export const trip2024HkMacao: TravelTrip = {
         {
           src: './photos/2024-hk-macao/day04-04-macau-cobble-alley.webp',
           caption: '静谧夜色下亮起暖黄街灯与蓝白葡式门牌的澳门碎石窄巷',
+          location: '澳门老城 · 澳门',
+          aspect: 'portrait',
+        },
+        {
+          src: './photos/2024-hk-macao/day04-05-macau-curry-offal.webp',
+          caption: '葡式花砖桌面上的热腾腾咖喱牛杂铜锅与木糠布丁',
           location: '澳门老城 · 澳门',
           aspect: 'portrait',
         },
@@ -533,6 +545,12 @@ export const trip2024HkMacao: TravelTrip = {
           caption: '暮色蓝调渐起时开始亮灯的莲花金顶新葡京与对面老葡京圆楼',
           location: '南湾 · 澳门半岛',
           aspect: 'portrait',
+        },
+        {
+          src: './photos/2024-hk-macao/day06-04-casino-lisboa-facade.webp',
+          caption: '经典彩色鸟笼灯牌与复古弧形立面的老葡京娱乐场',
+          location: '葡京娱乐场 · 澳门',
+          aspect: 'landscape',
         },
       ],
     },
