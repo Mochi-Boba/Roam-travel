@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowLeft,
   Bus,
@@ -10,8 +10,11 @@ import {
   TrainFront,
   X,
 } from 'lucide-react'
+import { TRIP_METAS, prefetchTripById } from '../content/trips'
 import { COUNTRY_BY_CODE } from '../data/countries'
-import type { TravelTrip } from '../types/travel'
+import type { TravelTrip, TripDay } from '../types/travel'
+import { getThumbSrc, preloadImage } from '../utils/imageUrl'
+import { buildTripSightPhotoIndex } from '../utils/sightPhotoMatch'
 import { EditorialPhotoGrid } from './EditorialPhotoGrid'
 import { HotelBadge } from './HotelBadge'
 import type { LightboxInput } from './PhotoLightbox'
@@ -37,20 +40,36 @@ function useIsDesktop(): boolean {
 
 interface TripDetailViewProps {
   trip: TravelTrip | null
+  initialDay?: number
   onBack: () => void
+  onOpenTrip: (tripId: string, dayNumber?: number) => void
   onOpenLightbox: (input: LightboxInput) => void
 }
 
 export function TripDetailView({
   trip,
+  initialDay,
   onBack,
+  onOpenTrip,
   onOpenLightbox,
 }: TripDetailViewProps) {
   const isDesktop = useIsDesktop()
+  const resolvedInitialDay = useMemo(() => {
+    if (!trip || !initialDay) return null
+    return trip.days.some((d) => d.day === initialDay) ? initialDay : null
+  }, [trip, initialDay])
+
   const [selectedDay, setSelectedDay] = useState<number | null>(
-    trip?.mapData ? null : (trip?.days[0]?.day ?? null)
+    resolvedInitialDay ?? (trip?.mapData ? null : (trip?.days[0]?.day ?? null))
   )
   const [mobileMapOpen, setMobileMapOpen] = useState(false)
+  const [mobileMapEverOpened, setMobileMapEverOpened] = useState(false)
+  const [hoveredSightId, setHoveredSightId] = useState<string | null>(null)
+  const [focusedSightRequest, setFocusedSightRequest] = useState<{
+    sightId: string
+    seq: number
+  } | null>(null)
+
   const heroRef = useRef<HTMLDivElement | null>(null)
   const dayBarRefs = useRef<Record<number, HTMLButtonElement | null>>({})
   const dayArticleRefs = useRef<Record<number, HTMLElement | null>>({})
@@ -58,18 +77,48 @@ export function TripDetailView({
   const overviewHoldDayRef = useRef<number | null>(null)
   const programmaticScrollUntilRef = useRef<number>(0)
 
-  // Reset when switching trips
+  const sightPhotoIndex = useMemo(
+    () => (trip ? buildTripSightPhotoIndex(trip) : null),
+    [trip]
+  )
+
+  const { prevTrip, nextTrip } = useMemo(() => {
+    if (!trip) return { prevTrip: null, nextTrip: null }
+    const idx = TRIP_METAS.findIndex((m) => m.id === trip.id)
+    if (idx === -1) return { prevTrip: null, nextTrip: null }
+    return {
+      prevTrip: idx > 0 ? TRIP_METAS[idx - 1] : null,
+      nextTrip: idx < TRIP_METAS.length - 1 ? TRIP_METAS[idx + 1] : null,
+    }
+  }, [trip])
+
+  // Reset when switching trips or navigating with a deep-link day
   useEffect(() => {
     const firstDay = trip?.days[0]?.day ?? null
-    setSelectedDay(trip?.mapData ? null : firstDay)
     setMobileMapOpen(false)
-    dayBarRefs.current = {}
-    dayArticleRefs.current = {}
-    currentObservedDayRef.current = null
+    setMobileMapEverOpened(false)
+    setHoveredSightId(null)
+    setFocusedSightRequest(null)
     overviewHoldDayRef.current = null
+
+    if (resolvedInitialDay !== null) {
+      setSelectedDay(resolvedInitialDay)
+      currentObservedDayRef.current = resolvedInitialDay
+      programmaticScrollUntilRef.current = Date.now() + 900
+      const rafId = window.requestAnimationFrame(() => {
+        dayArticleRefs.current[resolvedInitialDay]?.scrollIntoView({
+          behavior: 'auto',
+          block: 'start',
+        })
+      })
+      return () => window.cancelAnimationFrame(rafId)
+    }
+
+    setSelectedDay(trip?.mapData ? null : firstDay)
+    currentObservedDayRef.current = null
     programmaticScrollUntilRef.current = 0
     window.scrollTo({ top: 0, behavior: 'auto' })
-  }, [trip?.id, trip?.mapData])
+  }, [trip?.id, trip?.mapData, resolvedInitialDay])
 
   // Lock page scroll while mobile map sheet is open
   useEffect(() => {
@@ -167,12 +216,54 @@ export function TripDetailView({
     setSelectedDay(null)
   }, [])
 
+  const handleOpenMobileMap = useCallback(() => {
+    setMobileMapEverOpened(true)
+    setMobileMapOpen(true)
+  }, [])
+
   const handleMobileMapPickDay = useCallback(
     (day: number) => {
       setMobileMapOpen(false)
       handleJumpToDay(day)
     },
     [handleJumpToDay]
+  )
+
+  const handleLocatePhotoSight = useCallback(
+    (dayNumber: number, sightId: string) => {
+      overviewHoldDayRef.current = null
+      setSelectedDay(dayNumber)
+      currentObservedDayRef.current = dayNumber
+      if (!isDesktop) {
+        setMobileMapEverOpened(true)
+        setMobileMapOpen(true)
+      }
+      setFocusedSightRequest((prev) => ({
+        sightId,
+        seq: (prev?.seq ?? 0) + 1,
+      }))
+    },
+    [isDesktop]
+  )
+
+  const handleOpenSightPhoto = useCallback(
+    (day: TripDay, photoIndex: number) => {
+      if (!trip) return
+      onOpenLightbox({
+        photos: day.photos.map((p) => ({
+          src: p.src,
+          thumbSrc: getThumbSrc(p.src),
+          caption: p.caption || day.title,
+          location: p.location || day.stops?.[0] || '',
+          date: day.date,
+          dayNumber: day.day,
+          tripId: trip.id,
+          tripTitle: trip.title,
+        })),
+        initialIndex: photoIndex,
+      })
+    },
+    [trip, onOpenLightbox]
   )
 
   if (!trip) {
@@ -295,7 +386,7 @@ export function TripDetailView({
           {trip.mapData && (
             <button
               type="button"
-              onClick={() => setMobileMapOpen(true)}
+              onClick={handleOpenMobileMap}
               className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#E5DFD3] bg-[#FBF9F4] px-3 py-1.5 text-xs font-medium text-[#1E1B18] shadow-sm transition hover:border-[#C65B3B]/45 hover:text-[#C65B3B] lg:hidden"
               aria-label="打开路线地图"
             >
@@ -337,8 +428,11 @@ export function TripDetailView({
               <TripRouteMap
                 trip={trip}
                 selectedDay={selectedDay}
+                hoveredSightId={hoveredSightId}
+                focusedSightRequest={focusedSightRequest}
                 onResetOverview={handleOverviewMode}
                 onMapPickDay={handleJumpToDay}
+                onOpenSightPhoto={handleOpenSightPhoto}
               />
             </div>
           </div>
@@ -422,6 +516,9 @@ export function TripDetailView({
                     photos={day.photos}
                     day={day}
                     trip={trip}
+                    sightByPhotoKey={sightPhotoIndex?.sightByPhotoKey}
+                    onHoverPhotoSight={setHoveredSightId}
+                    onLocatePhotoSight={trip.mapData ? handleLocatePhotoSight : undefined}
                     onOpenLightbox={onOpenLightbox}
                   />
                 )}
@@ -431,9 +528,78 @@ export function TripDetailView({
         </div>
       </div>
 
-      {/* Mobile Full-Screen Route Map Sheet */}
-      {trip.mapData && !isDesktop && mobileMapOpen && (
-        <div className="fixed inset-0 z-40 flex flex-col bg-[#F6F3EC] lg:hidden">
+      {/* Prev / Next Trip Navigation (left = older, right = newer) */}
+      {(prevTrip || nextTrip) && (
+        <nav
+          aria-label="切换旅程"
+          className="mt-12 grid grid-cols-1 gap-4 border-t border-[#E5DFD3] pt-8 sm:grid-cols-2"
+        >
+          {nextTrip ? (
+            <button
+              type="button"
+              onMouseEnter={() => {
+                prefetchTripById(nextTrip.id)
+                preloadImage(nextTrip.heroCover || nextTrip.cover)
+              }}
+              onFocus={() => {
+                prefetchTripById(nextTrip.id)
+                preloadImage(nextTrip.heroCover || nextTrip.cover)
+              }}
+              onClick={() => onOpenTrip(nextTrip.id)}
+              className="card-editorial group flex items-center gap-3 rounded-2xl p-5 text-left transition hover:-translate-y-0.5 hover:border-[#C65B3B]/45"
+            >
+              <ChevronLeft className="h-5 w-5 shrink-0 text-[#8E8579] transition group-hover:-translate-x-0.5 group-hover:text-[#C65B3B]" />
+              <div className="min-w-0">
+                <div className="text-[11px] font-medium text-[#8E8579]">
+                  上一趟 · {nextTrip.seasonLabel}
+                </div>
+                <div className="mt-1 truncate font-serif-editorial text-base font-bold text-[#1E1B18] transition group-hover:text-[#C65B3B]">
+                  {nextTrip.title}
+                </div>
+              </div>
+            </button>
+          ) : (
+            <div className="hidden sm:block" />
+          )}
+
+          {prevTrip && (
+            <button
+              type="button"
+              onMouseEnter={() => {
+                prefetchTripById(prevTrip.id)
+                preloadImage(prevTrip.heroCover || prevTrip.cover)
+              }}
+              onFocus={() => {
+                prefetchTripById(prevTrip.id)
+                preloadImage(prevTrip.heroCover || prevTrip.cover)
+              }}
+              onClick={() => onOpenTrip(prevTrip.id)}
+              className="card-editorial group flex items-center justify-end gap-3 rounded-2xl p-5 text-right transition hover:-translate-y-0.5 hover:border-[#C65B3B]/45"
+            >
+              <div className="min-w-0">
+                <div className="text-[11px] font-medium text-[#8E8579]">
+                  下一趟 · {prevTrip.seasonLabel}
+                </div>
+                <div className="mt-1 truncate font-serif-editorial text-base font-bold text-[#1E1B18] transition group-hover:text-[#C65B3B]">
+                  {prevTrip.title}
+                </div>
+              </div>
+              <ChevronRight className="h-5 w-5 shrink-0 text-[#8E8579] transition group-hover:translate-x-0.5 group-hover:text-[#C65B3B]" />
+            </button>
+          )}
+        </nav>
+      )}
+
+      {/* Keep-Alive Mobile Full-Screen Route Map Sheet */}
+      {trip.mapData && !isDesktop && mobileMapEverOpened && (
+        <div
+          aria-hidden={!mobileMapOpen}
+          className={`fixed inset-0 z-40 flex flex-col bg-[#F6F3EC] transition-opacity duration-200 lg:hidden ${
+            mobileMapOpen
+              ? 'pointer-events-auto opacity-100'
+              : 'pointer-events-none invisible opacity-0'
+          }`}
+        >
           <div className="flex items-center justify-between border-b border-[#E5DFD3] bg-[#FBF9F4] px-4 py-3">
             <div className="flex items-center gap-2 text-sm font-semibold text-[#1E1B18]">
               <MapIcon className="h-4 w-4 text-[#C65B3B]" />
@@ -457,8 +623,15 @@ export function TripDetailView({
             <TripRouteMap
               trip={trip}
               selectedDay={selectedDay}
+              hoveredSightId={hoveredSightId}
+              focusedSightRequest={focusedSightRequest}
+              isVisible={mobileMapOpen}
               onResetOverview={handleOverviewMode}
               onMapPickDay={handleMobileMapPickDay}
+              onOpenSightPhoto={(day, idx) => {
+                setMobileMapOpen(false)
+                handleOpenSightPhoto(day, idx)
+              }}
             />
           </div>
         </div>

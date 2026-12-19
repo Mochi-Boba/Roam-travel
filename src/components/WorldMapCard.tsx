@@ -1,20 +1,53 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { geoNaturalEarth1, geoPath } from 'd3-geo'
 import type { GeoPermissibleObjects } from 'd3-geo'
+import { Minus, Plus, RotateCcw } from 'lucide-react'
 import { CONTINENT_BY_ID, COUNTRY_BY_CODE } from '../data/countries'
 import { MICROSTATE_COUNTRIES, WORLD_FEATURES } from '../data/worldMap'
-import type { CountryInfo, TripMeta } from '../types/travel'
+import type { ContinentId, CountryInfo, TripMeta } from '../types/travel'
 
 interface WorldMapCardProps {
   visitedCodeSet: Set<string>
   tripsByCountry: Map<string, TripMeta[]>
+  focusedContinent?: ContinentId | null
+  onClearContinentFocus?: () => void
   onSelectVisitedCountry: (country: CountryInfo) => void
+}
+
+interface MapTransform {
+  k: number
+  tx: number
+  ty: number
 }
 
 const SVG_WIDTH = 900
 const SVG_HEIGHT = 440
+const IDENTITY_TRANSFORM: MapTransform = { k: 1, tx: 0, ty: 0 }
+const MIN_SCALE = 1
+const MAX_SCALE = 6
 
-const { STATIC_MAP_PATHS, STATIC_MICRO_DOTS } = (() => {
+const CONTINENT_BBOXES: Record<ContinentId, [[number, number], [number, number]]> = {
+  europe: [[-25, 71], [42, 34]],
+  asia: [[25, 58], [150, -10]],
+  africa: [[-20, 38], [54, -36]],
+  north_america: [[-168, 72], [-52, 7]],
+  south_america: [[-84, 14], [-32, -57]],
+  oceania: [[110, 0], [180, -48]],
+}
+
+function clampTransform(next: MapTransform): MapTransform {
+  const k = Math.min(MAX_SCALE, Math.max(MIN_SCALE, next.k))
+  if (k <= 1.001) return IDENTITY_TRANSFORM
+  const minTx = SVG_WIDTH - SVG_WIDTH * k
+  const minTy = SVG_HEIGHT - SVG_HEIGHT * k
+  return {
+    k,
+    tx: Math.min(0, Math.max(minTx, next.tx)),
+    ty: Math.min(0, Math.max(minTy, next.ty)),
+  }
+}
+
+const { STATIC_MAP_PATHS, STATIC_MICRO_DOTS, CONTINENT_TRANSFORMS } = (() => {
   const fc = {
     type: 'FeatureCollection' as const,
     features: WORLD_FEATURES.map((entry) => entry.feature),
@@ -45,12 +78,57 @@ const { STATIC_MAP_PATHS, STATIC_MICRO_DOTS } = (() => {
       : null
   }).filter((item): item is { country: CountryInfo; cx: number; cy: number } => item !== null)
 
-  return { STATIC_MAP_PATHS: computedPaths, STATIC_MICRO_DOTS: dots }
+  const continentTransforms = {} as Record<ContinentId, MapTransform>
+  for (const [id, [[lonMin, latMax], [lonMax, latMin]]] of Object.entries(
+    CONTINENT_BBOXES
+  ) as Array<[ContinentId, [[number, number], [number, number]]]>) {
+    const samples: Array<[number, number]> = [
+      [lonMin, latMax],
+      [lonMax, latMax],
+      [lonMin, latMin],
+      [lonMax, latMin],
+      [(lonMin + lonMax) / 2, latMax],
+      [(lonMin + lonMax) / 2, latMin],
+      [lonMin, (latMax + latMin) / 2],
+      [lonMax, (latMax + latMin) / 2],
+    ]
+    let minX = Infinity
+    let maxX = -Infinity
+    let minY = Infinity
+    let maxY = -Infinity
+    for (const pt of samples) {
+      const p = proj(pt)
+      if (!p) continue
+      if (p[0] < minX) minX = p[0]
+      if (p[0] > maxX) maxX = p[0]
+      if (p[1] < minY) minY = p[1]
+      if (p[1] > maxY) maxY = p[1]
+    }
+    const bw = Math.max(40, maxX - minX)
+    const bh = Math.max(40, maxY - minY)
+    const cx = (minX + maxX) / 2
+    const cy = (minY + maxY) / 2
+    const rawK = Math.min(SVG_WIDTH / (bw * 1.12), SVG_HEIGHT / (bh * 1.12))
+    const k = Math.min(5.2, Math.max(1, rawK))
+    continentTransforms[id] = clampTransform({
+      k,
+      tx: SVG_WIDTH / 2 - cx * k,
+      ty: SVG_HEIGHT / 2 - cy * k,
+    })
+  }
+
+  return {
+    STATIC_MAP_PATHS: computedPaths,
+    STATIC_MICRO_DOTS: dots,
+    CONTINENT_TRANSFORMS: continentTransforms,
+  }
 })()
 
 interface WorldMapSvgProps {
   visitedCodeSet: Set<string>
   tripsByCountry: Map<string, TripMeta[]>
+  transform: MapTransform
+  isDragging: boolean
   svgRef: React.RefObject<SVGSVGElement | null>
   onPointerDownSvg: (e: React.PointerEvent<SVGSVGElement>) => void
   onHoverCode: (code: string | null, e: React.MouseEvent<SVGSVGElement>) => void
@@ -60,11 +138,17 @@ interface WorldMapSvgProps {
 const WorldMapSvg = memo(function WorldMapSvg({
   visitedCodeSet,
   tripsByCountry,
+  transform,
+  isDragging,
   svgRef,
   onPointerDownSvg,
   onHoverCode,
   onTapOrClickCode,
 }: WorldMapSvgProps) {
+  const dotScale = Math.pow(transform.k, 0.55)
+  const baseDotRadius = 3.6 / dotScale
+  const dotStroke = 1.1 / dotScale
+
   const handleMouseOver = (e: React.MouseEvent<SVGSVGElement>) => {
     const target = (e.target as Element | null)?.closest<SVGElement>('[data-code]')
     onHoverCode(target?.dataset.code ?? null, e)
@@ -79,14 +163,19 @@ const WorldMapSvg = memo(function WorldMapSvg({
     <svg
       ref={svgRef}
       viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
-      className="h-auto w-full select-none overflow-visible"
+      className={`h-auto w-full select-none overflow-hidden ${
+        transform.k > 1.02 ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : ''
+      }`}
       role="img"
       aria-label="世界旅行足迹地图"
       onPointerDown={onPointerDownSvg}
       onMouseOver={handleMouseOver}
       onClick={handleClick}
     >
-      <g>
+      <g
+        transform={`translate(${transform.tx} ${transform.ty}) scale(${transform.k})`}
+        className={isDragging ? 'transition-none' : 'transition-transform duration-300 ease-out'}
+      >
         {STATIC_MAP_PATHS.map(({ key, d, country }) => {
           const isVisited = country ? visitedCodeSet.has(country.code) : false
           const hasTrips = Boolean(
@@ -100,6 +189,7 @@ const WorldMapSvg = memo(function WorldMapSvg({
               data-code={country?.code}
               stroke="#FBF9F4"
               strokeWidth={0.85}
+              vectorEffect="non-scaling-stroke"
               className={
                 country
                   ? `${isVisited ? 'world-map-country-visited' : 'world-map-country'} ${
@@ -121,9 +211,9 @@ const WorldMapSvg = memo(function WorldMapSvg({
               data-code={country.code}
               cx={cx}
               cy={cy}
-              r={3.6}
+              r={baseDotRadius}
               stroke="#FBF9F4"
-              strokeWidth={1.1}
+              strokeWidth={dotStroke}
               className={`world-map-dot ${hasTrips ? 'cursor-pointer' : 'cursor-default'}`}
             />
           )
@@ -136,10 +226,15 @@ const WorldMapSvg = memo(function WorldMapSvg({
 export const WorldMapCard = memo(function WorldMapCard({
   visitedCodeSet,
   tripsByCountry,
+  focusedContinent = null,
+  onClearContinentFocus,
   onSelectVisitedCountry,
 }: WorldMapCardProps) {
   const [hoveredCountry, setHoveredCountry] = useState<CountryInfo | null>(null)
   const [isTouchActive, setIsTouchActive] = useState(false)
+  const [transform, setTransform] = useState<MapTransform>(IDENTITY_TRANSFORM)
+  const [isDragging, setIsDragging] = useState(false)
+
   const containerRef = useRef<HTMLDivElement | null>(null)
   const svgRef = useRef<SVGSVGElement | null>(null)
   const tooltipRef = useRef<HTMLDivElement | null>(null)
@@ -148,6 +243,35 @@ export const WorldMapCard = memo(function WorldMapCard({
   const moveRafRef = useRef<number | null>(null)
   const hoveredCodeRef = useRef<string | null>(null)
   const lastPointerTypeRef = useRef<'mouse' | 'touch'>('mouse')
+  const transformRef = useRef<MapTransform>(transform)
+  const dotRadiusScaleRef = useRef<number>(1)
+
+  const dragRef = useRef<{
+    pointerId: number
+    startClientX: number
+    startClientY: number
+    startTx: number
+    startTy: number
+    moved: boolean
+  } | null>(null)
+  const suppressClickRef = useRef(false)
+  const pinchRef = useRef<{
+    startDist: number
+    startTransform: MapTransform
+    midSvgX: number
+    midSvgY: number
+  } | null>(null)
+
+  transformRef.current = transform
+  dotRadiusScaleRef.current = Math.pow(transform.k, 0.55)
+
+  useEffect(() => {
+    if (focusedContinent) {
+      setTransform(CONTINENT_TRANSFORMS[focusedContinent])
+    } else {
+      setTransform(IDENTITY_TRANSFORM)
+    }
+  }, [focusedContinent])
 
   useEffect(() => {
     return () => {
@@ -157,16 +281,44 @@ export const WorldMapCard = memo(function WorldMapCard({
     }
   }, [])
 
+  const clientToSvgPoint = useCallback((clientX: number, clientY: number) => {
+    const svg = svgRef.current
+    if (!svg) return { x: SVG_WIDTH / 2, y: SVG_HEIGHT / 2 }
+    const rect = svg.getBoundingClientRect()
+    if (rect.width === 0 || rect.height === 0) {
+      return { x: SVG_WIDTH / 2, y: SVG_HEIGHT / 2 }
+    }
+    return {
+      x: ((clientX - rect.left) / rect.width) * SVG_WIDTH,
+      y: ((clientY - rect.top) / rect.height) * SVG_HEIGHT,
+    }
+  }, [])
+
+  const zoomAtSvgPoint = useCallback((factor: number, svgX: number, svgY: number) => {
+    setTransform((prev) => {
+      const nextK = Math.min(MAX_SCALE, Math.max(MIN_SCALE, prev.k * factor))
+      if (nextK <= 1.001) return IDENTITY_TRANSFORM
+      const worldX = (svgX - prev.tx) / prev.k
+      const worldY = (svgY - prev.ty) / prev.k
+      return clampTransform({
+        k: nextK,
+        tx: svgX - worldX * nextK,
+        ty: svgY - worldY * nextK,
+      })
+    })
+  }, [])
+
   const setDomHoverState = useCallback((code: string | null) => {
     const svg = svgRef.current
     const prev = hoveredCodeRef.current
     if (prev === code) return
 
+    const scale = dotRadiusScaleRef.current
     if (svg && prev) {
       svg.querySelectorAll(`[data-code="${prev}"]`).forEach((el) => {
         el.classList.remove('is-hovered')
         if (el.tagName.toLowerCase() === 'circle') {
-          el.setAttribute('r', '3.6')
+          el.setAttribute('r', String(3.6 / scale))
         }
       })
     }
@@ -177,7 +329,7 @@ export const WorldMapCard = memo(function WorldMapCard({
       svg.querySelectorAll(`[data-code="${code}"]`).forEach((el) => {
         el.classList.add('is-hovered')
         if (el.tagName.toLowerCase() === 'circle') {
-          el.setAttribute('r', '5')
+          el.setAttribute('r', String(5 / scale))
         }
       })
     }
@@ -210,15 +362,166 @@ export const WorldMapCard = memo(function WorldMapCard({
     }
   }, [])
 
-  const handlePointerDownSvg = useCallback(
-    (e: React.PointerEvent<SVGSVGElement>) => {
-      lastPointerTypeRef.current = e.pointerType === 'touch' ? 'touch' : 'mouse'
-    },
-    []
-  )
+  const handlePointerDownSvg = useCallback((e: React.PointerEvent<SVGSVGElement>) => {
+    lastPointerTypeRef.current = e.pointerType === 'touch' ? 'touch' : 'mouse'
+    if (e.pointerType === 'touch') return
+    if (e.button !== 0 || transformRef.current.k <= 1.02) return
+
+    dragRef.current = {
+      pointerId: e.pointerId,
+      startClientX: e.clientX,
+      startClientY: e.clientY,
+      startTx: transformRef.current.tx,
+      startTy: transformRef.current.ty,
+      moved: false,
+    }
+    suppressClickRef.current = false
+  }, [])
+
+  const handlePointerMoveWrapper = (e: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current
+    if (!drag || drag.pointerId !== e.pointerId) return
+    const svg = svgRef.current
+    if (!svg) return
+
+    const dx = e.clientX - drag.startClientX
+    const dy = e.clientY - drag.startClientY
+    if (!drag.moved && Math.hypot(dx, dy) > 6) {
+      drag.moved = true
+      suppressClickRef.current = true
+      setIsDragging(true)
+      setDomHoverState(null)
+      setHoveredCountry(null)
+    }
+    if (!drag.moved) return
+
+    const rect = svg.getBoundingClientRect()
+    if (rect.width === 0 || rect.height === 0) return
+    const ratioX = SVG_WIDTH / rect.width
+    const ratioY = SVG_HEIGHT / rect.height
+
+    setTransform(
+      clampTransform({
+        k: transformRef.current.k,
+        tx: drag.startTx + dx * ratioX,
+        ty: drag.startTy + dy * ratioY,
+      })
+    )
+  }
+
+  const endPointerDrag = () => {
+    if (dragRef.current) {
+      dragRef.current = null
+      setIsDragging(false)
+    }
+  }
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length === 2) {
+      const [t1, t2] = [e.touches[0], e.touches[1]]
+      const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY)
+      const mid = clientToSvgPoint(
+        (t1.clientX + t2.clientX) / 2,
+        (t1.clientY + t2.clientY) / 2
+      )
+      pinchRef.current = {
+        startDist: Math.max(10, dist),
+        startTransform: transformRef.current,
+        midSvgX: mid.x,
+        midSvgY: mid.y,
+      }
+      setIsDragging(true)
+      setDomHoverState(null)
+      setHoveredCountry(null)
+    } else if (e.touches.length === 1 && transformRef.current.k > 1.02) {
+      const t = e.touches[0]
+      dragRef.current = {
+        pointerId: -1,
+        startClientX: t.clientX,
+        startClientY: t.clientY,
+        startTx: transformRef.current.tx,
+        startTy: transformRef.current.ty,
+        moved: false,
+      }
+      suppressClickRef.current = false
+    }
+  }
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length === 2 && pinchRef.current) {
+      const [t1, t2] = [e.touches[0], e.touches[1]]
+      const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY)
+      const { startDist, startTransform, midSvgX, midSvgY } = pinchRef.current
+      const nextK = Math.min(
+        MAX_SCALE,
+        Math.max(MIN_SCALE, startTransform.k * (dist / startDist))
+      )
+      const worldX = (midSvgX - startTransform.tx) / startTransform.k
+      const worldY = (midSvgY - startTransform.ty) / startTransform.k
+      setTransform(
+        clampTransform({
+          k: nextK,
+          tx: midSvgX - worldX * nextK,
+          ty: midSvgY - worldY * nextK,
+        })
+      )
+      suppressClickRef.current = true
+      return
+    }
+
+    if (e.touches.length === 1 && dragRef.current?.pointerId === -1) {
+      const t = e.touches[0]
+      const drag = dragRef.current
+      const svg = svgRef.current
+      if (!svg) return
+      const dx = t.clientX - drag.startClientX
+      const dy = t.clientY - drag.startClientY
+      if (!drag.moved && Math.hypot(dx, dy) > 6) {
+        drag.moved = true
+        suppressClickRef.current = true
+        setIsDragging(true)
+        setDomHoverState(null)
+        setHoveredCountry(null)
+      }
+      if (!drag.moved) return
+      const rect = svg.getBoundingClientRect()
+      if (rect.width === 0 || rect.height === 0) return
+      setTransform(
+        clampTransform({
+          k: transformRef.current.k,
+          tx: drag.startTx + dx * (SVG_WIDTH / rect.width),
+          ty: drag.startTy + dy * (SVG_HEIGHT / rect.height),
+        })
+      )
+    }
+  }
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length < 2) {
+      pinchRef.current = null
+    }
+    if (e.touches.length === 0) {
+      dragRef.current = null
+      setIsDragging(false)
+    }
+  }
+
+  const handleDoubleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const pt = clientToSvgPoint(e.clientX, e.clientY)
+    if (transformRef.current.k >= 4.9) {
+      setTransform(IDENTITY_TRANSFORM)
+      onClearContinentFocus?.()
+    } else {
+      zoomAtSvgPoint(1.8, pt.x, pt.y)
+    }
+  }
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (hoveredCodeRef.current === null || lastPointerTypeRef.current === 'touch') {
+    if (
+      isDragging ||
+      hoveredCodeRef.current === null ||
+      lastPointerTypeRef.current === 'touch'
+    ) {
       return
     }
     pendingClientRef.current = { x: e.clientX, y: e.clientY }
@@ -239,7 +542,7 @@ export const WorldMapCard = memo(function WorldMapCard({
 
   const handleHoverCode = useCallback(
     (code: string | null, e: React.MouseEvent<SVGSVGElement>) => {
-      if (lastPointerTypeRef.current === 'touch') return
+      if (lastPointerTypeRef.current === 'touch' || dragRef.current?.moved) return
       if (!code) {
         if (hoveredCodeRef.current !== null) {
           setDomHoverState(null)
@@ -261,6 +564,10 @@ export const WorldMapCard = memo(function WorldMapCard({
 
   const handleTapOrClickCode = useCallback(
     (code: string | null, e: React.MouseEvent<SVGSVGElement>) => {
+      if (suppressClickRef.current) {
+        suppressClickRef.current = false
+        return
+      }
       const country = code ? COUNTRY_BY_CODE[code] ?? null : null
       const hasTrips = Boolean(
         country && (tripsByCountry.get(country.code)?.length ?? 0) > 0
@@ -312,13 +619,28 @@ export const WorldMapCard = memo(function WorldMapCard({
   const isHoveredVisited = hoveredCountry
     ? visitedCodeSet.has(hoveredCountry.code)
     : false
+  const isZoomedOrFocused = transform.k > 1.05 || focusedContinent !== null
+
+  const handleReset = () => {
+    setTransform(IDENTITY_TRANSFORM)
+    onClearContinentFocus?.()
+  }
 
   return (
     <div
       ref={containerRef}
       className="card-editorial relative flex h-full flex-col justify-center overflow-hidden rounded-2xl p-4 sm:p-6"
+      style={{ touchAction: transform.k > 1.02 ? 'none' : 'pan-y pinch-zoom' }}
+      onPointerMove={handlePointerMoveWrapper}
+      onPointerUp={endPointerDrag}
+      onPointerCancel={endPointerDrag}
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+      onDoubleClick={handleDoubleClick}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => {
+        endPointerDrag()
         if (moveRafRef.current !== null) {
           window.cancelAnimationFrame(moveRafRef.current)
           moveRafRef.current = null
@@ -333,11 +655,57 @@ export const WorldMapCard = memo(function WorldMapCard({
       <WorldMapSvg
         visitedCodeSet={visitedCodeSet}
         tripsByCountry={tripsByCountry}
+        transform={transform}
+        isDragging={isDragging}
         svgRef={svgRef}
         onPointerDownSvg={handlePointerDownSvg}
         onHoverCode={handleHoverCode}
         onTapOrClickCode={handleTapOrClickCode}
       />
+
+      {/* Compact top-right zoom controls */}
+      <div
+        className="absolute right-3 top-3 z-10 flex flex-col gap-1 sm:right-4 sm:top-4"
+        onDoubleClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          onClick={() => zoomAtSvgPoint(1.5, SVG_WIDTH / 2, SVG_HEIGHT / 2)}
+          disabled={transform.k >= MAX_SCALE - 0.05}
+          className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E5DFD3] bg-[#FBF9F4]/95 text-[#1E1B18] shadow-sm transition hover:bg-white disabled:opacity-40"
+          title="放大地图"
+          aria-label="放大世界地图"
+        >
+          <Plus className="h-3.5 w-3.5" />
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            if (transform.k / 1.5 <= 1.05) {
+              handleReset()
+            } else {
+              zoomAtSvgPoint(1 / 1.5, SVG_WIDTH / 2, SVG_HEIGHT / 2)
+            }
+          }}
+          disabled={transform.k <= 1.02}
+          className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E5DFD3] bg-[#FBF9F4]/95 text-[#1E1B18] shadow-sm transition hover:bg-white disabled:opacity-40"
+          title="缩小地图"
+          aria-label="缩小世界地图"
+        >
+          <Minus className="h-3.5 w-3.5" />
+        </button>
+        {isZoomedOrFocused && (
+          <button
+            type="button"
+            onClick={handleReset}
+            className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E5DFD3] bg-[#FBF9F4]/95 text-[#C65B3B] shadow-sm transition hover:bg-white"
+            title="复位全球视图"
+            aria-label="复位全球视图"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+          </button>
+        )}
+      </div>
 
       {hoveredCountry && (
         <div

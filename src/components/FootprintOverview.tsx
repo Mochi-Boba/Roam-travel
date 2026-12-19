@@ -29,6 +29,7 @@ export function FootprintOverview({
 }: FootprintOverviewProps) {
   const [selectedYear, setSelectedYear] = useState<string>('ALL')
   const [selectedContinent, setSelectedContinent] = useState<ContinentId | 'ALL'>('ALL')
+  const [focusedContinent, setFocusedContinent] = useState<ContinentId | null>(null)
 
   const availableContinents = useMemo(() => {
     const ids = new Set<ContinentId>()
@@ -98,29 +99,48 @@ export function FootprintOverview({
             </div>
           </div>
 
-          {/* 6 Continent Progress Bars (Style B rhythm, Style A terracotta ink) */}
-          <div className="mt-6 space-y-3">
-            {stats.continentBars.map((bar) => (
-              <div key={bar.id}>
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-[#3A3530]">
-                    {bar.nameZh}{' '}
-                    <span className="font-normal text-[#8E8579]">{bar.nameEn}</span>
-                  </span>
-                  <span className="tabular-nums text-[#6E665C]">
-                    {bar.visited} / {bar.total}
-                  </span>
-                </div>
-                <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#EAE3D7]">
-                  <div
-                    className="h-full rounded-full bg-[#C65B3B] transition-all duration-500"
-                    style={{
-                      width: `${bar.visited > 0 ? Math.max(4, bar.percent) : 0}%`,
-                    }}
-                  />
-                </div>
-              </div>
-            ))}
+          {/* 6 Continent Progress Bars (click to zoom map to continent) */}
+          <div className="mt-6 space-y-1.5">
+            {stats.continentBars.map((bar) => {
+              const isFocused = focusedContinent === bar.id
+              return (
+                <button
+                  key={bar.id}
+                  type="button"
+                  onClick={() =>
+                    setFocusedContinent((prev) => (prev === bar.id ? null : bar.id))
+                  }
+                  aria-pressed={isFocused}
+                  className={`block w-full rounded-xl px-2.5 py-1.5 text-left transition ${
+                    isFocused
+                      ? 'bg-[#C65B3B]/10 ring-1 ring-[#C65B3B]/25'
+                      : 'hover:bg-[#EFEAE0]/70'
+                  }`}
+                >
+                  <div className="flex items-center justify-between text-xs">
+                    <span
+                      className={`font-medium ${
+                        isFocused ? 'text-[#9A4026]' : 'text-[#3A3530]'
+                      }`}
+                    >
+                      {bar.nameZh}{' '}
+                      <span className="font-normal text-[#8E8579]">{bar.nameEn}</span>
+                    </span>
+                    <span className="tabular-nums text-[#6E665C]">
+                      {bar.visited} / {bar.total}
+                    </span>
+                  </div>
+                  <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#EAE3D7]">
+                    <div
+                      className="h-full rounded-full bg-[#C65B3B] transition-all duration-500"
+                      style={{
+                        width: `${bar.visited > 0 ? Math.max(4, bar.percent) : 0}%`,
+                      }}
+                    />
+                  </div>
+                </button>
+              )
+            })}
           </div>
         </div>
 
@@ -129,6 +149,8 @@ export function FootprintOverview({
           <WorldMapCard
             visitedCodeSet={stats.visitedCodeSet}
             tripsByCountry={stats.tripsByCountry}
+            focusedContinent={focusedContinent}
+            onClearContinentFocus={() => setFocusedContinent(null)}
             onSelectVisitedCountry={onOpenTripsForCountry}
           />
         </div>

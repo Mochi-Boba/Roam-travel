@@ -33,6 +33,7 @@ export interface DayPhoto {
   caption?: string
   location?: string
   aspect?: 'landscape' | 'portrait' | 'square'
+  sightId?: string
 }
 
 export type TransportMode = 'bus' | 'train' | 'flight' | 'walk'

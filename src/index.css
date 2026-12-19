@@ -86,6 +86,41 @@
   contain-intrinsic-size: auto 340px;
 }
 
+/* Desktop hover reveals full caption; touch devices show a compact 1-line location pill */
+.photo-caption-overlay {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.group:hover .photo-caption-overlay,
+.group:focus-visible .photo-caption-overlay {
+  opacity: 1;
+}
+
+.photo-locate-btn {
+  opacity: 0;
+  transition: opacity 180ms ease, background-color 180ms ease;
+}
+
+.group:hover .photo-locate-btn,
+.group:focus-within .photo-locate-btn {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .photo-caption-overlay {
+    opacity: 1;
+  }
+
+  .photo-caption-detail {
+    display: none;
+  }
+
+  .photo-locate-btn {
+    opacity: 0.9;
+  }
+}
+
 /* Subtle warm scrollbars */
 ::-webkit-scrollbar {
   width: 8px;

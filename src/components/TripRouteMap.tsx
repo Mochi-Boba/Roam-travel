@@ -1,8 +1,10 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
-import { Compass, Maximize2, Minus, Plus } from 'lucide-react'
-import type { TravelTrip } from '../types/travel'
+import { Compass, Expand, Maximize2, Minus, Plus, X } from 'lucide-react'
+import type { TravelTrip, TripDay } from '../types/travel'
+import { getThumbSrc } from '../utils/imageUrl'
+import { buildTripSightPhotoIndex } from '../utils/sightPhotoMatch'
 import {
   buildCurvedLatLngs,
   computeLabelRect,
@@ -16,18 +18,38 @@ import {
 interface TripRouteMapProps {
   trip: TravelTrip
   selectedDay: number | null
+  hoveredSightId?: string | null
+  focusedSightRequest?: { sightId: string; seq: number } | null
+  isVisible?: boolean
   onResetOverview: () => void
   onMapPickDay: (day: number) => void
+  onOpenSightPhoto?: (day: TripDay, photoIndex: number) => void
   className?: string
 }
 
 const OVERVIEW_MAX_ZOOM = 7
+const ESRI_TILE_URL =
+  'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}'
+const CARTO_FALLBACK_URL =
+  'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png'
+
+function escapeHtml(raw: string): string {
+  return raw
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
 
 export const TripRouteMap = memo(function TripRouteMap({
   trip,
   selectedDay,
+  hoveredSightId = null,
+  focusedSightRequest = null,
+  isVisible = true,
   onResetOverview,
   onMapPickDay,
+  onOpenSightPhoto,
   className = '',
 }: TripRouteMapProps) {
   const mapData = trip.mapData
@@ -35,16 +57,30 @@ export const TripRouteMap = memo(function TripRouteMap({
   const wrapperRef = useRef<HTMLDivElement | null>(null)
   const containerRef = useRef<HTMLDivElement | null>(null)
   const mapRef = useRef<L.Map | null>(null)
+  const tileLayerRef = useRef<L.TileLayer | null>(null)
   const routeLayerRef = useRef<L.LayerGroup | null>(null)
   const markerLayerRef = useRef<L.LayerGroup | null>(null)
   const sightLayerRef = useRef<L.LayerGroup | null>(null)
   const hasFittedInitialRef = useRef(false)
+  const needsRefitOnShowRef = useRef(false)
+  const prevVisibleRef = useRef(isVisible)
+  const selectedSightIdRef = useRef<string | null>(null)
   const onMapPickDayRef = useRef(onMapPickDay)
+  const onOpenSightPhotoRef = useRef(onOpenSightPhoto)
   onMapPickDayRef.current = onMapPickDay
+  onOpenSightPhotoRef.current = onOpenSightPhoto
 
   const [zoomLevel, setZoomLevel] = useState<number>(6)
   const [selectedSightId, setSelectedSightId] = useState<string | null>(null)
-  const [tileErrorCount, setTileErrorCount] = useState<number>(0)
+  const [usingFallbackTiles, setUsingFallbackTiles] = useState(false)
+  const [fallbackErrorCount, setFallbackErrorCount] = useState(0)
+
+  selectedSightIdRef.current = selectedSightId
+
+  const { photoBySightId } = useMemo(
+    () => buildTripSightPhotoIndex(trip),
+    [trip]
+  )
 
   const primaryWaypoints = useMemo(
     () => (mapData ? mapData.waypoints.filter((w) => w.kind !== 'sight') : []),
@@ -101,16 +137,25 @@ export const TripRouteMap = memo(function TripRouteMap({
     return mapData.segments.filter((s) => s.day === selectedDay).length === 0
   }, [mapData, selectedDay, activeDaySights.length])
 
+  const selectedSightMatch = useMemo(() => {
+    if (!selectedSightId) return null
+    const wp = sightWaypoints.find((w) => w.id === selectedSightId)
+    const match = photoBySightId.get(selectedSightId)
+    if (!wp || !match) return null
+    return { wp, match }
+  }, [selectedSightId, sightWaypoints, photoBySightId])
+
   // Clear selected landmark when switching days or trips
   useEffect(() => {
     setSelectedSightId(null)
   }, [selectedDay, trip.id])
 
-  // Initialize Leaflet map + ResizeObserver
+  // Initialize Leaflet map + ResizeObserver + Esri basemap with auto-fallback tracking
   useEffect(() => {
     if (!containerRef.current || !mapData) return
 
-    setTileErrorCount(0)
+    setUsingFallbackTiles(false)
+    setFallbackErrorCount(0)
 
     const map = L.map(containerRef.current, {
       zoomControl: false,
@@ -118,23 +163,33 @@ export const TripRouteMap = memo(function TripRouteMap({
       attributionControl: true,
     })
 
-    const tileLayer = L.tileLayer(
-      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
-      {
-        maxZoom: 18,
-        maxNativeZoom: tileMaxNativeZoom,
-        minZoom: 2,
-        attribution:
-          'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, OpenStreetMap contributors',
+    const esriLayer = L.tileLayer(ESRI_TILE_URL, {
+      maxZoom: 18,
+      maxNativeZoom: tileMaxNativeZoom,
+      minZoom: 2,
+      attribution:
+        'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, OpenStreetMap contributors',
+    })
+
+    let consecutiveErrors = 0
+    let cumulativeErrors = 0
+    let switched = false
+
+    esriLayer.on('tileerror', () => {
+      if (switched) return
+      consecutiveErrors += 1
+      cumulativeErrors += 1
+      if (consecutiveErrors >= 4 || cumulativeErrors >= 6) {
+        switched = true
+        setUsingFallbackTiles(true)
       }
-    )
-    tileLayer.on('tileerror', () => {
-      setTileErrorCount((c) => c + 1)
     })
-    tileLayer.on('tileload', () => {
-      setTileErrorCount(0)
+    esriLayer.on('tileload', () => {
+      consecutiveErrors = 0
     })
-    tileLayer.addTo(map)
+
+    esriLayer.addTo(map)
+    tileLayerRef.current = esriLayer
 
     const routeLayer = L.layerGroup().addTo(map)
     const markerLayer = L.layerGroup().addTo(map)
@@ -145,6 +200,7 @@ export const TripRouteMap = memo(function TripRouteMap({
     markerLayerRef.current = markerLayer
     sightLayerRef.current = sightLayer
     hasFittedInitialRef.current = false
+    needsRefitOnShowRef.current = false
 
     map.on('zoomend', () => {
       setZoomLevel(map.getZoom())
@@ -175,11 +231,38 @@ export const TripRouteMap = memo(function TripRouteMap({
       }
       map.remove()
       mapRef.current = null
+      tileLayerRef.current = null
       routeLayerRef.current = null
       markerLayerRef.current = null
       sightLayerRef.current = null
     }
   }, [trip.id, mapData, tileMaxNativeZoom])
+
+  // Swap to CartoDB Voyager seamlessly if Esri repeatedly fails
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !usingFallbackTiles) return
+
+    if (tileLayerRef.current) {
+      map.removeLayer(tileLayerRef.current)
+    }
+
+    const fallbackLayer = L.tileLayer(CARTO_FALLBACK_URL, {
+      subdomains: 'abcd',
+      maxZoom: 18,
+      maxNativeZoom: 18,
+      minZoom: 2,
+      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+    })
+    fallbackLayer.on('tileerror', () => {
+      setFallbackErrorCount((c) => c + 1)
+    })
+    fallbackLayer.on('tileload', () => {
+      setFallbackErrorCount(0)
+    })
+    fallbackLayer.addTo(map)
+    tileLayerRef.current = fallbackLayer
+  }, [usingFallbackTiles])
 
   // Draw route segments & glide camera when selectedDay changes
   useEffect(() => {
@@ -202,8 +285,8 @@ export const TripRouteMap = memo(function TripRouteMap({
 
         const tooltipText =
           seg.day > 0
-            ? `Day ${String(seg.day).padStart(2, '0')} · ${seg.label}`
-            : seg.label
+            ? `Day ${String(seg.day).padStart(2, '0')} · ${escapeHtml(seg.label)}`
+            : escapeHtml(seg.label)
 
         polyline.bindTooltip(
           `<div style="font-weight:600;">${tooltipText}</div>`,
@@ -216,6 +299,11 @@ export const TripRouteMap = memo(function TripRouteMap({
         }
         polyline.addTo(routeLayer)
       })
+    }
+
+    if (!isVisible) {
+      needsRefitOnShowRef.current = true
+      return
     }
 
     const focusCoords: Array<[number, number]> = []
@@ -257,7 +345,76 @@ export const TripRouteMap = memo(function TripRouteMap({
         })
       }
     }
-  }, [mapData, primaryWaypoints, curvedSegments, selectedDay, activeDayObj, isCityWalkDay, tileMaxNativeZoom])
+  }, [
+    mapData,
+    primaryWaypoints,
+    curvedSegments,
+    selectedDay,
+    activeDayObj,
+    isCityWalkDay,
+    tileMaxNativeZoom,
+    isVisible,
+  ])
+
+  // Keep-alive mobile sheet: invalidate & refit when reopening
+  useEffect(() => {
+    const wasVisible = prevVisibleRef.current
+    prevVisibleRef.current = isVisible
+    if (!wasVisible && isVisible && mapRef.current && mapData) {
+      const map = mapRef.current
+      const refit = needsRefitOnShowRef.current
+      needsRefitOnShowRef.current = false
+      window.requestAnimationFrame(() => {
+        map.invalidateSize({ animate: false })
+        if (!refit) return
+        const focusCoords: Array<[number, number]> = []
+        if (selectedDay === null) {
+          primaryWaypoints.forEach((w) => focusCoords.push(w.coords))
+        } else {
+          if (activeDayObj?.mapFocusCoords?.length) {
+            focusCoords.push(...activeDayObj.mapFocusCoords)
+          }
+          mapData.segments
+            .filter((s) => s.day === selectedDay)
+            .forEach((s) => {
+              focusCoords.push(s.from, s.to)
+            })
+          mapData.waypoints
+            .filter((w) => w.dayNumbers?.includes(selectedDay))
+            .forEach((w) => focusCoords.push(w.coords))
+        }
+        if (focusCoords.length > 0) {
+          const maxZoom = isCityWalkDay
+            ? Math.min(14, tileMaxNativeZoom)
+            : selectedDay === null
+              ? OVERVIEW_MAX_ZOOM
+              : 10
+          map.fitBounds(L.latLngBounds(focusCoords), {
+            padding: [46, 46],
+            maxZoom,
+          })
+          setZoomLevel(map.getZoom())
+        }
+      })
+    }
+  }, [isVisible, mapData, primaryWaypoints, selectedDay, activeDayObj, isCityWalkDay, tileMaxNativeZoom])
+
+  // External locate request from photo card's map-pin button
+  useEffect(() => {
+    if (!focusedSightRequest) return
+    const wp = sightWaypoints.find((w) => w.id === focusedSightRequest.sightId)
+    if (!wp) return
+
+    setSelectedSightId(wp.id)
+    const map = mapRef.current
+    if (!map || !isVisible) return
+
+    window.requestAnimationFrame(() => {
+      map.invalidateSize({ animate: false })
+      const targetZoom = Math.max(map.getZoom(), Math.min(14, tileMaxNativeZoom))
+      map.flyTo(wp.coords, targetZoom, { duration: 0.55 })
+    })
+  }, [focusedSightRequest, sightWaypoints, isVisible, tileMaxNativeZoom])
 
   const showDetailedHotels = zoomLevel >= 11
 
@@ -314,8 +471,8 @@ export const TripRouteMap = memo(function TripRouteMap({
 
       marker.bindTooltip(
         `<div>
-          <div style="font-weight:700;color:#1E1B18;">${wp.name}</div>
-          ${wp.subtitle ? `<div style="color:#6E665C;font-size:11px;margin-top:2px;">${wp.subtitle}</div>` : ''}
+          <div style="font-weight:700;color:#1E1B18;">${escapeHtml(wp.name)}</div>
+          ${wp.subtitle ? `<div style="color:#6E665C;font-size:11px;margin-top:2px;">${escapeHtml(wp.subtitle)}</div>` : ''}
           ${dayInfo ? `<div style="color:#C65B3B;font-size:10px;margin-top:2px;font-weight:600;">${dayInfo}</div>` : ''}
         </div>`,
         { direction: 'top', offset: [0, -8], className: 'roam-leaflet-tooltip' }
@@ -336,10 +493,9 @@ export const TripRouteMap = memo(function TripRouteMap({
 
       marker.addTo(markerLayer)
     })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mapData, primaryWaypoints, selectedDay, markerVisibilityKey, showDetailedHotels, isCityWalkDay, validTripDaySet])
 
-  // Draw city sight pins with screen-space label collision avoidance
+  // Draw city sight pins with screen-space label collision avoidance & photo linkage
   useEffect(() => {
     const map = mapRef.current
     const sightLayer = sightLayerRef.current
@@ -355,29 +511,28 @@ export const TripRouteMap = memo(function TripRouteMap({
     if (visibleSights.length === 0) return
 
     const zoom = map.getZoom()
-    const showDetailedHotels = zoomLevel >= 11
     const occupiedRects: ScreenRect[] = []
 
     // 1. Reserve space for visible hotel badges & right-side labels
     hotelWaypoints.forEach((wp) => {
-        const isSelectedDayWp =
-          selectedDay !== null && (wp.dayNumbers?.includes(selectedDay) ?? false)
-        if (!showDetailedHotels && !(isCityWalkDay && isSelectedDayWp)) return
-        const pt = map.project(wp.coords, zoom)
-        occupiedRects.push({
-          left: pt.x - 14,
-          top: pt.y - 14,
-          right: pt.x + 14,
-          bottom: pt.y + 14,
-        })
-        const hotelLabelWidth = estimatePillWidth(wp.name)
-        occupiedRects.push({
-          left: pt.x + 16,
-          top: pt.y - 12,
-          right: pt.x + 16 + hotelLabelWidth,
-          bottom: pt.y + 12,
-        })
+      const isSelectedDayWp =
+        selectedDay !== null && (wp.dayNumbers?.includes(selectedDay) ?? false)
+      if (!showDetailedHotels && !(isCityWalkDay && isSelectedDayWp)) return
+      const pt = map.project(wp.coords, zoom)
+      occupiedRects.push({
+        left: pt.x - 14,
+        top: pt.y - 14,
+        right: pt.x + 14,
+        bottom: pt.y + 14,
       })
+      const hotelLabelWidth = estimatePillWidth(wp.name)
+      occupiedRects.push({
+        left: pt.x + 16,
+        top: pt.y - 12,
+        right: pt.x + 16 + hotelLabelWidth,
+        bottom: pt.y + 12,
+      })
+    })
 
     // 2. Reserve space for all visible sight dots so no label covers another dot
     const projectedPoints = new Map<string, L.Point>()
@@ -392,10 +547,13 @@ export const TripRouteMap = memo(function TripRouteMap({
       })
     })
 
-    // 3. Process selected sight first so its label always stays visible
+    // 3. Process selected / hovered sight first so its label stays visible
+    const activePriorityId = selectedSightId ?? hoveredSightId
     const orderedSights = [...visibleSights].sort((a, b) => {
-      if (a.id === selectedSightId) return -1
-      if (b.id === selectedSightId) return 1
+      if (a.id === activePriorityId) return -1
+      if (b.id === activePriorityId) return 1
+      if (a.id === hoveredSightId) return -1
+      if (b.id === hoveredSightId) return 1
       return 0
     })
 
@@ -403,14 +561,14 @@ export const TripRouteMap = memo(function TripRouteMap({
 
     orderedSights.forEach((wp) => {
       const pt = projectedPoints.get(wp.id)!
-      const isSelected = wp.id === selectedSightId
+      const isHighlighted = wp.id === selectedSightId || wp.id === hoveredSightId
       const preferred: LabelPos = wp.labelPos ?? 'right'
       const labelWidth = estimatePillWidth(wp.name)
 
       let showLabel = false
       let chosenPos: LabelPos = preferred
 
-      if (isSelected) {
+      if (isHighlighted) {
         showLabel = true
         chosenPos = preferred
         occupiedRects.push(computeLabelRect(pt.x, pt.y, chosenPos, labelWidth))
@@ -434,15 +592,21 @@ export const TripRouteMap = memo(function TripRouteMap({
         icon: createWaypointIcon(wp, {
           showLabel,
           labelPos: chosenPos,
-          isSelected,
+          isSelected: isHighlighted,
         }),
-        zIndexOffset: isSelected ? 650 : 400,
+        zIndexOffset: isHighlighted ? 650 : 400,
       })
 
+      const matched = photoBySightId.get(wp.id)
+      const thumbHtml = matched
+        ? `<img src="${escapeHtml(getThumbSrc(matched.photo.src))}" alt="" width="168" height="105" style="width:168px;height:105px;object-fit:cover;border-radius:7px;display:block;margin-bottom:5px;background:#EAE3D7;" />`
+        : ''
+
       marker.bindTooltip(
-        `<div>
-          <div style="font-weight:700;color:#1E1B18;">${wp.name}</div>
-          ${wp.subtitle ? `<div style="color:#6E665C;font-size:11px;margin-top:2px;">${wp.subtitle}</div>` : ''}
+        `<div style="max-width:190px;">
+          ${thumbHtml}
+          <div style="font-weight:700;color:#1E1B18;">${escapeHtml(wp.name)}</div>
+          ${wp.subtitle ? `<div style="color:#6E665C;font-size:11px;margin-top:2px;white-space:normal;">${escapeHtml(wp.subtitle)}</div>` : ''}
         </div>`,
         { direction: 'top', offset: [0, -8], className: 'roam-leaflet-tooltip' }
       )
@@ -450,13 +614,12 @@ export const TripRouteMap = memo(function TripRouteMap({
       marker.on('click', (e) => {
         L.DomEvent.stopPropagation(e)
         if (selectedDay !== null && (wp.dayNumbers?.includes(selectedDay) ?? false)) {
-          setSelectedSightId((prev) => {
-            const next = prev === wp.id ? null : wp.id
-            if (next) {
-              map.panTo(wp.coords, { animate: true, duration: 0.4 })
-            }
-            return next
-          })
+          if (selectedSightIdRef.current === wp.id && matched) {
+            onOpenSightPhotoRef.current?.(matched.day, matched.photoIndex)
+            return
+          }
+          setSelectedSightId(wp.id)
+          map.panTo(wp.coords, { animate: true, duration: 0.4 })
         } else if (wp.dayNumbers && wp.dayNumbers.length > 0) {
           onMapPickDayRef.current(wp.dayNumbers[0])
         }
@@ -464,7 +627,18 @@ export const TripRouteMap = memo(function TripRouteMap({
 
       marker.addTo(sightLayer)
     })
-  }, [mapData, hotelWaypoints, sightWaypoints, selectedDay, zoomLevel, selectedSightId, isCityWalkDay])
+  }, [
+    mapData,
+    hotelWaypoints,
+    sightWaypoints,
+    photoBySightId,
+    selectedDay,
+    zoomLevel,
+    selectedSightId,
+    hoveredSightId,
+    showDetailedHotels,
+    isCityWalkDay,
+  ])
 
   if (!mapData) return null
 
@@ -534,7 +708,51 @@ export const TripRouteMap = memo(function TripRouteMap({
         </button>
       </div>
 
-      {tileErrorCount >= 4 && (
+      {/* Selected sight mini preview card (click to open full photo in Lightbox) */}
+      {selectedSightMatch && (
+        <div className="absolute bottom-8 left-3.5 z-[460] w-[210px] overflow-hidden rounded-xl border border-[#E5DFD3] bg-[#FBF9F4]/95 shadow-lg backdrop-blur-sm">
+          <button
+            type="button"
+            onClick={() =>
+              onOpenSightPhoto?.(
+                selectedSightMatch.match.day,
+                selectedSightMatch.match.photoIndex
+              )
+            }
+            className="group block w-full text-left"
+          >
+            <div className="relative h-28 w-full overflow-hidden bg-[#EAE3D7]">
+              <img
+                src={getThumbSrc(selectedSightMatch.match.photo.src)}
+                alt={selectedSightMatch.wp.name}
+                className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+              />
+              <span className="absolute bottom-1.5 right-1.5 inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm">
+                <Expand className="h-2.5 w-2.5" />
+                大图
+              </span>
+            </div>
+            <div className="px-2.5 py-2">
+              <div className="truncate text-xs font-semibold text-[#1E1B18]">
+                {selectedSightMatch.wp.name}
+              </div>
+            </div>
+          </button>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation()
+              setSelectedSightId(null)
+            }}
+            aria-label="关闭地标预览"
+            className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition hover:bg-black/70"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
+
+      {usingFallbackTiles && fallbackErrorCount >= 4 && (
         <div className="pointer-events-none absolute bottom-8 left-3.5 z-[450] rounded-full border border-[#E5DFD3] bg-[#FBF9F4]/92 px-3 py-1 text-[11px] text-[#6E665C] shadow-sm backdrop-blur-sm">
           底图瓦片加载较慢，路线与地标仍可正常浏览
         </div>

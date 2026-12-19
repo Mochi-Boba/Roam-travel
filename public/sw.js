@@ -58,6 +58,28 @@ async function cacheFirst(event, request, cacheName, maxEntries) {
   return response
 }
 
+async function staleWhileRevalidate(event, request, cacheName, maxEntries) {
+  const cache = await caches.open(cacheName)
+  const cached = await cache.match(request)
+
+  const networkPromise = fetch(request)
+    .then((response) => {
+      if (response && response.ok) {
+        event.waitUntil(
+          storeAndMaybeTrim(cache, request, response.clone(), cacheName, maxEntries)
+        )
+      }
+      return response
+    })
+    .catch(() => cached)
+
+  if (cached) {
+    event.waitUntil(networkPromise)
+    return cached
+  }
+  return networkPromise
+}
+
 async function networkFirstShell(request) {
   const cache = await caches.open(SHELL_CACHE)
   try {
@@ -81,6 +103,12 @@ self.addEventListener('fetch', (event) => {
 
   if (url.origin === self.location.origin) {
     if (url.pathname.includes('/photos/')) {
+      if (url.pathname.endsWith('/cover-hero.webp')) {
+        event.respondWith(
+          staleWhileRevalidate(event, request, MEDIA_CACHE, MAX_MEDIA_ENTRIES)
+        )
+        return
+      }
       event.respondWith(cacheFirst(event, request, MEDIA_CACHE, MAX_MEDIA_ENTRIES))
       return
     }
@@ -90,7 +118,10 @@ self.addEventListener('fetch', (event) => {
     }
   }
 
-  if (url.hostname === 'server.arcgisonline.com') {
+  if (
+    url.hostname === 'server.arcgisonline.com' ||
+    url.hostname.endsWith('.basemaps.cartocdn.com')
+  ) {
     event.respondWith(cacheFirst(event, request, TILE_CACHE, MAX_TILE_ENTRIES))
     return
   }

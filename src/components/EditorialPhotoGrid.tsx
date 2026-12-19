@@ -1,5 +1,6 @@
 import { memo, useMemo, type ReactNode } from 'react'
-import type { DayPhoto, TravelTrip, TripDay } from '../types/travel'
+import { MapPin } from 'lucide-react'
+import type { DayPhoto, MapWaypoint, TravelTrip, TripDay } from '../types/travel'
 import { getThumbSrc, preloadImage } from '../utils/imageUrl'
 import type { LightboxInput } from './PhotoLightbox'
 import { SmartImage } from './SmartImage'
@@ -13,6 +14,9 @@ interface EditorialPhotoGridProps {
   photos: DayPhoto[]
   day: TripDay
   trip: TravelTrip
+  sightByPhotoKey?: Map<string, MapWaypoint>
+  onHoverPhotoSight?: (sightId: string | null) => void
+  onLocatePhotoSight?: (dayNumber: number, sightId: string) => void
   onOpenLightbox: (input: LightboxInput) => void
 }
 
@@ -24,6 +28,9 @@ export const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
   photos,
   day,
   trip,
+  sightByPhotoKey,
+  onHoverPhotoSight,
+  onLocatePhotoSight,
   onOpenLightbox,
 }: EditorialPhotoGridProps) {
   const count = photos.length
@@ -35,10 +42,11 @@ export const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
         caption: p.caption || day.title,
         location: p.location || day.stops?.[0] || '',
         date: day.date,
+        dayNumber: day.day,
         tripId: trip.id,
         tripTitle: trip.title,
       })),
-    [photos, day.title, day.stops, day.date, trip.id, trip.title]
+    [photos, day.title, day.stops, day.date, day.day, trip.id, trip.title]
   )
 
   const openAt = (initialIndex: number) =>
@@ -54,37 +62,76 @@ export const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
     hiRes = false
   ) => {
     const { photo, index } = item
+    const matchedSight = sightByPhotoKey?.get(`${day.day}:${index}`) ?? null
+
     return (
-      <button
+      <div
         key={index}
-        type="button"
-        onMouseEnter={() => preloadImage(photo.src)}
-        onFocus={() => preloadImage(photo.src)}
-        onClick={() => openAt(index)}
-        className={`group relative block w-full overflow-hidden rounded-xl border border-[#E5DFD3] bg-[#EAE3D7] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C65B3B] ${buttonClass}`}
+        className={`group relative w-full overflow-hidden rounded-xl border border-[#E5DFD3] bg-[#EAE3D7] ${buttonClass}`}
+        onMouseEnter={() => {
+          preloadImage(photo.src)
+          if (matchedSight) onHoverPhotoSight?.(matchedSight.id)
+        }}
+        onMouseLeave={() => {
+          if (matchedSight) onHoverPhotoSight?.(null)
+        }}
       >
-        <SmartImage
-          src={hiRes ? photo.src : getThumbSrc(photo.src)}
-          fallbackSrc={hiRes ? undefined : photo.src}
-          alt={photo.caption || day.title}
-          loading={day.day === 1 && index < 2 ? 'eager' : 'lazy'}
-          className={`w-full object-cover transition duration-500 group-hover:scale-[1.03] ${imageClass}`}
-        />
-        {(photo.caption || photo.location) && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-3 pb-2.5 pt-8 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-            {photo.location && (
-              <p className="text-[10px] font-medium tracking-wide text-[#FDE68A]">
-                {photo.location}
-              </p>
-            )}
-            {photo.caption && (
-              <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-white">
-                {photo.caption}
-              </p>
-            )}
-          </div>
+        <button
+          type="button"
+          onFocus={() => {
+            preloadImage(photo.src)
+            if (matchedSight) onHoverPhotoSight?.(matchedSight.id)
+          }}
+          onBlur={() => {
+            if (matchedSight) onHoverPhotoSight?.(null)
+          }}
+          onClick={() => openAt(index)}
+          className="block h-full w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C65B3B]"
+        >
+          <SmartImage
+            src={hiRes ? photo.src : getThumbSrc(photo.src)}
+            fallbackSrc={hiRes ? undefined : photo.src}
+            alt={photo.caption || day.title}
+            loading={day.day === 1 && index < 2 ? 'eager' : 'lazy'}
+            className={`w-full object-cover transition duration-500 group-hover:scale-[1.03] ${imageClass}`}
+          />
+          {(photo.caption || photo.location) && (
+            <div className="photo-caption-overlay pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-3 pb-2 pt-7">
+              {photo.location ? (
+                <p className="truncate text-[10px] font-medium tracking-wide text-[#FDE68A]">
+                  {photo.location}
+                </p>
+              ) : (
+                photo.caption && (
+                  <p className="truncate text-[10px] font-medium tracking-wide text-white/95">
+                    {photo.caption}
+                  </p>
+                )
+              )}
+              {photo.caption && photo.location && (
+                <p className="photo-caption-detail mt-0.5 line-clamp-2 text-xs leading-snug text-white">
+                  {photo.caption}
+                </p>
+              )}
+            </div>
+          )}
+        </button>
+
+        {matchedSight && onLocatePhotoSight && (
+          <button
+            type="button"
+            title={`在地图中定位：${matchedSight.name}`}
+            aria-label={`在地图中定位：${matchedSight.name}`}
+            onClick={(e) => {
+              e.stopPropagation()
+              onLocatePhotoSight(day.day, matchedSight.id)
+            }}
+            className="photo-locate-btn absolute right-2 top-2 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm hover:bg-[#C65B3B]"
+          >
+            <MapPin className="h-3.5 w-3.5" />
+          </button>
         )}
-      </button>
+      </div>
     )
   }
 

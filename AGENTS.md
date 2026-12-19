@@ -75,7 +75,7 @@
 
 1. Windows PowerShell 下统一使用 `npx.cmd` 与 `npm.cmd`。
 2. 每次改动完成后必须依次通过以下检查：
-   - 确认 `public/photos/<trip-id>/cover-hero.webp` 存在且与 `thumbs/` 数量、文件名一一对应。
+   - 运行 `npm.cmd run audit`（退出码 `0`：校验行程元数据、引用完整性、头图 `2880×900` 尺寸与缩略图一一对应）。
    - 运行 `npx.cmd tsc --noEmit`（退出码 `0`）。
    - 运行 `npm.cmd run build`（退出码 `0`），确认 `dist/sw.js` 与对应图片/缩略图已进入产物。
 3. 提交到 `main` 分支并推送 `origin main`，GitHub Actions 自动构建部署至 `https://mochi-boba.github.io/Roam-travel/`。

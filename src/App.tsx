@@ -39,14 +39,21 @@ const DEFAULT_TITLE = `${SITE_CONFIG.brandName} · ${TAGLINE}`
 
 type AppRoute =
   | { view: 'footprint' }
-  | { view: 'trip'; tripId: string }
+  | { view: 'trip'; tripId: string; initialDay?: number }
   | { view: 'moments' }
 
 function parseHashRoute(hash: string): AppRoute {
   const clean = hash.replace(/^#/, '') || '/'
-  if (clean === '/moments') return { view: 'moments' }
-  if (clean.startsWith('/trip/')) {
-    return { view: 'trip', tripId: decodeURIComponent(clean.slice('/trip/'.length)) }
+  const [rawPath, rawQuery = ''] = clean.split('?')
+  if (rawPath === '/moments') return { view: 'moments' }
+  if (rawPath.startsWith('/trip/')) {
+    const tripId = decodeURIComponent(rawPath.slice('/trip/'.length))
+    const params = new URLSearchParams(rawQuery)
+    const dayParam = params.get('day')
+    const parsedDay = dayParam ? Number.parseInt(dayParam, 10) : NaN
+    const initialDay =
+      Number.isInteger(parsedDay) && parsedDay > 0 ? parsedDay : undefined
+    return { view: 'trip', tripId, initialDay }
   }
   return { view: 'footprint' }
 }
@@ -106,12 +113,18 @@ export function App() {
   }, [])
 
   const handleOpenTrip = useCallback(
-    (tripId: string) => {
+    (tripId: string, dayNumber?: number) => {
       if (currentViewRef.current === 'footprint') {
         footprintScrollYRef.current = window.scrollY
       }
       restoreFootprintScrollRef.current = false
-      navigate(`#/trip/${encodeURIComponent(tripId)}`)
+      const suffix =
+        dayNumber && Number.isInteger(dayNumber) && dayNumber > 0
+          ? `?day=${dayNumber}`
+          : ''
+      navigate(`#/trip/${encodeURIComponent(tripId)}${suffix}`, {
+        scrollToTop: !suffix,
+      })
     },
     [navigate]
   )
@@ -218,7 +231,9 @@ export function App() {
               <TripDetailView
                 key={activeTrip?.id ?? 'not-found'}
                 trip={activeTrip}
+                initialDay={route.view === 'trip' ? route.initialDay : undefined}
                 onBack={handleBackToFootprint}
+                onOpenTrip={handleOpenTrip}
                 onOpenLightbox={setLightboxInput}
               />
             ))}

@@ -17,6 +17,7 @@ export interface MomentPhotoItem {
   caption: string
   location: string
   date: string
+  dayNumber: number
   tripId: string
   tripTitle: string
 }
@@ -134,6 +135,7 @@ export function collectMomentPhotos(trips: TravelTrip[]): MomentPhotoItem[] {
             day.stops?.[0] ||
             trip.countryCodes.map((c) => COUNTRY_BY_CODE[c]?.nameZh ?? c).join(' · '),
           date: day.date,
+          dayNumber: day.day,
           tripId: trip.id,
           tripTitle: trip.title,
         })

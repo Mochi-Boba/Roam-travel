@@ -130,6 +130,7 @@ export function MomentsGalleryView({ onOpenLightbox }: MomentsGalleryViewProps) 
         caption: p.caption,
         location: p.location,
         date: p.date,
+        dayNumber: p.dayNumber,
         tripId: p.tripId,
         tripTitle: p.tripTitle,
       })),
