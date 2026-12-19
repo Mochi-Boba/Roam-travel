@@ -314,3 +314,373 @@ export function HandDrawnTransportIcon({
     </svg>
   )
 }
+
+export function HandDrawnNavUnderline({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 44 8"
+      preserveAspectRatio="none"
+      className={className}
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M1.5 5.2C11.5 2.7 23.5 6.4 33 4.2C36.8 3.3 40.2 3.8 42.5 4.4"
+        stroke="#C65B3B"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+export function HandDrawnPaperPlane({ className = 'h-5 w-5' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
+      <path
+        d="M12.2 3.2L5.1 17.9l5.3-2.5 1.8 2.9 1.6-3.1 5.1 2.2L12.2 3.2Z"
+        stroke="currentColor"
+        strokeWidth="1.45"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
+      <path
+        d="M12.2 3.4l-1.8 12M12.2 3.4l1.6 11.8"
+        stroke="currentColor"
+        strokeWidth="1.15"
+        strokeLinecap="round"
+        opacity="0.72"
+      />
+      <path
+        d="M12.2 19.8c0 .6-.2 1.1-.6 1.5"
+        stroke="#C65B3B"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeDasharray="1.5 2"
+      />
+    </svg>
+  )
+}
+
+export function HandDrawnArrow({
+  direction,
+  className = 'h-5 w-5',
+}: {
+  direction: 'left' | 'right'
+  className?: string
+}) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
+      {direction === 'left' ? (
+        <>
+          <path
+            d="M19.2 12.2c-4.3-.4-9.2.3-13.9-.2"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M10.4 6.6c-1.8 2.1-3.5 3.7-5.4 5.4 1.9 1.5 3.6 3.3 5.2 5.4"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </>
+      ) : (
+        <>
+          <path
+            d="M4.8 11.9c4.3.4 9.2-.3 13.9.2"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M13.6 6.6c1.8 2.1 3.5 3.7 5.4 5.4-1.9 1.5-3.6 3.3-5.2 5.4"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </>
+      )}
+    </svg>
+  )
+}
+
+export function HandDrawnFilterSep({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 8 20" className={className} fill="none" aria-hidden="true">
+      <path
+        d="M4.2 1.8C3.2 6.8 5.1 12.6 3.9 18.2"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+export function HandDrawnShuffleIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
+      <path
+        d="M3.6 7.4c3.4-.2 5.2 1.8 7.5 4.8 2.4 3.1 4.4 4.8 9 4.7"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M3.6 16.8c3.3.1 5.1-1.5 6.8-3.8M13.6 9.8c1.6-1.8 3.4-2.8 6.5-2.7"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M17.4 4.6c1.1 1 2 1.8 3 2.5-1.1.8-2 1.7-2.9 2.7"
+        stroke="#C65B3B"
+        strokeWidth="1.45"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M17.4 14.3c1.1 1 2 1.8 3 2.5-1.1.8-2 1.7-2.9 2.7"
+        stroke="currentColor"
+        strokeWidth="1.45"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+export function HandDrawnPinIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 20 20" className={className} fill="none" aria-hidden="true">
+      <path
+        d="M10 17.5c-1.8-2.6-5.2-6-5.2-9.4a5.2 5.2 0 1 1 10.4 0c0 3.4-3.4 6.8-5.2 9.4Z"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
+      <circle cx="10" cy="8.1" r="1.9" fill="#C65B3B" />
+    </svg>
+  )
+}
+
+export function HandDrawnContinentIcon({
+  continent,
+  className = 'h-3.5 w-3.5 shrink-0',
+}: {
+  continent: 'asia' | 'europe' | 'north_america' | 'south_america' | 'africa' | 'oceania'
+  className?: string
+}) {
+  switch (continent) {
+    case 'asia':
+      return (
+        <svg viewBox="0 0 18 18" className={className} fill="none" aria-hidden="true">
+          <path
+            d="M2.2 14.2h13.6M4.2 14.2l4.2-8.2c.3-.6.9-.6 1.2 0l4.2 8.2"
+            stroke="currentColor"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M6.8 9.2c.9.5 1.8.2 2.2-.3.5.5 1.3.8 2.2.3"
+            stroke="currentColor"
+            strokeWidth="1.15"
+            strokeLinecap="round"
+          />
+        </svg>
+      )
+    case 'europe':
+      return (
+        <svg viewBox="0 0 18 18" className={className} fill="none" aria-hidden="true">
+          <path
+            d="M3 14.2h12M4.4 14.2V7.6c0-.8.6-1.4 1.4-1.4h.4M13.6 14.2V7.6c0-.8-.6-1.4-1.4-1.4h-.4"
+            stroke="currentColor"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+          />
+          <path
+            d="M5.8 14.2v-2.4a3.2 3.2 0 0 1 6.4 0v2.4M6.2 6.2L9 3.6l2.8 2.6"
+            stroke="currentColor"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )
+    case 'north_america':
+      return (
+        <svg viewBox="0 0 18 18" className={className} fill="none" aria-hidden="true">
+          <path
+            d="M9 15.2V4.1M9 4.2l-3.7 4.4h2.5l-2.9 3.8h8.2l-2.9-3.8h2.5L9 4.2Z"
+            stroke="currentColor"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )
+    case 'south_america':
+      return (
+        <svg viewBox="0 0 18 18" className={className} fill="none" aria-hidden="true">
+          <path
+            d="M2.2 13.8l4.4-7.4 2.8 4.4 2.2-2.6 4.2 5.6H2.2Z"
+            stroke="currentColor"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M9.4 4.2c1-.4 1.8-.3 2.5.1"
+            stroke="currentColor"
+            strokeWidth="1.15"
+            strokeLinecap="round"
+          />
+        </svg>
+      )
+    case 'africa':
+      return (
+        <svg viewBox="0 0 18 18" className={className} fill="none" aria-hidden="true">
+          <path
+            d="M2 13.8l5.2-8.4 5.2 8.4H2Z"
+            stroke="currentColor"
+            strokeWidth="1.3"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M10.4 10.6l2.4-3.7 3.4 6.9h-3.8"
+            stroke="currentColor"
+            strokeWidth="1.25"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )
+    case 'oceania':
+      return (
+        <svg viewBox="0 0 18 18" className={className} fill="none" aria-hidden="true">
+          <path
+            d="M3.2 11.4h11.6l-1.5 2.4H4.7l-1.5-2.4ZM9 11.2V4.1M9 4.2l4.4 5.8H9"
+            stroke="currentColor"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M2.5 15.6c1.5-.6 2.9-.6 4.4 0s2.9.6 4.3 0 2.9-.6 4.3 0"
+            stroke="currentColor"
+            strokeWidth="1.15"
+            strokeLinecap="round"
+          />
+        </svg>
+      )
+  }
+}
+
+export function HandDrawnBrushBar({
+  percent,
+  active = false,
+}: {
+  percent: number
+  active?: boolean
+}) {
+  const clamped = Math.max(0, Math.min(100, percent))
+  return (
+    <div className="relative mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#EAE3D7]">
+      {clamped > 0 && (
+        <div
+          className="relative h-full transition-all duration-500"
+          style={{ width: `${clamped}%` }}
+        >
+          <svg
+            viewBox="0 0 120 10"
+            preserveAspectRatio="none"
+            className="block h-full w-full"
+            aria-hidden="true"
+          >
+            <path
+              d="M1 5.2C1.2 2.4 5.5 1.8 18 2.1C42 2.6 74 1.4 102 2.3C113 2.6 118.8 3.2 119 5.3C119.2 7.4 114.2 8.1 101 7.9C72 7.5 39 8.6 15 7.8C5.2 7.5 0.9 7.5 1 5.2Z"
+              fill={active ? '#B04C2E' : '#C65B3B'}
+              fillOpacity={active ? '0.96' : '0.88'}
+            />
+            <path
+              d="M6 4.1C28 3.2 66 3.9 109 3.6"
+              stroke="#E5987A"
+              strokeWidth="1.1"
+              strokeLinecap="round"
+              strokeOpacity="0.48"
+              fill="none"
+            />
+          </svg>
+        </div>
+      )}
+    </div>
+  )
+}
+
+export function HandDrawnMapShip({ x, y }: { x: number; y: number }) {
+  return (
+    <g
+      transform={`translate(${x} ${y})`}
+      className="pointer-events-none"
+      opacity="0.68"
+      aria-hidden="true"
+    >
+      {/* Hull */}
+      <path
+        d="M-11 3.5c2 3.2 5.2 4.6 11 4.6s9-1.4 11-4.6H-11Z"
+        fill="#FBF9F4"
+        stroke="#8C8274"
+        strokeWidth="0.95"
+        strokeLinejoin="round"
+      />
+      {/* Mast */}
+      <path
+        d="M0 3.5V-12.5"
+        stroke="#8C8274"
+        strokeWidth="0.9"
+        strokeLinecap="round"
+      />
+      {/* Main & jib sails */}
+      <path
+        d="M0.6 -11.2c5.4 2.2 7.5 6.8 6.8 11.4H0.6V-11.2Z"
+        fill="#FBF9F4"
+        stroke="#9A9081"
+        strokeWidth="0.85"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M-0.8 -9.2c-3.8 2.1-5.4 5.5-5.1 9.4h5.1V-9.2Z"
+        fill="#EFEAE0"
+        stroke="#9A9081"
+        strokeWidth="0.8"
+        strokeLinejoin="round"
+      />
+      {/* Tiny terracotta pennant */}
+      <path
+        d="M0 -12.5l4.2 -1.2-0.6 2.6L0 -11.2Z"
+        fill="#C65B3B"
+      />
+      {/* Gentle ocean ripples */}
+      <path
+        d="M-15 10.6c2.8-.9 5.5-.9 8.2 0s5.4.9 8.2 0 5.4-.9 8.2 0"
+        fill="none"
+        stroke="#AEA495"
+        strokeWidth="0.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M-9 13.4c2.1-.6 4.1-.6 6.2 0s4.1.6 6.2 0"
+        fill="none"
+        stroke="#C5BCB0"
+        strokeWidth="0.7"
+        strokeLinecap="round"
+      />
+    </g>
+  )
+}

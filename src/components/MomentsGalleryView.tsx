@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { MapPin, Shuffle } from 'lucide-react'
 import { getCachedAllTrips, loadAllTrips } from '../content/trips'
 import { getThumbSrc, preloadImage } from '../utils/imageUrl'
 import { collectMomentPhotos, type MomentPhotoItem } from '../utils/travelStats'
+import { HandDrawnPinIcon, HandDrawnShuffleIcon } from './HandDrawnAccents'
 import type { LightboxInput } from './PhotoLightbox'
 import { SmartImage } from './SmartImage'
 
@@ -152,19 +152,29 @@ export function MomentsGalleryView({ onOpenLightbox }: MomentsGalleryViewProps) 
           </p>
         </div>
 
-        {shuffledPhotos.length > 1 && (
-          <button
-            type="button"
-            onClick={() => {
-              setShuffleSeed((s) => s + 1)
-              setVisibleCount(INITIAL_BATCH)
-            }}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#E5DFD3] bg-[#FBF9F4] px-3.5 py-1.5 text-xs font-medium text-[#6E665C] transition hover:border-[#C65B3B]/45 hover:text-[#C65B3B]"
-          >
-            <Shuffle className="h-3.5 w-3.5" />
-            <span>换个顺序</span>
-          </button>
-        )}
+        <div className="flex items-end gap-4">
+          <img
+            src="./illustrations/moments-camera.webp"
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="async"
+            className="hidden h-20 w-auto select-none mix-blend-multiply sm:block sm:h-24"
+          />
+          {shuffledPhotos.length > 1 && (
+            <button
+              type="button"
+              onClick={() => {
+                setShuffleSeed((s) => s + 1)
+                setVisibleCount(INITIAL_BATCH)
+              }}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#E5DFD3] bg-[#FBF9F4] px-3.5 py-1.5 text-xs font-medium text-[#6E665C] transition hover:border-[#C65B3B]/45 hover:text-[#C65B3B]"
+            >
+              <HandDrawnShuffleIcon className="h-3.5 w-3.5" />
+              <span>换个顺序</span>
+            </button>
+          )}
+        </div>
       </div>
 
       {photos === null ? (
@@ -172,7 +182,15 @@ export function MomentsGalleryView({ onOpenLightbox }: MomentsGalleryViewProps) 
           加载中…
         </div>
       ) : shuffledPhotos.length === 0 ? (
-        <div className="mt-10 rounded-2xl border border-dashed border-[#D8D0C2] bg-[#FBF9F4]/60 px-6 py-14 text-center text-sm text-[#6E665C]">
+        <div className="mt-10 rounded-2xl border border-dashed border-[#D8D0C2] bg-[#FBF9F4]/60 px-6 py-12 text-center text-sm text-[#6E665C]">
+          <img
+            src="./illustrations/empty-state-search.webp"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="mx-auto mb-3 h-28 w-auto select-none mix-blend-multiply sm:h-32"
+          />
           暂无照片。
         </div>
       ) : (
@@ -234,7 +252,7 @@ export function MomentsGalleryView({ onOpenLightbox }: MomentsGalleryViewProps) 
                     <div className="p-4">
                       <div className="flex items-center justify-between gap-2 text-[11px] text-[#8E8579]">
                         <span className="inline-flex items-center gap-1 font-medium text-[#9A4026]">
-                          <MapPin className="h-3 w-3" />
+                          <HandDrawnPinIcon className="h-3.5 w-3.5 shrink-0" />
                           {item.location}
                         </span>
                         <span className="tabular-nums">{item.date}</span>

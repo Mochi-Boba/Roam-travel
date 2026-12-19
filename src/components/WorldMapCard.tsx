@@ -9,7 +9,7 @@ import {
   type MapTransform,
 } from '../data/worldMapPrebaked'
 import type { ContinentId, CountryInfo, TripMeta } from '../types/travel'
-import { HandDrawnCompassRose } from './HandDrawnAccents'
+import { HandDrawnCompassRose, HandDrawnMapShip } from './HandDrawnAccents'
 
 interface WorldMapCardProps {
   visitedCodeSet: Set<string>
@@ -155,6 +155,7 @@ const WorldMapSvg = memo(function WorldMapSvg({
           vectorEffect="non-scaling-stroke"
           className="pointer-events-none"
         />
+        <HandDrawnMapShip x={596} y={308} />
         {STATIC_MAP_PATHS.map(({ key, d, country }) => {
           const isVisited = country ? visitedCodeSet.has(country.code) : false
           const hasTrips = Boolean(

@@ -5,6 +5,11 @@ import { CONTINENTS, COUNTRY_BY_CODE } from '../data/countries'
 import type { ContinentId, CountryInfo, TripMeta } from '../types/travel'
 import { getThumbSrc, preloadHeroImage } from '../utils/imageUrl'
 import type { TravelStats } from '../utils/travelStats'
+import {
+  HandDrawnBrushBar,
+  HandDrawnContinentIcon,
+  HandDrawnFilterSep,
+} from './HandDrawnAccents'
 import { SmartImage } from './SmartImage'
 import { WorldMapCard } from './WorldMapCard'
 
@@ -123,25 +128,29 @@ export function FootprintOverview({
                 >
                   <div className="flex items-center justify-between text-xs">
                     <span
-                      className={`font-medium ${
+                      className={`inline-flex items-center gap-1.5 font-medium ${
                         isFocused ? 'text-[#9A4026]' : 'text-[#3A3530]'
                       }`}
                     >
-                      {bar.nameZh}{' '}
-                      <span className="font-normal text-[#8E8579]">{bar.nameEn}</span>
+                      <HandDrawnContinentIcon
+                        continent={bar.id}
+                        className={`h-3.5 w-3.5 shrink-0 ${
+                          isFocused ? 'text-[#C65B3B]' : 'text-[#8E8579]'
+                        }`}
+                      />
+                      <span>
+                        {bar.nameZh}{' '}
+                        <span className="font-normal text-[#8E8579]">{bar.nameEn}</span>
+                      </span>
                     </span>
                     <span className="tabular-nums text-[#6E665C]">
                       {bar.visited} / {bar.total}
                     </span>
                   </div>
-                  <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#EAE3D7]">
-                    <div
-                      className="h-full rounded-full bg-[#C65B3B] transition-all duration-500"
-                      style={{
-                        width: `${bar.visited > 0 ? Math.max(4, bar.percent) : 0}%`,
-                      }}
-                    />
-                  </div>
+                  <HandDrawnBrushBar
+                    percent={bar.visited > 0 ? Math.max(6, bar.percent) : 0}
+                    active={isFocused}
+                  />
                 </button>
               )
             })}
@@ -212,7 +221,7 @@ export function FootprintOverview({
               ))}
             </div>
 
-            <span className="hidden text-[#D6CFC2] sm:inline">|</span>
+            <HandDrawnFilterSep className="hidden h-4 w-2 text-[#C8BFB0] sm:inline-block" />
 
             <div className="flex flex-wrap items-center gap-1.5">
               <button

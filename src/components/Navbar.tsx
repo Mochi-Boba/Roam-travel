@@ -1,5 +1,6 @@
 import { loadAllTrips } from '../content/trips'
 import { BrandMark } from './BrandMark'
+import { HandDrawnNavUnderline } from './HandDrawnAccents'
 
 export type NavRoute = 'footprint' | 'moments'
 
@@ -57,7 +58,7 @@ export function Navbar({ activeNav, onNavigate }: NavbarProps) {
               >
                 {item.label}
                 {isActive && (
-                  <span className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[#C65B3B]" />
+                  <HandDrawnNavUnderline className="pointer-events-none absolute -bottom-1 -left-0.5 -right-0.5 h-[6px]" />
                 )}
               </a>
             )

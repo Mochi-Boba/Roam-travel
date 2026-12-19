@@ -14,11 +14,26 @@ import type { TravelTrip, TripDay } from '../types/travel'
 import { getHeroSmSrc, getThumbSrc, preloadHeroImage } from '../utils/imageUrl'
 import { buildTripSightPhotoIndex } from '../utils/sightPhotoMatch'
 import { EditorialPhotoGrid } from './EditorialPhotoGrid'
-import { HandDrawnDivider, HandDrawnTransportIcon } from './HandDrawnAccents'
+import {
+  HandDrawnArrow,
+  HandDrawnDivider,
+  HandDrawnTransportIcon,
+} from './HandDrawnAccents'
 import { HotelBadge } from './HotelBadge'
 import type { LightboxInput } from './PhotoLightbox'
 import { SmartImage } from './SmartImage'
 import { TripRouteMap } from './TripRouteMap'
+
+const TRIP_TAILPIECE_IDS = new Set([
+  '2026-norway-iceland',
+  '2026-france-greece',
+  '2025-egypt-uae',
+  '2024-austria-hungary',
+  '2025-korea',
+  '2025-malaysia',
+  '2024-hk-macao',
+  '2024-japan',
+])
 
 function useIsDesktop(): boolean {
   const [isDesktop, setIsDesktop] = useState(() =>
@@ -679,7 +694,17 @@ export function TripDetailView({
       {/* End-of-Trip Hand-Drawn Trail Vignette */}
       <div className="my-10 flex justify-center">
         <img
-          src="./illustrations/end-of-trip-trail.webp"
+          src={
+            TRIP_TAILPIECE_IDS.has(trip.id)
+              ? `./illustrations/trip-${trip.id}.webp`
+              : './illustrations/end-of-trip-trail.webp'
+          }
+          onError={(e) => {
+            const target = e.currentTarget
+            if (!target.src.endsWith('/end-of-trip-trail.webp')) {
+              target.src = './illustrations/end-of-trip-trail.webp'
+            }
+          }}
           alt=""
           aria-hidden="true"
           loading="lazy"
@@ -708,7 +733,10 @@ export function TripDetailView({
               onClick={() => onOpenTrip(nextTrip.id)}
               className="card-editorial group flex items-center gap-3 rounded-2xl p-5 text-left transition hover:-translate-y-0.5 hover:border-[#C65B3B]/45"
             >
-              <ChevronLeft className="h-5 w-5 shrink-0 text-[#8E8579] transition group-hover:-translate-x-0.5 group-hover:text-[#C65B3B]" />
+              <HandDrawnArrow
+                direction="left"
+                className="h-5 w-5 shrink-0 text-[#8E8579] transition group-hover:-translate-x-0.5 group-hover:text-[#C65B3B]"
+              />
               <div className="min-w-0">
                 <div className="text-[11px] font-medium text-[#8E8579]">
                   上一趟 · {nextTrip.seasonLabel}
@@ -744,7 +772,10 @@ export function TripDetailView({
                   {prevTrip.title}
                 </div>
               </div>
-              <ChevronRight className="h-5 w-5 shrink-0 text-[#8E8579] transition group-hover:translate-x-0.5 group-hover:text-[#C65B3B]" />
+              <HandDrawnArrow
+                direction="right"
+                className="h-5 w-5 shrink-0 text-[#8E8579] transition group-hover:translate-x-0.5 group-hover:text-[#C65B3B]"
+              />
             </button>
           )}
         </nav>
