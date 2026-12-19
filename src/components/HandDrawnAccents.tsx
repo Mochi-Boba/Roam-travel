@@ -315,20 +315,82 @@ export function HandDrawnTransportIcon({
   )
 }
 
-export function HandDrawnNavUnderline({ className = '' }: { className?: string }) {
+export function HandDrawnNavCircle({ className = '' }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 44 8"
+      viewBox="0 0 92 38"
       preserveAspectRatio="none"
       className={className}
       fill="none"
       aria-hidden="true"
     >
       <path
-        d="M1.5 5.2C11.5 2.7 23.5 6.4 33 4.2C36.8 3.3 40.2 3.8 42.5 4.4"
+        d="M17 6.8C38 2.4 72 3.2 84.5 11.5C92.8 17 88.2 28.4 70.5 32.8C50.2 37.8 16.4 35.8 7.5 26.8C1.2 20.4 4.2 10.6 25.5 5.6"
         stroke="#C65B3B"
-        strokeWidth="2.1"
+        strokeWidth="1.55"
+        strokeOpacity="0.86"
         strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+export function HandDrawnNavCompassIcon({ className = 'h-3.5 w-3.5 shrink-0' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 18 18" className={className} fill="none" aria-hidden="true">
+      <circle cx="9" cy="9" r="6.8" stroke="currentColor" strokeWidth="1.35" />
+      <path
+        d="M11.8 6.2l-1.5 4.1-4.1 1.5 1.5-4.1 4.1-1.5Z"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinejoin="round"
+      />
+      <circle cx="9" cy="9" r="0.85" fill="#C65B3B" />
+    </svg>
+  )
+}
+
+export function HandDrawnNavCameraIcon({ className = 'h-3.5 w-3.5 shrink-0' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 18 18" className={className} fill="none" aria-hidden="true">
+      <path
+        d="M2.6 6.8c0-.8.6-1.4 1.4-1.4h2.1l1-1.7h3.8l1 1.7H14c.8 0 1.4.6 1.4 1.4v6.6c0 .8-.6 1.4-1.4 1.4H4c-.8 0-1.4-.6-1.4-1.4V6.8Z"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinejoin="round"
+      />
+      <circle cx="9" cy="10" r="2.4" stroke="currentColor" strokeWidth="1.25" />
+      <circle cx="12.9" cy="7.6" r="0.65" fill="#C65B3B" />
+    </svg>
+  )
+}
+
+export function HandDrawnHeaderRule({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 1200 6"
+      preserveAspectRatio="none"
+      className={className}
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M0 3.4C140 2.1 290 4.5 470 3.1C650 1.8 830 4.4 1020 3.0C1110 2.3 1165 3.6 1200 3.1"
+        stroke="#DED7CA"
+        strokeWidth="1.15"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+export function HandDrawnTinyStar({ className = 'h-2.5 w-2.5' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 14 14" className={className} fill="none" aria-hidden="true">
+      <path
+        d="M7 1.2L8.4 5.6L12.8 7L8.4 8.4L7 12.8L5.6 8.4L1.2 7L5.6 5.6Z"
+        fill="currentColor"
       />
     </svg>
   )

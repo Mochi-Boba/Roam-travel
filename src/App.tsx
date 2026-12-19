@@ -93,6 +93,10 @@ export function App() {
     () => computeTravelStats(SITE_CONFIG, TRIP_METAS),
     []
   )
+  const yearSpan =
+    stats.years.length > 1
+      ? `${stats.years[stats.years.length - 1]} — ${stats.years[0]}`
+      : (stats.years[0] ?? '')
 
   const navigate = useCallback(
     (hash: string, options?: { scrollToTop?: boolean }) => {
@@ -204,6 +208,7 @@ export function App() {
     <div className="flex min-h-screen flex-col bg-[#F6F3EC] text-[#1E1B18]">
       <Navbar
         activeNav={activeNav}
+        yearSpan={yearSpan}
         onNavigate={navigate}
       />
 
