@@ -1,5 +1,4 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Minus, Plus, RotateCcw } from 'lucide-react'
 import { CONTINENT_BY_ID, COUNTRY_BY_CODE } from '../data/countries'
 import {
   PREBAKED_CONTINENT_TRANSFORMS,
@@ -9,7 +8,15 @@ import {
   type MapTransform,
 } from '../data/worldMapPrebaked'
 import type { ContinentId, CountryInfo, TripMeta } from '../types/travel'
-import { HandDrawnCompassRose, HandDrawnMapShip } from './HandDrawnAccents'
+import {
+  HandDrawnAtlasCorner,
+  HandDrawnCompassRose,
+  HandDrawnMapShip,
+  HandDrawnMinusIcon,
+  HandDrawnPlusIcon,
+  HandDrawnResetIcon,
+  HandDrawnZoomFrame,
+} from './HandDrawnAccents'
 
 interface WorldMapCardProps {
   visitedCodeSet: Set<string>
@@ -155,6 +162,20 @@ const WorldMapSvg = memo(function WorldMapSvg({
           vectorEffect="non-scaling-stroke"
           className="pointer-events-none"
         />
+        <g
+          className="pointer-events-none select-none"
+          fontFamily="Songti SC, Noto Serif SC, Georgia, serif"
+          fontStyle="italic"
+          fontSize="7.5"
+          letterSpacing="2.4"
+          fill="#9E9485"
+          fillOpacity="0.48"
+          textAnchor="middle"
+        >
+          <text x={118} y={272}>PACIFIC OCEAN</text>
+          <text x={354} y={316}>ATLANTIC OCEAN</text>
+          <text x={596} y={274}>INDIAN OCEAN</text>
+        </g>
         <HandDrawnMapShip x={596} y={308} />
         {STATIC_MAP_PATHS.map(({ key, d, country }) => {
           const isVisited = country ? visitedCodeSet.has(country.code) : false
@@ -609,7 +630,7 @@ export const WorldMapCard = memo(function WorldMapCard({
   return (
     <div
       ref={containerRef}
-      className="card-editorial relative flex h-full flex-col justify-center overflow-hidden rounded-2xl p-4 sm:p-6"
+      className="card-editorial relative flex h-full flex-col justify-center overflow-hidden rounded-2xl px-4 pb-6 pt-9 sm:px-6 sm:pb-7 sm:pt-10"
       style={{ touchAction: transform.k > 1.02 ? 'none' : 'pan-y pinch-zoom' }}
       onPointerMove={handlePointerMoveWrapper}
       onPointerUp={endPointerDrag}
@@ -632,6 +653,34 @@ export const WorldMapCard = memo(function WorldMapCard({
         setHoveredCountry(null)
       }}
     >
+      {/* Subtle warm-vellum radial vignette */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_58%,rgba(218,208,191,0.26)_100%)]"
+      />
+
+      {/* Antique atlas double-line inner frame + corner marks */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-2.5 rounded-xl border border-[#E5DDD0] sm:inset-3.5"
+      >
+        <div className="absolute inset-[3px] rounded-[9px] border border-[#EDE7DC]" />
+        <HandDrawnAtlasCorner className="absolute -left-px -top-px h-3.5 w-3.5" />
+        <HandDrawnAtlasCorner className="absolute -right-px -top-px h-3.5 w-3.5 rotate-90" />
+        <HandDrawnAtlasCorner className="absolute -bottom-px -right-px h-3.5 w-3.5 rotate-180" />
+        <HandDrawnAtlasCorner className="absolute -bottom-px -left-px h-3.5 w-3.5 -rotate-90" />
+      </div>
+
+      {/* Top-left editorial atlas masthead */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-5 top-4 z-10 select-none sm:left-6 sm:top-5"
+      >
+        <div className="font-serif-editorial text-xs font-semibold tracking-[0.22em] text-[#5C544B] sm:text-[13px]">
+          WORLD ATLAS
+        </div>
+      </div>
+
       <WorldMapSvg
         visitedCodeSet={visitedCodeSet}
         tripsByCountry={tripsByCountry}
@@ -643,22 +692,23 @@ export const WorldMapCard = memo(function WorldMapCard({
         onTapOrClickCode={handleTapOrClickCode}
       />
 
-      <HandDrawnCompassRose className="pointer-events-none absolute bottom-3 left-3 h-12 w-12 select-none opacity-80 sm:bottom-4 sm:left-4 sm:h-16 sm:w-16" />
+      <HandDrawnCompassRose className="pointer-events-none absolute bottom-4 left-5 h-12 w-12 select-none opacity-80 sm:bottom-5 sm:left-6 sm:h-16 sm:w-16" />
 
-      {/* Compact top-right zoom controls */}
+      {/* Hand-drawn top-right zoom controls */}
       <div
-        className="absolute right-3 top-3 z-10 flex flex-col gap-1 sm:right-4 sm:top-4"
+        className="absolute right-5 top-4 z-10 flex flex-col gap-1.5 sm:right-6 sm:top-5"
         onDoubleClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={() => zoomAtSvgPoint(1.5, SVG_WIDTH / 2, SVG_HEIGHT / 2)}
           disabled={transform.k >= MAX_SCALE - 0.05}
-          className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E5DFD3] bg-[#FBF9F4]/95 text-[#1E1B18] shadow-sm transition hover:bg-white disabled:opacity-40"
+          className="relative flex h-7 w-7 items-center justify-center rounded-lg bg-[#FBF9F4]/92 text-[#3A3530] transition hover:bg-[#F6F3EC] hover:text-[#C65B3B] disabled:opacity-35"
           title="放大地图"
           aria-label="放大世界地图"
         >
-          <Plus className="h-3.5 w-3.5" />
+          <HandDrawnZoomFrame className="pointer-events-none absolute inset-0 h-full w-full" />
+          <HandDrawnPlusIcon className="relative h-3.5 w-3.5" />
         </button>
         <button
           type="button"
@@ -670,21 +720,23 @@ export const WorldMapCard = memo(function WorldMapCard({
             }
           }}
           disabled={transform.k <= 1.02}
-          className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E5DFD3] bg-[#FBF9F4]/95 text-[#1E1B18] shadow-sm transition hover:bg-white disabled:opacity-40"
+          className="relative flex h-7 w-7 items-center justify-center rounded-lg bg-[#FBF9F4]/92 text-[#3A3530] transition hover:bg-[#F6F3EC] hover:text-[#C65B3B] disabled:opacity-35"
           title="缩小地图"
           aria-label="缩小世界地图"
         >
-          <Minus className="h-3.5 w-3.5" />
+          <HandDrawnZoomFrame className="pointer-events-none absolute inset-0 h-full w-full" />
+          <HandDrawnMinusIcon className="relative h-3.5 w-3.5" />
         </button>
         {isZoomedOrFocused && (
           <button
             type="button"
             onClick={handleReset}
-            className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E5DFD3] bg-[#FBF9F4]/95 text-[#C65B3B] shadow-sm transition hover:bg-white"
+            className="relative flex h-7 w-7 items-center justify-center rounded-lg bg-[#FBF9F4]/92 text-[#C65B3B] transition hover:bg-[#F6F3EC]"
             title="复位全球视图"
             aria-label="复位全球视图"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <HandDrawnZoomFrame className="pointer-events-none absolute inset-0 h-full w-full" />
+            <HandDrawnResetIcon className="relative h-3.5 w-3.5" />
           </button>
         )}
       </div>

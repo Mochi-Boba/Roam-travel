@@ -886,3 +886,81 @@ export function HandDrawnMapShip({ x, y }: { x: number; y: number }) {
     </g>
   )
 }
+
+export function HandDrawnAtlasCorner({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 18 18" className={className} fill="none" aria-hidden="true">
+      <path
+        d="M2.5 15.5V4.8c0-1.2 1-2.3 2.3-2.3H15.5"
+        stroke="#BEB4A4"
+        strokeWidth="1"
+        strokeLinecap="round"
+      />
+      <path
+        d="M5.5 5.5L7.6 3.4L5.5 1.3L3.4 3.4Z"
+        fill="#FBF9F4"
+        stroke="#BEB4A4"
+        strokeWidth="0.8"
+      />
+    </svg>
+  )
+}
+
+export function HandDrawnZoomFrame({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 32 32" className={className} fill="none" aria-hidden="true">
+      <path
+        d="M7.8 2.4C14 1.9 19.6 2.3 24.4 2.7C27.9 3 29.5 4.8 29.6 8.3C29.8 14.1 29.5 19.2 29.3 24.1C29.1 27.6 27.3 29.3 23.8 29.5C18.2 29.8 13.4 29.4 7.9 29.2C4.5 29 2.8 27.2 2.6 23.7C2.3 18.2 2.6 13.1 2.9 7.8C3.1 4.5 4.7 2.7 7.8 2.4Z"
+        stroke="#C8BFB0"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+export function HandDrawnPlusIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 18 18" className={className} fill="none" aria-hidden="true">
+      <path
+        d="M9.1 3.4c-.2 3.8.2 7.5-.1 11.2M3.4 9.1c3.7-.3 7.5.1 11.2-.1"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+export function HandDrawnMinusIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 18 18" className={className} fill="none" aria-hidden="true">
+      <path
+        d="M3.6 9.1c3.6-.3 7.3.1 10.8-.1"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+export function HandDrawnResetIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 18 18" className={className} fill="none" aria-hidden="true">
+      <path
+        d="M4.2 7.2a5.4 5.4 0 1 1 1.1 6.1"
+        stroke="currentColor"
+        strokeWidth="1.45"
+        strokeLinecap="round"
+      />
+      <path
+        d="M3.4 4.1l.7 3.4 3.4-.5"
+        stroke="currentColor"
+        strokeWidth="1.45"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
