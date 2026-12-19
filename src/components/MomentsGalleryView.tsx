@@ -15,8 +15,8 @@ function shufflePhotos(items: MomentPhotoItem[]): MomentPhotoItem[] {
   return copy
 }
 
-const INITIAL_BATCH = 36
-const BATCH_STEP = 30
+const INITIAL_BATCH = 15
+const BATCH_STEP = 15
 
 function getColumnCountFromViewport(): number {
   if (typeof window === 'undefined') return 3

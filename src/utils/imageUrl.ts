@@ -2,7 +2,7 @@ const decodedUrls = new Set<string>()
 const preloadingUrls = new Set<string>()
 
 /**
- * Resolve a lightweight 960px grid thumbnail path for day photos while keeping
+ * Resolve a lightweight 800px grid thumbnail path for day photos while keeping
  * cover banners and already-thumbnailed paths untouched.
  */
 export function getThumbSrc(src: string): string {
@@ -15,7 +15,7 @@ export function getThumbSrc(src: string): string {
 }
 
 /**
- * Resolve the 1440×450 responsive hero variant paired with a 2880×900 cover-hero.webp.
+ * Resolve the 1920×600 responsive hero variant paired with a 2880×900 cover-hero.webp.
  */
 export function getHeroSmSrc(heroSrc?: string): string | undefined {
   if (!heroSrc) return undefined
@@ -56,6 +56,6 @@ export function preloadHeroImage(heroSrc?: string, fallbackCover?: string): void
   const heroSm = getHeroSmSrc(heroSrc)
   const effWidth = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2)
   const target =
-    heroSm && effWidth <= 1440 ? heroSm : heroSrc || fallbackCover || ''
+    heroSm && effWidth <= 1920 ? heroSm : heroSrc || fallbackCover || ''
   preloadImage(target)
 }

@@ -169,10 +169,10 @@ export const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
     </div>
   )
 
-  const pairRow = (list: IndexedPhoto[], hiRes = true) =>
+  const pairRow = (list: IndexedPhoto[], hiRes = false) =>
     row(list, 'grid-cols-1 sm:grid-cols-2', 'aspect-[4/3]', hiRes)
 
-  const portraitPair = (list: IndexedPhoto[], hiRes = true) =>
+  const portraitPair = (list: IndexedPhoto[], hiRes = false) =>
     row(list, 'grid-cols-2', 'aspect-[4/5]', hiRes)
 
   const landscapeTrio = (list: IndexedPhoto[]) =>
@@ -211,8 +211,8 @@ export const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
       return (
         <div className="mt-5">
           {mixedRow('sm:h-[310px]', [
-            { item: L[0], mobileAspect: 'aspect-[4/3]', spanClass: 'sm:col-span-8', hiRes: true },
-            { item: P[0], mobileAspect: 'aspect-[4/5]', spanClass: 'sm:col-span-4', hiRes: true },
+            { item: L[0], mobileAspect: 'aspect-[4/3]', spanClass: 'sm:col-span-8' },
+            { item: P[0], mobileAspect: 'aspect-[4/5]', spanClass: 'sm:col-span-4' },
           ])}
         </div>
       )
@@ -229,9 +229,9 @@ export const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
       return (
         <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-12">
           <div className="flex flex-col gap-2.5 sm:col-span-7">
-            {L.map((it) => renderTile(it, 'aspect-[16/10]', '', true))}
+            {L.map((it) => renderTile(it, 'aspect-[16/10]'))}
           </div>
-          {renderTile(P[0], 'aspect-[4/5] sm:aspect-auto sm:h-full', 'sm:col-span-5 sm:h-full', true)}
+          {renderTile(P[0], 'aspect-[4/5] sm:aspect-auto sm:h-full', 'sm:col-span-5 sm:h-full')}
         </div>
       )
     }
@@ -247,8 +247,8 @@ export const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
       return stack(
         pairRow(L.slice(0, 2)),
         mixedRow('sm:h-[310px]', [
-          { item: L[2], mobileAspect: 'aspect-[4/3]', spanClass: 'sm:col-span-8', hiRes: true },
-          { item: P[0], mobileAspect: 'aspect-[4/5]', spanClass: 'sm:col-span-4', hiRes: true },
+          { item: L[2], mobileAspect: 'aspect-[4/3]', spanClass: 'sm:col-span-8' },
+          { item: P[0], mobileAspect: 'aspect-[4/5]', spanClass: 'sm:col-span-4' },
         ])
       )
     }
@@ -285,7 +285,7 @@ export const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
       return stack(
         landscapeTrio(L.slice(0, 3)),
         mixedRow('sm:h-[235px]', [
-          { item: L[3], mobileAspect: 'aspect-[4/3]', spanClass: 'sm:col-span-6', hiRes: true },
+          { item: L[3], mobileAspect: 'aspect-[4/3]', spanClass: 'sm:col-span-6' },
           { item: P[0], mobileAspect: 'aspect-[4/5]', spanClass: 'sm:col-span-3' },
           { item: P[1], mobileAspect: 'aspect-[4/5]', spanClass: 'sm:col-span-3' },
         ])
@@ -303,7 +303,7 @@ export const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
     }
     return stack(
       mixedRow('sm:h-[235px]', [
-        { item: L[0], mobileAspect: 'aspect-[4/3]', spanClass: 'sm:col-span-6', hiRes: true },
+        { item: L[0], mobileAspect: 'aspect-[4/3]', spanClass: 'sm:col-span-6' },
         { item: P[0], mobileAspect: 'aspect-[4/5]', spanClass: 'sm:col-span-3' },
         { item: P[1], mobileAspect: 'aspect-[4/5]', spanClass: 'sm:col-span-3' },
       ]),

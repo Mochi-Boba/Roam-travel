@@ -321,7 +321,7 @@ export function TripDetailView({
           src={trip.heroCover || trip.cover}
           srcSet={
             heroSmSrc && trip.heroCover
-              ? `${heroSmSrc} 1440w, ${trip.heroCover} 2880w`
+              ? `${heroSmSrc} 1920w, ${trip.heroCover} 2880w`
               : undefined
           }
           sizes="(max-width: 1360px) 100vw, 1296px"

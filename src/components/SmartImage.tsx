@@ -73,7 +73,7 @@ export const SmartImage = memo(function SmartImage({
           setLoaded(isImageDecoded(fallbackSrc))
         }
       }}
-      className={`${className} transition-opacity duration-300 ${
+      className={`${className} transition-opacity duration-150 ${
         loaded ? 'opacity-100' : 'opacity-0'
       }`}
     />

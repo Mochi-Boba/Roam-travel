@@ -5,8 +5,8 @@ const PUB_PHOTOS = 'public/photos'
 const TRIPS_DIR = 'src/content/trips'
 const HERO_WIDTH = 2880
 const HERO_HEIGHT = 900
-const HERO_SM_WIDTH = 1440
-const HERO_SM_HEIGHT = 450
+const HERO_SM_WIDTH = 1920
+const HERO_SM_HEIGHT = 600
 const CARD_WIDTH = 760
 const CARD_HEIGHT = 420
 

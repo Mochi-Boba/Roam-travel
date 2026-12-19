@@ -1,4 +1,4 @@
-const MEDIA_CACHE = 'roam-media-v4'
+const MEDIA_CACHE = 'roam-media-v5'
 const ASSETS_CACHE = 'roam-assets-v1'
 const TILE_CACHE = 'roam-tiles-v2'
 const SHELL_CACHE = 'roam-shell-v1'
@@ -58,28 +58,6 @@ async function cacheFirst(event, request, cacheName, maxEntries) {
   return response
 }
 
-async function staleWhileRevalidate(event, request, cacheName, maxEntries) {
-  const cache = await caches.open(cacheName)
-  const cached = await cache.match(request)
-
-  const networkPromise = fetch(request)
-    .then((response) => {
-      if (response && response.ok) {
-        event.waitUntil(
-          storeAndMaybeTrim(cache, request, response.clone(), cacheName, maxEntries)
-        )
-      }
-      return response
-    })
-    .catch(() => cached)
-
-  if (cached) {
-    event.waitUntil(networkPromise)
-    return cached
-  }
-  return networkPromise
-}
-
 async function networkFirstShell(request) {
   const cache = await caches.open(SHELL_CACHE)
   try {
@@ -103,12 +81,6 @@ self.addEventListener('fetch', (event) => {
 
   if (url.origin === self.location.origin) {
     if (url.pathname.includes('/photos/')) {
-      if (/\/cover-(?:hero(?:-sm)?|card)\.webp$/.test(url.pathname)) {
-        event.respondWith(
-          staleWhileRevalidate(event, request, MEDIA_CACHE, MAX_MEDIA_ENTRIES)
-        )
-        return
-      }
       event.respondWith(cacheFirst(event, request, MEDIA_CACHE, MAX_MEDIA_ENTRIES))
       return
     }
