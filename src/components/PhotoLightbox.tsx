@@ -32,13 +32,20 @@ export function PhotoLightbox({
   onClose,
   onOpenTrip,
 }: PhotoLightboxProps) {
-  const [index, setIndex] = useState(0)
-  const [fullLoaded, setFullLoaded] = useState(false)
+  const [prevInput, setPrevInput] = useState<LightboxInput | null>(input)
+  const [index, setIndex] = useState(() => input?.initialIndex ?? 0)
+  const [fullLoaded, setFullLoaded] = useState(() =>
+    isImageDecoded(input?.photos[input.initialIndex]?.src ?? '')
+  )
   const touchStartRef = useRef<{ x: number; y: number } | null>(null)
 
-  useEffect(() => {
-    if (input) setIndex(input.initialIndex)
-  }, [input])
+  if (prevInput !== input) {
+    const nextIdx = input?.initialIndex ?? 0
+    const nextSrc = input?.photos[nextIdx]?.src ?? input?.photos[0]?.src ?? ''
+    setPrevInput(input)
+    setIndex(nextIdx)
+    setFullLoaded(isImageDecoded(nextSrc))
+  }
 
   const activePhotoSrc = input?.photos[index]?.src ?? input?.photos[0]?.src ?? ''
 

@@ -1,18 +1,8 @@
 import type { TravelTrip } from '../../types/travel'
+import { TRIP_META_BY_ID } from './manifest'
 
 export const trip2025Malaysia: TravelTrip = {
-  id: '2025-malaysia',
-  title: '槟城与吉隆坡端午行：榴莲、海落日与双子塔 3 日',
-  seasonLabel: '2025 初夏 · 端午',
-  startDate: '2025-05-31',
-  endDate: '2025-06-02',
-  daysCount: 3,
-  countryCodes: ['MY'],
-  routeSummary: ['槟城乔治市', '北海', '升旗山', '吉隆坡'],
-  cover: './photos/2025-malaysia/day01-03-strait-golden-sun.webp',
-  heroCover: './photos/2025-malaysia/cover-hero.webp',
-  summary:
-    '端午假期在槟城度过两天热带慢时光：乔治市午后剖开黑刺与猫山王、北海海滩迎一场橘红日落，次日喝完亚依淡亚参叻沙搭缆车登上升旗山雨林遇见乌叶猴；第三天乘高铁南下吉隆坡，穿过双子塔喷泉水雾再吃一顿榴莲山竹，夜里从吉隆坡国际机场离开。',
+  ...TRIP_META_BY_ID['2025-malaysia'],
   mapData: {
     waypoints: [
       // Cities

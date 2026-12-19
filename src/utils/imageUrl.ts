@@ -2,8 +2,8 @@ const decodedUrls = new Set<string>()
 const preloadingUrls = new Set<string>()
 
 /**
- * Resolve a lightweight 760px grid thumbnail path for day photos while keeping
- * hero banners (`cover-hero.jpg`) and already-thumbnailed paths untouched.
+ * Resolve a lightweight 960px grid thumbnail path for day photos while keeping
+ * hero banners (`cover-hero.webp`) and already-thumbnailed paths untouched.
  */
 export function getThumbSrc(src: string): string {
   if (!src || src.includes('/thumbs/')) return src

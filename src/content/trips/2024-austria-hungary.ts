@@ -1,27 +1,8 @@
 import type { TravelTrip } from '../../types/travel'
+import { TRIP_META_BY_ID } from './manifest'
 
 export const trip2024AustriaHungary: TravelTrip = {
-  id: '2024-austria-hungary',
-  title: '中欧冬日跨年：奥匈斯湖山 9 日',
-  seasonLabel: '2024 冬 · 跨年',
-  startDate: '2024-12-28',
-  endDate: '2025-01-05',
-  daysCount: 9,
-  countryCodes: ['AT', 'HU', 'SI', 'SK', 'DE'],
-  routeSummary: [
-    '布达佩斯',
-    '布拉迪斯拉发',
-    '维也纳',
-    '卢布尔雅那',
-    '布莱德湖',
-    '萨尔茨堡',
-    '国王湖',
-    '哈尔施塔特',
-  ],
-  cover: './photos/2024-austria-hungary/day04-01-bled-panorama.webp',
-  heroCover: './photos/2024-austria-hungary/cover-hero.webp',
-  summary:
-    '年末从布达佩斯出发，九天里经由布拉迪斯拉发走进维也纳老城、斯洛文尼亚的卢布尔雅那与布莱德湖、萨尔茨堡及奥德交界的雪山湖区，最后乘火车重返维也纳看《歌剧魅影》、在布达佩斯的多瑙河漫步收尾。',
+  ...TRIP_META_BY_ID['2024-austria-hungary'],
   mapData: {
     waypoints: [
       // Cities
@@ -597,7 +578,6 @@ export const trip2024AustriaHungary: TravelTrip = {
         from: [46.0569, 14.5058],
         to: [46.3636, 14.0938],
         mode: 'bus',
-        roundTrip: true,
         label: '大巴往返 · 卢布尔雅那 ⇄ 布莱德湖',
         day: 4,
       },
@@ -612,7 +592,6 @@ export const trip2024AustriaHungary: TravelTrip = {
         from: [47.8095, 13.055],
         to: [47.5447, 12.9721],
         mode: 'bus',
-        roundTrip: true,
         label: '大巴往返 · 萨尔茨堡 ⇄ 国王湖',
         day: 6,
       },
@@ -620,7 +599,6 @@ export const trip2024AustriaHungary: TravelTrip = {
         from: [47.8095, 13.055],
         to: [47.7111, 13.6219],
         mode: 'bus',
-        roundTrip: true,
         label: '大巴往返 · 萨尔茨堡 ⇄ 巴德伊舍（中转）',
         day: 7,
       },
@@ -628,7 +606,6 @@ export const trip2024AustriaHungary: TravelTrip = {
         from: [47.7111, 13.6219],
         to: [47.5622, 13.6493],
         mode: 'bus',
-        roundTrip: true,
         label: '大巴往返 · 巴德伊舍 ⇄ 哈尔施塔特',
         day: 7,
       },

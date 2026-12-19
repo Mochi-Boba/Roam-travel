@@ -1,18 +1,8 @@
 import type { TravelTrip } from '../../types/travel'
+import { TRIP_META_BY_ID } from './manifest'
 
 export const trip2024HkMacao: TravelTrip = {
-  id: '2024-hk-macao',
-  title: '港澳双城五一行：维港夜色与路氹霓虹 6 日',
-  seasonLabel: '2024 春 · 五一',
-  startDate: '2024-04-27',
-  endDate: '2024-05-02',
-  daysCount: 6,
-  countryCodes: ['CN'],
-  routeSummary: ['香港九龙', '香港岛', '澳门半岛', '路氹城'],
-  cover: './photos/2024-hk-macao/day03-01-victoria-harbour-night.webp',
-  heroCover: './photos/2024-hk-macao/cover-hero.webp',
-  summary:
-    '五一假期在香港与澳门走了六天：先在油麻地警署、九龙城与旺角夜色里吃遍狗仔粉、烧腊与港式糖水，再沿着西环泳棚、坚尼地城斜坡逛到中环叮叮车与维港晚渡；乘喷射飞航过海后，夜晚仰望大三巴与东望洋斜巷，在巴黎人铁塔、威尼斯人大运河、永利缆车喷泉与新葡京暮色里收尾。',
+  ...TRIP_META_BY_ID['2024-hk-macao'],
   mapData: {
     waypoints: [
       // Cities

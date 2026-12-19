@@ -1,18 +1,8 @@
 import type { TravelTrip } from '../../types/travel'
+import { TRIP_META_BY_ID } from './manifest'
 
 export const trip2025Korea: TravelTrip = {
-  id: '2025-korea',
-  title: '首尔春日周末：Coldplay 星海与江南慢逛 2 日',
-  seasonLabel: '2025 春',
-  startDate: '2025-04-18',
-  endDate: '2025-04-19',
-  daysCount: 2,
-  countryCodes: ['KR'],
-  routeSummary: ['首尔圣水洞', '高阳综合运动场', '首尔江南'],
-  cover: './photos/2025-korea/day01-01-coldplay-hearts.webp',
-  heroCover: './photos/2025-korea/cover-hero.webp',
-  summary:
-    '春日周末飞往首尔：第一天在圣水洞喝完热气腾腾的水芹菜牛肉汤，乘地铁北上高阳综合运动场，在酷玩乐队 Moon Goggles 折射出的漫天彩虹爱心、彩色巨型气球与看台星海里大合唱到十点；次日留在江南新沙洞慢逛吃炸鸡。',
+  ...TRIP_META_BY_ID['2025-korea'],
   mapData: {
     waypoints: [
       // Cities
@@ -91,7 +81,6 @@ export const trip2025Korea: TravelTrip = {
         from: [37.5326, 127.0246],
         to: [37.6769, 126.7439],
         mode: 'train',
-        roundTrip: true,
         label: '地铁往返：首尔 ⇄ 高阳综合运动场',
         day: 1,
       },

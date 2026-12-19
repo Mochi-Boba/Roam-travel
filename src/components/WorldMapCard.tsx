@@ -1,13 +1,13 @@
-import { memo, useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { geoNaturalEarth1, geoPath } from 'd3-geo'
 import type { GeoPermissibleObjects } from 'd3-geo'
 import { CONTINENT_BY_ID, COUNTRY_BY_CODE } from '../data/countries'
 import { MICROSTATE_COUNTRIES, WORLD_FEATURES } from '../data/worldMap'
-import type { CountryInfo, TravelTrip } from '../types/travel'
+import type { CountryInfo, TripMeta } from '../types/travel'
 
 interface WorldMapCardProps {
   visitedCodeSet: Set<string>
-  tripsByCountry: Map<string, TravelTrip[]>
+  tripsByCountry: Map<string, TripMeta[]>
   onSelectVisitedCountry: (country: CountryInfo) => void
 }
 
@@ -50,7 +50,7 @@ const { STATIC_MAP_PATHS, STATIC_MICRO_DOTS } = (() => {
 
 interface WorldMapSvgProps {
   visitedCodeSet: Set<string>
-  tripsByCountry: Map<string, TravelTrip[]>
+  tripsByCountry: Map<string, TripMeta[]>
   svgRef: React.RefObject<SVGSVGElement | null>
   onPointerDownSvg: (e: React.PointerEvent<SVGSVGElement>) => void
   onHoverCode: (code: string | null, e: React.MouseEvent<SVGSVGElement>) => void
@@ -144,8 +144,18 @@ export const WorldMapCard = memo(function WorldMapCard({
   const svgRef = useRef<SVGSVGElement | null>(null)
   const tooltipRef = useRef<HTMLDivElement | null>(null)
   const lastPointerRef = useRef<{ x: number; y: number } | null>(null)
+  const pendingClientRef = useRef<{ x: number; y: number } | null>(null)
+  const moveRafRef = useRef<number | null>(null)
   const hoveredCodeRef = useRef<string | null>(null)
   const lastPointerTypeRef = useRef<'mouse' | 'touch'>('mouse')
+
+  useEffect(() => {
+    return () => {
+      if (moveRafRef.current !== null) {
+        window.cancelAnimationFrame(moveRafRef.current)
+      }
+    }
+  }, [])
 
   const setDomHoverState = useCallback((code: string | null) => {
     const svg = svgRef.current
@@ -211,8 +221,20 @@ export const WorldMapCard = memo(function WorldMapCard({
     if (hoveredCodeRef.current === null || lastPointerTypeRef.current === 'touch') {
       return
     }
-    updatePointerFromEvent(e)
-    positionTooltip()
+    pendingClientRef.current = { x: e.clientX, y: e.clientY }
+    if (moveRafRef.current !== null) return
+    moveRafRef.current = window.requestAnimationFrame(() => {
+      moveRafRef.current = null
+      const pt = pendingClientRef.current
+      const container = containerRef.current
+      if (!pt || !container) return
+      const rect = container.getBoundingClientRect()
+      lastPointerRef.current = {
+        x: pt.x - rect.left,
+        y: pt.y - rect.top,
+      }
+      positionTooltip()
+    })
   }
 
   const handleHoverCode = useCallback(
@@ -297,6 +319,11 @@ export const WorldMapCard = memo(function WorldMapCard({
       className="card-editorial relative flex h-full flex-col justify-center overflow-hidden rounded-2xl p-4 sm:p-6"
       onMouseMove={handleMouseMove}
       onMouseLeave={() => {
+        if (moveRafRef.current !== null) {
+          window.cancelAnimationFrame(moveRafRef.current)
+          moveRafRef.current = null
+        }
+        pendingClientRef.current = null
         setDomHoverState(null)
         lastPointerRef.current = null
         setIsTouchActive(false)

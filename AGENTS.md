@@ -20,10 +20,10 @@
 ## 2. 行程数据结构与文案规则
 
 - **文件位置与注册**：
-  - 行程数据放在 `src/content/trips/<trip-id>.ts`（命名如 `2024-austria-hungary.ts`），并在 `src/content/trips/index.ts` 中导出加入 `ALL_TRIPS`。
+  - 行程详情数据放在 `src/content/trips/<trip-id>.ts`（命名如 `2024-austria-hungary.ts`），在 `src/content/trips/manifest.ts` 的 `TRIP_METAS` 中注册首页元数据（详情文件通过 `...TRIP_META_BY_ID['<trip-id>']` 复用），并在 `src/content/trips/index.ts` 的 `TRIP_LOADERS` 中注册动态懒加载入口。
 - **有效天数与日期对齐**：
   - **只保留有实质游玩内容的天数**：去掉纯返程赶飞机/离开的空白日（例如仅有上午去机场的 Day）。
-  - **`title`、`endDate`、`daysCount`、`summary` 必须与 `days.length` 严格一致**：例如共记录 9 天游玩（`Day 01`–`Day 09`），标题写 `9 日`、`daysCount: 9`、`endDate` 取最后一天游玩日期、简介写“九天里”。
+  - **`title`、`endDate`、`daysCount` 必须与 `days.length` 严格一致**：例如共记录 9 天游玩（`Day 01`–`Day 09`），标题写 `9 日`、`daysCount: 9`、`endDate` 取最后一天游玩日期。
 - **文案写法**：
   - **从实际游玩起点直接开篇**：不要写“落地某某机场”“收拾行李出发”等航班过场；行程终点不写虚构或过场的返程细节。
   - 语气温润克制、重具体画面与光线见闻，删除“正式开场”“怎么走都看不够”“仪式感”“画上圆满句号”等套话。
@@ -75,7 +75,7 @@
 
 1. Windows PowerShell 下统一使用 `npx.cmd` 与 `npm.cmd`。
 2. 每次改动完成后必须依次通过以下检查：
-   - 确认 `public/photos/<trip-id>/cover-hero.jpg` 存在且与 `thumbs/` 数量、文件名一一对应。
+   - 确认 `public/photos/<trip-id>/cover-hero.webp` 存在且与 `thumbs/` 数量、文件名一一对应。
    - 运行 `npx.cmd tsc --noEmit`（退出码 `0`）。
    - 运行 `npm.cmd run build`（退出码 `0`），确认 `dist/sw.js` 与对应图片/缩略图已进入产物。
 3. 提交到 `main` 分支并推送 `origin main`，GitHub Actions 自动构建部署至 `https://mochi-boba.github.io/Roam-travel/`。

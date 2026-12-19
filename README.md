@@ -13,8 +13,9 @@
 所有内容与静态资源均直接存放在仓库中，新增或更新旅程规则详见 [`AGENTS.md`](./AGENTS.md)：
 
 - `src/content/site.ts`：站点配置与未写游记但去过的国家/地区列表。
-- `src/content/trips/*.ts`：每趟旅程一个独立文件（每日路线 `stops`、随笔 `note`、地图轨迹与照片 `photos`）。
-- `public/photos/<trip-id>/`：全站图片采用 **WebP** 轻量化流水线，分级存放 `1600px` 正文大图、`thumbs/` 760px 网格缩略图与 `cover-hero.webp`（`2400×750` 宽屏头图）。
+- `src/content/trips/manifest.ts`：首页轻量元数据索引（各趟旅程详情数据按需分包懒加载）。
+- `src/content/trips/*.ts`：每趟旅程一个独立文件（地图轨迹与每日随笔、路线 `stops`、照片 `photos`）。
+- `public/photos/<trip-id>/`：全站图片采用 **WebP** 轻量化流水线，分级存放 `1600px` 正文大图、`thumbs/` `960px` 网格缩略图与 `cover-hero.webp`（`2880×900` 宽屏头图）。
 - `public/favicon.svg` & `public/og-cover.jpg`：站内自定义汤圆&粽矢量标签页图标及社交分享预览封面。
 - `public/sw.js`：为站内 WebP 照片、构建资源与地图瓦片提供离线/二次访问秒开缓存。
 

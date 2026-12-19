@@ -1,26 +1,8 @@
 import type { TravelTrip } from '../../types/travel'
+import { TRIP_META_BY_ID } from './manifest'
 
 export const trip2025EgyptUae: TravelTrip = {
-  id: '2025-egypt-uae',
-  title: '尼罗河到波斯湾：埃及阿联酋 8 日',
-  seasonLabel: '2025 冬 · 跨年',
-  startDate: '2025-12-26',
-  endDate: '2026-01-02',
-  daysCount: 8,
-  countryCodes: ['EG', 'AE'],
-  routeSummary: [
-    '开罗',
-    '阿斯旺',
-    '卢克索',
-    '丹德拉',
-    '亚历山大',
-    '阿布扎比',
-    '迪拜',
-  ],
-  cover: './photos/2025-egypt-uae/day05-01-giza-pyramids.webp',
-  heroCover: './photos/2025-egypt-uae/cover-hero.webp',
-  summary:
-    '年末从开罗出发，八天里沿着尼罗河南下阿斯旺乘三角帆船，在卢克索迎着热气球日出探访帝王谷与神庙，北上吉萨看三座金字塔和大埃及博物馆、逛亚历山大地中海古堡，随后跨过波斯湾进入阿布扎比与迪拜。',
+  ...TRIP_META_BY_ID['2025-egypt-uae'],
   mapData: {
     waypoints: [
       // Cities
@@ -400,7 +382,6 @@ export const trip2025EgyptUae: TravelTrip = {
         from: [25.6872, 32.6396],
         to: [26.1422, 32.6703],
         mode: 'bus',
-        roundTrip: true,
         label: '包车往返 · 卢克索 ⇄ 丹德拉',
         day: 4,
       },

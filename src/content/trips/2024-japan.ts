@@ -1,18 +1,8 @@
 import type { TravelTrip } from '../../types/travel'
+import { TRIP_META_BY_ID } from './manifest'
 
 export const trip2024Japan: TravelTrip = {
-  id: '2024-japan',
-  title: '关西至东京冬日行：古都、演唱会与富士山 6 日',
-  seasonLabel: '2024 冬 · 春节前',
-  startDate: '2024-02-04',
-  endDate: '2024-02-09',
-  daysCount: 6,
-  countryCodes: ['JP'],
-  routeSummary: ['大阪', '奈良', '京都', '东京', '河口湖', '成田'],
-  cover: './photos/2024-japan/day06-01-fuji-torii.webp',
-  heroCover: './photos/2024-japan/cover-hero.webp',
-  summary:
-    '春节前从大阪环球影城与道顿堀出发，六天里经奈良公园与京都八坂神社乘新干线东行，在芝公园仰望东京塔亮灯、赴一场东京巨蛋的音乐之夜，最终在新仓山浅间公园与日川时计店街口遇见雪后富士山。',
+  ...TRIP_META_BY_ID['2024-japan'],
   mapData: {
     waypoints: [
       // Cities

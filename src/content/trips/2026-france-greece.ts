@@ -1,26 +1,8 @@
 import type { TravelTrip } from '../../types/travel'
+import { TRIP_META_BY_ID } from './manifest'
 
 export const trip2026FranceGreece: TravelTrip = {
-  id: '2026-france-greece',
-  title: '跨洲春旅：巴黎、圣米歇尔山与希腊 9 日',
-  seasonLabel: '2026 春 · 五一',
-  startDate: '2026-04-26',
-  endDate: '2026-05-04',
-  daysCount: 9,
-  countryCodes: ['FR', 'GR', 'TR', 'PH'],
-  routeSummary: [
-    '马尼拉',
-    '伊斯坦布尔',
-    '波尔多',
-    '巴黎',
-    '圣米歇尔山',
-    '扎金索斯',
-    '雅典',
-  ],
-  cover: './photos/2026-france-greece/day06-01-navagio-cliff.webp',
-  heroCover: './photos/2026-france-greece/cover-hero.webp',
-  summary:
-    '从马尼拉西班牙王城出发，九天里经伊斯坦布尔金角湾与波尔多高铁北上巴黎与圣米歇尔山，再飞往扎金索斯沉船湾与蓝洞、在雅典卫城与利卡维托斯山顶看一场爱琴海日落。',
+  ...TRIP_META_BY_ID['2026-france-greece'],
   mapData: {
     waypoints: [
       // Cities & transit hub
@@ -627,7 +609,6 @@ export const trip2026FranceGreece: TravelTrip = {
         from: [48.8566, 2.3522],
         to: [48.6361, -1.5115],
         mode: 'train',
-        roundTrip: true,
         label: '高铁+大巴往返 · 巴黎蒙帕纳斯 ⇄ 圣米歇尔山',
         day: 3,
       },

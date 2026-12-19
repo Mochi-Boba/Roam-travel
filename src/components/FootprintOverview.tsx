@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Calendar, X } from 'lucide-react'
+import { prefetchTripById } from '../content/trips'
 import { CONTINENTS, COUNTRY_BY_CODE } from '../data/countries'
-import type { ContinentId, CountryInfo, TravelTrip } from '../types/travel'
+import type { ContinentId, CountryInfo, TripMeta } from '../types/travel'
 import { getThumbSrc, preloadImage } from '../utils/imageUrl'
 import type { TravelStats } from '../utils/travelStats'
 import { SmartImage } from './SmartImage'
@@ -9,7 +10,7 @@ import { WorldMapCard } from './WorldMapCard'
 
 interface FootprintOverviewProps {
   stats: TravelStats
-  trips: TravelTrip[]
+  trips: TripMeta[]
   years: string[]
   countryFilter?: string | null
   onClearCountryFilter: () => void
@@ -62,8 +63,9 @@ export function FootprintOverview({
     ? COUNTRY_BY_CODE[countryFilter]?.nameZh ?? countryFilter
     : null
 
-  const prefetchTrip = (trip: TravelTrip) => {
+  const prefetchTrip = (trip: TripMeta) => {
     void import('./TripDetailView')
+    prefetchTripById(trip.id)
     preloadImage(trip.heroCover || trip.cover)
   }
 

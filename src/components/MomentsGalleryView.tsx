@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { MapPin, Shuffle } from 'lucide-react'
+import { getCachedAllTrips, loadAllTrips } from '../content/trips'
 import { getThumbSrc, preloadImage } from '../utils/imageUrl'
-import type { MomentPhotoItem } from '../utils/travelStats'
+import { collectMomentPhotos, type MomentPhotoItem } from '../utils/travelStats'
 import type { LightboxInput } from './PhotoLightbox'
 import { SmartImage } from './SmartImage'
 
@@ -49,20 +50,32 @@ function getAspectWeight(aspect: MomentPhotoItem['aspect']): number {
 }
 
 interface MomentsGalleryViewProps {
-  photos: MomentPhotoItem[]
   onOpenLightbox: (input: LightboxInput) => void
 }
 
-export function MomentsGalleryView({
-  photos,
-  onOpenLightbox,
-}: MomentsGalleryViewProps) {
+export function MomentsGalleryView({ onOpenLightbox }: MomentsGalleryViewProps) {
+  const [photos, setPhotos] = useState<MomentPhotoItem[] | null>(() => {
+    const cached = getCachedAllTrips()
+    return cached ? collectMomentPhotos(cached) : null
+  })
   const [visibleCount, setVisibleCount] = useState<number>(INITIAL_BATCH)
   const [shuffleSeed, setShuffleSeed] = useState<number>(0)
   const loadMoreRef = useRef<HTMLDivElement | null>(null)
   const columnCount = useColumnCount()
 
+  useEffect(() => {
+    if (photos !== null) return
+    let active = true
+    loadAllTrips().then((trips) => {
+      if (active) setPhotos(collectMomentPhotos(trips))
+    })
+    return () => {
+      active = false
+    }
+  }, [photos])
+
   const shuffledPhotos = useMemo(() => {
+    if (!photos) return []
     void shuffleSeed
     return shufflePhotos(photos)
   }, [photos, shuffleSeed])
@@ -153,7 +166,11 @@ export function MomentsGalleryView({
         )}
       </div>
 
-      {shuffledPhotos.length === 0 ? (
+      {photos === null ? (
+        <div className="mx-auto max-w-[1240px] px-5 py-20 text-center text-xs text-[#8E8579]">
+          加载中…
+        </div>
+      ) : shuffledPhotos.length === 0 ? (
         <div className="mt-10 rounded-2xl border border-dashed border-[#D8D0C2] bg-[#FBF9F4]/60 px-6 py-14 text-center text-sm text-[#6E665C]">
           暂无照片。
         </div>
@@ -198,6 +215,7 @@ export function MomentsGalleryView({
                         fallbackSrc={item.src}
                         alt={item.caption}
                         loading={originalIndex < 6 ? 'eager' : 'lazy'}
+                        fetchPriority={originalIndex < 3 ? 'high' : undefined}
                         className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />

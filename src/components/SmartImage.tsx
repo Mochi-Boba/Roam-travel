@@ -23,31 +23,28 @@ export const SmartImage = memo(function SmartImage({
   fetchPriority,
 }: SmartImageProps) {
   const imgRef = useRef<HTMLImageElement | null>(null)
-  const prevSrcRef = useRef<string>(src)
+  const [prevSrc, setPrevSrc] = useState<string>(src)
   const [activeSrc, setActiveSrc] = useState<string>(src)
   const [loaded, setLoaded] = useState<boolean>(() => isImageDecoded(src))
 
-  useLayoutEffect(() => {
-    let target = activeSrc
-    if (prevSrcRef.current !== src) {
-      prevSrcRef.current = src
-      target = src
-      setActiveSrc(src)
-    }
+  if (prevSrc !== src) {
+    setPrevSrc(src)
+    setActiveSrc(src)
+    setLoaded(isImageDecoded(src))
+  }
 
+  useLayoutEffect(() => {
     const el = imgRef.current
     if (
       el &&
-      el.getAttribute('src') === target &&
+      el.getAttribute('src') === activeSrc &&
       el.complete &&
       el.naturalWidth > 0
     ) {
-      markImageDecoded(target)
+      markImageDecoded(activeSrc)
       setLoaded(true)
-    } else {
-      setLoaded(isImageDecoded(target))
     }
-  }, [src, activeSrc])
+  }, [activeSrc])
 
   return (
     <img

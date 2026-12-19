@@ -1,5 +1,5 @@
 import { CONTINENT_BY_ID, COUNTRY_BY_CODE, SOVEREIGN_TOTAL } from '../data/countries'
-import type { ContinentId, DayPhoto, SiteConfig, TravelTrip } from '../types/travel'
+import type { ContinentId, DayPhoto, SiteConfig, TravelTrip, TripMeta } from '../types/travel'
 
 export interface ContinentBarStat {
   id: ContinentId
@@ -28,14 +28,13 @@ export interface TravelStats {
   totalTripsCount: number
   totalDaysCount: number
   continentBars: ContinentBarStat[]
-  tripsByCountry: Map<string, TravelTrip[]>
+  tripsByCountry: Map<string, TripMeta[]>
   years: string[]
-  allPhotos: MomentPhotoItem[]
 }
 
 export function computeTravelStats(
   config: SiteConfig,
-  trips: TravelTrip[]
+  trips: TripMeta[]
 ): TravelStats {
   const visitedCodeSet = new Set<string>()
   for (const code of config.extraVisitedCountries) {
@@ -86,7 +85,7 @@ export function computeTravelStats(
     }
   })
 
-  const tripsByCountry = new Map<string, TravelTrip[]>()
+  const tripsByCountry = new Map<string, TripMeta[]>()
   for (const trip of trips) {
     for (const code of trip.countryCodes) {
       const list = tripsByCountry.get(code)
@@ -99,12 +98,30 @@ export function computeTravelStats(
   }
 
   const yearSet = new Set<string>()
-  const allPhotos: MomentPhotoItem[] = []
   let totalDaysCount = 0
 
   for (const trip of trips) {
     totalDaysCount += trip.daysCount
     yearSet.add(trip.startDate.slice(0, 4))
+  }
+
+  const years = Array.from(yearSet).sort((a, b) => b.localeCompare(a))
+
+  return {
+    visitedCodeSet,
+    visitedSovereignCount,
+    sovereignTotal: SOVEREIGN_TOTAL,
+    totalTripsCount: trips.length,
+    totalDaysCount,
+    continentBars,
+    tripsByCountry,
+    years,
+  }
+}
+
+export function collectMomentPhotos(trips: TravelTrip[]): MomentPhotoItem[] {
+  const allPhotos: MomentPhotoItem[] = []
+  for (const trip of trips) {
     for (const day of trip.days) {
       day.photos.forEach((photo, idx) => {
         allPhotos.push({
@@ -123,18 +140,5 @@ export function computeTravelStats(
       })
     }
   }
-
-  const years = Array.from(yearSet).sort((a, b) => b.localeCompare(a))
-
-  return {
-    visitedCodeSet,
-    visitedSovereignCount,
-    sovereignTotal: SOVEREIGN_TOTAL,
-    totalTripsCount: trips.length,
-    totalDaysCount,
-    continentBars,
-    tripsByCountry,
-    years,
-    allPhotos,
-  }
+  return allPhotos
 }

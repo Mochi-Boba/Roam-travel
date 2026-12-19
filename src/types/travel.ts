@@ -53,7 +53,6 @@ export interface MapSegment {
   from: [number, number]
   to: [number, number]
   mode: TransportMode
-  roundTrip?: boolean
   label: string
   day: number
 }
@@ -75,7 +74,7 @@ export interface TripDay {
   photos: DayPhoto[]
 }
 
-export interface TravelTrip {
+export interface TripMeta {
   id: string
   title: string
   seasonLabel: string
@@ -83,10 +82,11 @@ export interface TravelTrip {
   endDate: string
   daysCount: number
   countryCodes: string[]
-  routeSummary: string[]
   cover: string
   heroCover?: string
-  summary: string
+}
+
+export interface TravelTrip extends TripMeta {
   mapData?: TripMapData
   days: TripDay[]
 }

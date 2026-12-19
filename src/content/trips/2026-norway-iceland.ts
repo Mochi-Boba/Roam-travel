@@ -1,30 +1,8 @@
 import type { TravelTrip } from '../../types/travel'
+import { TRIP_META_BY_ID } from './manifest'
 
 export const trip2026NorwayIceland: TravelTrip = {
-  id: '2026-norway-iceland',
-  title: '挪威峡湾与冰岛环岛：北欧秋色 11 日',
-  seasonLabel: '2026 秋 · 国庆',
-  startDate: '2026-09-24',
-  endDate: '2026-10-04',
-  daysCount: 11,
-  countryCodes: ['NO', 'IS', 'SE', 'DE'],
-  routeSummary: [
-    '哥德堡',
-    '奥斯陆',
-    '弗洛姆',
-    '卑尔根',
-    '奥勒松',
-    '盖朗厄尔',
-    '冰岛黄金圈',
-    '高地与冰河湖',
-    '雷克雅未克',
-    '斯奈山半岛',
-    '法兰克福',
-  ],
-  cover: './photos/2026-norway-iceland/day02-02-bergen-bryggen-night.webp',
-  heroCover: './photos/2026-norway-iceland/cover-hero.webp',
-  summary:
-    '从瑞典哥德堡乘大巴北上奥斯陆出发，走挪威缩影一路驶向卑尔根布吕根木屋、翻越精灵之路下探盖朗厄尔峡湾；再跨越大西洋自驾冰岛黄金圈、高地双子瀑布、瓦特纳蓝冰洞、黑沙滩与斯奈山半岛，末日在法兰克福美因河晨光中收尾。',
+  ...TRIP_META_BY_ID['2026-norway-iceland'],
   mapData: {
     waypoints: [
       // Cities & key hubs
@@ -804,7 +782,6 @@ export const trip2026NorwayIceland: TravelTrip = {
         from: [64.1466, -21.9426],
         to: [64.8635, -23.5844],
         mode: 'bus',
-        roundTrip: true,
         label: '自驾往返 · 雷克雅未克 ⇄ 斯奈山半岛',
         day: 10,
       },

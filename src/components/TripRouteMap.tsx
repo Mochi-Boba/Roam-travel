@@ -259,14 +259,22 @@ export const TripRouteMap = memo(function TripRouteMap({
     }
   }, [mapData, primaryWaypoints, curvedSegments, selectedDay, activeDayObj, isCityWalkDay, tileMaxNativeZoom])
 
+  const showDetailedHotels = zoomLevel >= 11
+
+  const markerVisibilityKey = useMemo(() => {
+    const labelFlags = primaryWaypoints
+      .filter((wp) => wp.minLabelZoom != null)
+      .map((wp) => (zoomLevel >= wp.minLabelZoom! ? '1' : '0'))
+      .join('')
+    return `${showDetailedHotels ? '1' : '0'}|${labelFlags}`
+  }, [primaryWaypoints, showDetailedHotels, zoomLevel])
+
   // Draw city / transfer / hotel markers cleanly without label overlap
   useEffect(() => {
     const markerLayer = markerLayerRef.current
     if (!markerLayer || !mapData) return
 
     markerLayer.clearLayers()
-
-    const showDetailedHotels = zoomLevel >= 11
 
     primaryWaypoints.forEach((wp) => {
       const isSelectedDayWp =
@@ -328,7 +336,8 @@ export const TripRouteMap = memo(function TripRouteMap({
 
       marker.addTo(markerLayer)
     })
-  }, [mapData, primaryWaypoints, selectedDay, zoomLevel, isCityWalkDay, validTripDaySet])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mapData, primaryWaypoints, selectedDay, markerVisibilityKey, showDetailedHotels, isCityWalkDay, validTripDaySet])
 
   // Draw city sight pins with screen-space label collision avoidance
   useEffect(() => {

@@ -14,7 +14,13 @@ import { FootprintOverview } from './components/FootprintOverview'
 import { Navbar, type NavRoute } from './components/Navbar'
 import { PhotoLightbox, type LightboxInput } from './components/PhotoLightbox'
 import { SITE_CONFIG } from './content/site'
-import { ALL_TRIPS } from './content/trips'
+import {
+  TRIP_METAS,
+  TRIP_META_BY_ID,
+  getCachedTripById,
+  loadTripById,
+} from './content/trips'
+import type { TravelTrip } from './types/travel'
 import { computeTravelStats } from './utils/travelStats'
 
 const TripDetailView = lazy(() =>
@@ -28,7 +34,8 @@ const MomentsGalleryView = lazy(() =>
   }))
 )
 
-const DEFAULT_TITLE = '汤圆🍡&粽🍙 · 世界足迹与旅行手账'
+const TAGLINE = SITE_CONFIG.tagline ?? '世界足迹与旅行手账'
+const DEFAULT_TITLE = `${SITE_CONFIG.brandName} · ${TAGLINE}`
 
 type AppRoute =
   | { view: 'footprint' }
@@ -50,6 +57,7 @@ export function App() {
   )
   const [countryFilter, setCountryFilter] = useState<string | null>(null)
   const [lightboxInput, setLightboxInput] = useState<LightboxInput | null>(null)
+  const [loadedTrip, setLoadedTrip] = useState<TravelTrip | null>(null)
 
   const currentViewRef = useRef<AppRoute['view']>(route.view)
   const footprintScrollYRef = useRef<number>(0)
@@ -70,7 +78,7 @@ export function App() {
   }, [])
 
   const stats = useMemo(
-    () => computeTravelStats(SITE_CONFIG, ALL_TRIPS),
+    () => computeTravelStats(SITE_CONFIG, TRIP_METAS),
     []
   )
 
@@ -112,11 +120,7 @@ export function App() {
     (country: { code: string }) => {
       const relatedTrips = stats.tripsByCountry.get(country.code) ?? []
       if (relatedTrips.length === 1) {
-        if (currentViewRef.current === 'footprint') {
-          footprintScrollYRef.current = window.scrollY
-        }
-        restoreFootprintScrollRef.current = false
-        navigate(`#/trip/${encodeURIComponent(relatedTrips[0].id)}`)
+        handleOpenTrip(relatedTrips[0].id)
       } else {
         setCountryFilter(country.code)
         document
@@ -124,7 +128,7 @@ export function App() {
           ?.scrollIntoView({ behavior: 'smooth' })
       }
     },
-    [stats.tripsByCountry, navigate]
+    [stats.tripsByCountry, handleOpenTrip]
   )
 
   const handleBackToFootprint = useCallback(() => {
@@ -138,10 +142,25 @@ export function App() {
 
   const activeNav: NavRoute = route.view === 'moments' ? 'moments' : 'footprint'
 
-  const currentTrip =
-    route.view === 'trip'
-      ? ALL_TRIPS.find((t) => t.id === route.tripId) ?? null
-      : null
+  const activeTripId = route.view === 'trip' ? route.tripId : null
+  const tripMeta = activeTripId ? TRIP_META_BY_ID[activeTripId] ?? null : null
+  const cachedTrip = activeTripId ? getCachedTripById(activeTripId) : null
+  const activeTrip =
+    cachedTrip ?? (loadedTrip && loadedTrip.id === activeTripId ? loadedTrip : null)
+  const isTripLoading = Boolean(tripMeta && !activeTrip)
+
+  useEffect(() => {
+    if (!activeTripId || !tripMeta || cachedTrip) return
+    let active = true
+    loadTripById(activeTripId).then((trip) => {
+      if (active && trip) {
+        setLoadedTrip(trip)
+      }
+    })
+    return () => {
+      active = false
+    }
+  }, [activeTripId, tripMeta, cachedTrip])
 
   useLayoutEffect(() => {
     if (route.view === 'footprint' && restoreFootprintScrollRef.current) {
@@ -154,14 +173,14 @@ export function App() {
   }, [route.view])
 
   useEffect(() => {
-    if (route.view === 'trip' && currentTrip) {
-      document.title = `${currentTrip.title} · ${SITE_CONFIG.brandName}`
+    if (route.view === 'trip' && tripMeta) {
+      document.title = `${tripMeta.title} · ${SITE_CONFIG.brandName}`
     } else if (route.view === 'moments') {
       document.title = `旅途瞬间 · ${SITE_CONFIG.brandName}`
     } else {
       document.title = DEFAULT_TITLE
     }
-  }, [route.view, currentTrip])
+  }, [route.view, tripMeta])
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F6F3EC] text-[#1E1B18]">
@@ -181,7 +200,7 @@ export function App() {
           {route.view === 'footprint' && (
             <FootprintOverview
               stats={stats}
-              trips={ALL_TRIPS}
+              trips={TRIP_METAS}
               years={stats.years}
               countryFilter={countryFilter}
               onClearCountryFilter={handleClearCountryFilter}
@@ -190,25 +209,28 @@ export function App() {
             />
           )}
 
-          {route.view === 'trip' && (
-            <TripDetailView
-              trip={currentTrip}
-              onBack={handleBackToFootprint}
-              onOpenLightbox={setLightboxInput}
-            />
-          )}
+          {route.view === 'trip' &&
+            (isTripLoading ? (
+              <div className="mx-auto max-w-[1240px] px-5 py-20 text-center text-xs text-[#8E8579]">
+                加载中…
+              </div>
+            ) : (
+              <TripDetailView
+                key={activeTrip?.id ?? 'not-found'}
+                trip={activeTrip}
+                onBack={handleBackToFootprint}
+                onOpenLightbox={setLightboxInput}
+              />
+            ))}
 
           {route.view === 'moments' && (
-            <MomentsGalleryView
-              photos={stats.allPhotos}
-              onOpenLightbox={setLightboxInput}
-            />
+            <MomentsGalleryView onOpenLightbox={setLightboxInput} />
           )}
         </Suspense>
       </main>
 
       <footer className="border-t border-[#E5DFD3] py-8 text-center text-xs text-[#6E665C]">
-        <BrandMark /> · 世界足迹与旅行手账
+        <BrandMark /> · {TAGLINE}
       </footer>
 
       <PhotoLightbox

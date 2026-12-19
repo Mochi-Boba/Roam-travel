@@ -1,3 +1,4 @@
+import { loadAllTrips } from '../content/trips'
 import { BrandMark } from './BrandMark'
 
 export type NavRoute = 'footprint' | 'moments'
@@ -35,6 +36,7 @@ export function Navbar({ activeNav, onNavigate }: NavbarProps) {
               item.id === 'moments'
                 ? () => {
                     void import('./MomentsGalleryView')
+                    void loadAllTrips()
                   }
                 : undefined
             return (
