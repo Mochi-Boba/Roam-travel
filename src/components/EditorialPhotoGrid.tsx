@@ -67,7 +67,7 @@ export const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
     return (
       <div
         key={index}
-        className={`group relative w-full overflow-hidden rounded-xl border border-[#E5DFD3] bg-[#EAE3D7] ${buttonClass}`}
+        className={`group relative w-full overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-media)] ${buttonClass}`}
         onMouseEnter={() => {
           void import('./PhotoLightbox')
           preloadImage(photo.src)
@@ -88,7 +88,7 @@ export const EditorialPhotoGrid = memo(function EditorialPhotoGrid({
             if (matchedSight) onHoverPhotoSight?.(null)
           }}
           onClick={() => openAt(index)}
-          className="block h-full w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C65B3B]"
+          className="block h-full w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]"
         >
           <SmartImage
             src={hiRes ? photo.src : getThumbSrc(photo.src)}

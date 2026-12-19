@@ -22,6 +22,7 @@ interface TripRouteMapProps {
   hoveredSightId?: string | null
   focusedSightRequest?: { sightId: string; seq: number } | null
   isVisible?: boolean
+  isDark?: boolean
   onResetOverview: () => void
   onMapPickDay: (day: number) => void
   onOpenSightPhoto?: (day: TripDay, photoIndex: number) => void
@@ -35,6 +36,8 @@ const ESRI_TILE_URL =
   'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}'
 const CARTO_FALLBACK_URL =
   'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png'
+const CARTO_DARK_URL =
+  'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
 
 function escapeHtml(raw: string): string {
   return raw
@@ -51,6 +54,7 @@ export const TripRouteMap = memo(function TripRouteMap({
   hoveredSightId = null,
   focusedSightRequest = null,
   isVisible = true,
+  isDark = false,
   onResetOverview,
   onMapPickDay,
   onOpenSightPhoto,
@@ -149,7 +153,7 @@ export const TripRouteMap = memo(function TripRouteMap({
     setSelectedSightId(null)
   }, [selectedDay, trip.id])
 
-  // Initialize Leaflet map + ResizeObserver + Esri basemap with auto-fallback tracking
+  // Initialize Leaflet map + ResizeObserver (tile layer managed in dedicated effect)
   useEffect(() => {
     if (!containerRef.current || !mapData) return
 
@@ -161,34 +165,6 @@ export const TripRouteMap = memo(function TripRouteMap({
       scrollWheelZoom: true,
       attributionControl: true,
     })
-
-    const esriLayer = L.tileLayer(ESRI_TILE_URL, {
-      maxZoom: 18,
-      maxNativeZoom: tileMaxNativeZoom,
-      minZoom: 2,
-      attribution:
-        'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, OpenStreetMap contributors',
-    })
-
-    let consecutiveErrors = 0
-    let cumulativeErrors = 0
-    let switched = false
-
-    esriLayer.on('tileerror', () => {
-      if (switched) return
-      consecutiveErrors += 1
-      cumulativeErrors += 1
-      if (consecutiveErrors >= 4 || cumulativeErrors >= 6) {
-        switched = true
-        setUsingFallbackTiles(true)
-      }
-    })
-    esriLayer.on('tileload', () => {
-      consecutiveErrors = 0
-    })
-
-    esriLayer.addTo(map)
-    tileLayerRef.current = esriLayer
 
     const routeLayer = L.layerGroup().addTo(map)
     const markerLayer = L.layerGroup().addTo(map)
@@ -235,33 +211,81 @@ export const TripRouteMap = memo(function TripRouteMap({
       markerLayerRef.current = null
       sightLayerRef.current = null
     }
-  }, [trip.id, mapData, tileMaxNativeZoom])
+  }, [trip.id, mapData])
 
-  // Swap to CartoDB Voyager seamlessly if Esri repeatedly fails
+  // Manage basemap tile layer cleanly on theme switch or Esri fallback (keeps pan/zoom!)
   useEffect(() => {
     const map = mapRef.current
-    if (!map || !usingFallbackTiles) return
+    if (!map || !mapData) return
 
     if (tileLayerRef.current) {
       map.removeLayer(tileLayerRef.current)
+      tileLayerRef.current = null
     }
 
-    const fallbackLayer = L.tileLayer(CARTO_FALLBACK_URL, {
-      subdomains: 'abcd',
+    if (isDark) {
+      const darkLayer = L.tileLayer(CARTO_DARK_URL, {
+        subdomains: 'abcd',
+        maxZoom: 18,
+        maxNativeZoom: 18,
+        minZoom: 2,
+        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+      })
+      darkLayer.on('tileerror', () => {
+        setFallbackErrorCount((c) => c + 1)
+      })
+      darkLayer.on('tileload', () => {
+        setFallbackErrorCount(0)
+      })
+      darkLayer.addTo(map)
+      tileLayerRef.current = darkLayer
+      return
+    }
+
+    if (usingFallbackTiles) {
+      const fallbackLayer = L.tileLayer(CARTO_FALLBACK_URL, {
+        subdomains: 'abcd',
+        maxZoom: 18,
+        maxNativeZoom: 18,
+        minZoom: 2,
+        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+      })
+      fallbackLayer.on('tileerror', () => {
+        setFallbackErrorCount((c) => c + 1)
+      })
+      fallbackLayer.on('tileload', () => {
+        setFallbackErrorCount(0)
+      })
+      fallbackLayer.addTo(map)
+      tileLayerRef.current = fallbackLayer
+      return
+    }
+
+    const esriLayer = L.tileLayer(ESRI_TILE_URL, {
       maxZoom: 18,
-      maxNativeZoom: 18,
+      maxNativeZoom: tileMaxNativeZoom,
       minZoom: 2,
-      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+      attribution:
+        'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, OpenStreetMap contributors',
     })
-    fallbackLayer.on('tileerror', () => {
-      setFallbackErrorCount((c) => c + 1)
+    let consecutiveErrors = 0
+    let cumulativeErrors = 0
+    let switched = false
+    esriLayer.on('tileerror', () => {
+      if (switched) return
+      consecutiveErrors += 1
+      cumulativeErrors += 1
+      if (consecutiveErrors >= 4 || cumulativeErrors >= 6) {
+        switched = true
+        setUsingFallbackTiles(true)
+      }
     })
-    fallbackLayer.on('tileload', () => {
-      setFallbackErrorCount(0)
+    esriLayer.on('tileload', () => {
+      consecutiveErrors = 0
     })
-    fallbackLayer.addTo(map)
-    tileLayerRef.current = fallbackLayer
-  }, [usingFallbackTiles])
+    esriLayer.addTo(map)
+    tileLayerRef.current = esriLayer
+  }, [trip.id, mapData, tileMaxNativeZoom, isDark, usingFallbackTiles])
 
   const computeFocusTarget = useCallback((): {
     bounds: L.LatLngBounds
@@ -306,9 +330,9 @@ export const TripRouteMap = memo(function TripRouteMap({
         const isHighlighted = selectedDay === null || seg.day === selectedDay
 
         const polyline = L.polyline(pts, {
-          color: '#C65B3B',
+          color: isDark ? '#E57A58' : '#C65B3B',
           weight: isHighlighted ? 3.2 : 2,
-          opacity: isHighlighted ? 0.92 : 0.2,
+          opacity: isHighlighted ? 0.92 : 0.22,
           lineCap: 'round',
         })
 
@@ -352,7 +376,7 @@ export const TripRouteMap = memo(function TripRouteMap({
         })
       }
     }
-  }, [mapData, curvedSegments, selectedDay, isCityWalkDay, isVisible, computeFocusTarget])
+  }, [mapData, curvedSegments, selectedDay, isCityWalkDay, isVisible, isDark, computeFocusTarget])
 
   // Keep-alive mobile sheet: invalidate & refit when reopening
   useEffect(() => {
@@ -449,9 +473,9 @@ export const TripRouteMap = memo(function TripRouteMap({
 
       marker.bindTooltip(
         `<div>
-          <div style="font-weight:700;color:#1E1B18;">${escapeHtml(wp.name)}</div>
-          ${wp.subtitle ? `<div style="color:#6E665C;font-size:11px;margin-top:2px;">${escapeHtml(wp.subtitle)}</div>` : ''}
-          ${dayInfo ? `<div style="color:#C65B3B;font-size:10px;margin-top:2px;font-weight:600;">${dayInfo}</div>` : ''}
+          <div style="font-weight:700;color:var(--ink-1);">${escapeHtml(wp.name)}</div>
+          ${wp.subtitle ? `<div style="color:var(--ink-3);font-size:11px;margin-top:2px;">${escapeHtml(wp.subtitle)}</div>` : ''}
+          ${dayInfo ? `<div style="color:var(--accent);font-size:10px;margin-top:2px;font-weight:600;">${dayInfo}</div>` : ''}
         </div>`,
         { direction: 'top', offset: [0, -8], className: 'roam-leaflet-tooltip' }
       )
@@ -583,8 +607,8 @@ export const TripRouteMap = memo(function TripRouteMap({
       marker.bindTooltip(
         `<div style="max-width:190px;">
           ${thumbHtml}
-          <div style="font-weight:700;color:#1E1B18;">${escapeHtml(wp.name)}</div>
-          ${wp.subtitle ? `<div style="color:#6E665C;font-size:11px;margin-top:2px;white-space:normal;">${escapeHtml(wp.subtitle)}</div>` : ''}
+          <div style="font-weight:700;color:var(--ink-1);">${escapeHtml(wp.name)}</div>
+          ${wp.subtitle ? `<div style="color:var(--ink-3);font-size:11px;margin-top:2px;white-space:normal;">${escapeHtml(wp.subtitle)}</div>` : ''}
         </div>`,
         { direction: 'top', offset: [0, -8], className: 'roam-leaflet-tooltip' }
       )
@@ -639,13 +663,13 @@ export const TripRouteMap = memo(function TripRouteMap({
   return (
     <div
       ref={wrapperRef}
-      className={`relative h-full w-full overflow-hidden rounded-2xl border border-[#E5DFD3] bg-[#EFEAE0] shadow-sm ${className}`}
+      className={`relative h-full w-full overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] shadow-sm ${className}`}
     >
       <div ref={containerRef} className="roam-leaflet-map z-0 h-full w-full" />
 
       {/* Floating top-left synced status badge */}
-      <div className="pointer-events-none absolute left-3.5 top-3.5 z-[450] inline-flex items-center gap-1.5 rounded-full border border-[#E5DFD3] bg-[#FBF9F4]/92 px-3 py-1.5 text-xs font-medium text-[#1E1B18] shadow-sm backdrop-blur-sm">
-        <Compass className="h-3.5 w-3.5 text-[#C65B3B]" />
+      <div className="pointer-events-none absolute left-3.5 top-3.5 z-[450] inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card-translucent)] px-3 py-1.5 text-xs font-medium text-[var(--ink-1)] shadow-sm backdrop-blur-sm">
+        <Compass className="h-3.5 w-3.5 text-[var(--accent)]" />
         {activeDayObj ? (
           <span className="tabular-nums">
             Day {String(activeDayObj.day).padStart(2, '0')} · {activeDayObj.date}
@@ -660,7 +684,7 @@ export const TripRouteMap = memo(function TripRouteMap({
         <button
           type="button"
           onClick={() => mapRef.current?.zoomIn()}
-          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DFD3] bg-[#FBF9F4]/95 text-[#1E1B18] shadow-sm transition hover:bg-white"
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card-translucent)] text-[var(--ink-1)] shadow-sm transition hover:bg-[var(--bg-subtle)]"
           title="放大"
           aria-label="放大地图"
         >
@@ -669,7 +693,7 @@ export const TripRouteMap = memo(function TripRouteMap({
         <button
           type="button"
           onClick={() => mapRef.current?.zoomOut()}
-          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DFD3] bg-[#FBF9F4]/95 text-[#1E1B18] shadow-sm transition hover:bg-white"
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card-translucent)] text-[var(--ink-1)] shadow-sm transition hover:bg-[var(--bg-subtle)]"
           title="缩小"
           aria-label="缩小地图"
         >
@@ -678,7 +702,7 @@ export const TripRouteMap = memo(function TripRouteMap({
         <button
           type="button"
           onClick={handleResetView}
-          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DFD3] bg-[#FBF9F4]/95 text-[#C65B3B] shadow-sm transition hover:bg-white"
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card-translucent)] text-[var(--accent)] shadow-sm transition hover:bg-[var(--bg-subtle)]"
           title="回到全景"
           aria-label="回到全景路线"
         >
@@ -688,7 +712,7 @@ export const TripRouteMap = memo(function TripRouteMap({
 
       {/* Selected sight mini preview card (click to open full photo in Lightbox) */}
       {selectedSightMatch && (
-        <div className="absolute bottom-8 left-3.5 z-[460] w-[210px] overflow-hidden rounded-xl border border-[#E5DFD3] bg-[#FBF9F4]/95 shadow-lg backdrop-blur-sm">
+        <div className="absolute bottom-8 left-3.5 z-[460] w-[210px] overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card-translucent)] shadow-lg backdrop-blur-sm">
           <button
             type="button"
             onClick={() =>
@@ -699,7 +723,7 @@ export const TripRouteMap = memo(function TripRouteMap({
             }
             className="group block w-full text-left"
           >
-            <div className="relative h-28 w-full overflow-hidden bg-[#EAE3D7]">
+            <div className="relative h-28 w-full overflow-hidden bg-[var(--bg-media)]">
               <img
                 src={getThumbSrc(selectedSightMatch.match.photo.src)}
                 alt={selectedSightMatch.wp.name}
@@ -711,7 +735,7 @@ export const TripRouteMap = memo(function TripRouteMap({
               </span>
             </div>
             <div className="px-2.5 py-2">
-              <div className="truncate text-xs font-semibold text-[#1E1B18]">
+              <div className="truncate text-xs font-semibold text-[var(--ink-1)]">
                 {selectedSightMatch.wp.name}
               </div>
             </div>
@@ -730,8 +754,8 @@ export const TripRouteMap = memo(function TripRouteMap({
         </div>
       )}
 
-      {usingFallbackTiles && fallbackErrorCount >= 4 && (
-        <div className="pointer-events-none absolute bottom-8 left-3.5 z-[450] rounded-full border border-[#E5DFD3] bg-[#FBF9F4]/92 px-3 py-1 text-[11px] text-[#6E665C] shadow-sm backdrop-blur-sm">
+      {(isDark || usingFallbackTiles) && fallbackErrorCount >= 4 && (
+        <div className="pointer-events-none absolute bottom-8 left-3.5 z-[450] rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card-translucent)] px-3 py-1 text-[11px] text-[var(--ink-3)] shadow-sm backdrop-blur-sm">
           底图瓦片加载较慢，路线与地标仍可正常浏览
         </div>
       )}
