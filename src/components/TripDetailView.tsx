@@ -11,7 +11,12 @@ import {
 import { TRIP_METAS, prefetchTripById } from '../content/trips'
 import { COUNTRY_BY_CODE } from '../data/countries'
 import type { TravelTrip, TripDay } from '../types/travel'
-import { getHeroSmSrc, getThumbSrc, preloadHeroImage } from '../utils/imageUrl'
+import {
+  getHeroSmSrc,
+  getThumbSrc,
+  getTripIllustrationSrc,
+  preloadHeroImage,
+} from '../utils/imageUrl'
 import { buildTripSightPhotoIndex } from '../utils/sightPhotoMatch'
 import { EditorialPhotoGrid } from './EditorialPhotoGrid'
 import {
@@ -23,17 +28,6 @@ import { HotelBadge } from './HotelBadge'
 import type { LightboxInput } from './PhotoLightbox'
 import { SmartImage } from './SmartImage'
 import { TripRouteMap } from './TripRouteMap'
-
-const TRIP_ILLUSTRATION_IDS = new Set([
-  '2026-norway-iceland',
-  '2026-france-greece',
-  '2025-egypt-uae',
-  '2024-austria-hungary',
-  '2025-korea',
-  '2025-malaysia',
-  '2024-hk-macao',
-  '2024-japan',
-])
 
 function useIsDesktop(): boolean {
   const [isDesktop, setIsDesktop] = useState(() =>
@@ -608,10 +602,10 @@ export function TripDetailView({
             trip.mapData && isDesktop ? 'lg:col-span-7' : 'lg:col-span-12'
           }`}
         >
-          {TRIP_ILLUSTRATION_IDS.has(trip.id) && (
+          {getTripIllustrationSrc(trip.id) && (
             <div className="flex justify-center px-2 pt-1">
               <img
-                src={`./illustrations/trip-${trip.id}.webp`}
+                src={getTripIllustrationSrc(trip.id)!}
                 alt=""
                 aria-hidden="true"
                 loading="eager"

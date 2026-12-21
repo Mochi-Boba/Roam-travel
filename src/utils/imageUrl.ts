@@ -1,6 +1,23 @@
 const decodedUrls = new Set<string>()
 const preloadingUrls = new Set<string>()
 
+const TRIP_ILLUSTRATION_IDS = new Set([
+  '2026-norway-iceland',
+  '2026-france-greece',
+  '2025-egypt-uae',
+  '2024-austria-hungary',
+  '2025-korea',
+  '2025-malaysia',
+  '2024-hk-macao',
+  '2024-japan',
+])
+
+export function getTripIllustrationSrc(tripId: string): string | null {
+  return TRIP_ILLUSTRATION_IDS.has(tripId)
+    ? `./illustrations/trip-${tripId}.webp`
+    : null
+}
+
 /**
  * Resolve a lightweight 800px grid thumbnail path for day photos while keeping
  * cover banners and already-thumbnailed paths untouched.

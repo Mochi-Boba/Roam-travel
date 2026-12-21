@@ -3,7 +3,11 @@ import { X } from 'lucide-react'
 import { prefetchTripById } from '../content/trips'
 import { CONTINENTS, COUNTRY_BY_CODE } from '../data/countries'
 import type { ContinentId, CountryInfo, TripMeta } from '../types/travel'
-import { getThumbSrc, preloadHeroImage } from '../utils/imageUrl'
+import {
+  getThumbSrc,
+  getTripIllustrationSrc,
+  preloadHeroImage,
+} from '../utils/imageUrl'
 import type { TravelStats } from '../utils/travelStats'
 import {
   HandDrawnArrow,
@@ -364,6 +368,7 @@ export function FootprintOverview({
               const countriesText = trip.countryCodes
                 .map((c) => CARD_COUNTRY_SHORT_ZH[c] ?? COUNTRY_BY_CODE[c]?.nameZh ?? c)
                 .join(' · ')
+              const illustrationSrc = getTripIllustrationSrc(trip.id)
 
               return (
                 <button
@@ -390,7 +395,7 @@ export function FootprintOverview({
                     </div>
                   </div>
 
-                  <div className="flex flex-1 flex-col justify-between px-4 pb-4 pt-3.5 sm:px-5 sm:pb-5">
+                  <div className="flex flex-1 flex-col justify-between px-4 pb-3.5 pt-3.5 sm:px-5 sm:pb-4">
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px]">
                         <span className="inline-flex items-center gap-1.5 tabular-nums text-[#8E8579]">
@@ -415,6 +420,19 @@ export function FootprintOverview({
                         />
                       </div>
                     </div>
+
+                    {illustrationSrc && (
+                      <div className="mt-3 flex justify-center border-t border-dashed border-[#E8E1D5]/90 pt-2.5">
+                        <img
+                          src={illustrationSrc}
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          decoding="async"
+                          className="h-14 w-auto max-w-full select-none object-contain opacity-80 mix-blend-multiply transition duration-300 group-hover:opacity-100 sm:h-16"
+                        />
+                      </div>
+                    )}
                   </div>
                 </button>
               )
