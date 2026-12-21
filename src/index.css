@@ -144,3 +144,32 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #BFB5A4;
 }
+
+@keyframes count-pop {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.count-pop {
+  animation: count-pop 260ms ease-out;
+}
+
+.filter-scroll {
+  scrollbar-width: none;
+}
+
+.filter-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .filter-scroll {
+    mask-image: linear-gradient(to right, transparent, #000 10px, #000 calc(100% - 18px), transparent);
+  }
+}

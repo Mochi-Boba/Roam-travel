@@ -7,14 +7,19 @@ import { getThumbSrc, preloadHeroImage } from '../utils/imageUrl'
 import type { TravelStats } from '../utils/travelStats'
 import {
   HandDrawnBrushBar,
+  HandDrawnCalendarIcon,
   HandDrawnContinentIcon,
   HandDrawnDashedRule,
   HandDrawnFilterSep,
+  HandDrawnNavCircle,
+  HandDrawnNavCompassIcon,
   HandDrawnNumberHighlight,
   HandDrawnWorldStamp,
 } from './HandDrawnAccents'
 import { SmartImage } from './SmartImage'
 import { WorldMapCard } from './WorldMapCard'
+
+const ARCHIVE_ILLUSTRATION = './illustrations/archive-journals.webp'
 
 interface FootprintOverviewProps {
   stats: TravelStats
@@ -196,87 +201,140 @@ export function FootprintOverview({
 
       {/* Unified Trips Grid */}
       <section id="trips-section" className="mt-8">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5DFD3] pb-4">
-          <div>
-            <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#6E665C]">
-              Travel Archive
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex items-end justify-between gap-4 lg:justify-start lg:gap-5">
+            <div>
+              <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#6E665C]">
+                Travel Archive
+              </div>
+              <div className="mt-1 flex items-baseline">
+                <h2 className="font-serif-editorial text-2xl font-bold text-[#1E1B18]">
+                  历年旅程
+                </h2>
+                <span
+                  key={filteredTrips.length}
+                  className="count-pop ml-2 tabular-nums text-sm text-[#8E8579]"
+                >
+                  {filteredTrips.length === trips.length
+                    ? `${trips.length} 趟`
+                    : `${filteredTrips.length} / ${trips.length} 趟`}
+                </span>
+              </div>
             </div>
-            <h2 className="mt-1 font-serif-editorial text-2xl font-bold text-[#1E1B18]">
-              历年旅程
-            </h2>
+
+            <img
+              src={ARCHIVE_ILLUSTRATION}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              className="hidden h-14 w-auto select-none mix-blend-multiply sm:block lg:h-16"
+            />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex min-w-0 flex-col gap-1.5 lg:flex-row lg:items-center lg:gap-3">
             {activeCountryName && (
               <button
                 type="button"
                 onClick={onClearCountryFilter}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#C65B3B] px-3.5 py-1 text-xs font-medium text-white transition hover:bg-[#B04C2E]"
+                className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-[#C65B3B] px-3.5 py-1 text-xs font-medium text-white transition hover:bg-[#B04C2E] lg:self-auto"
               >
                 <span>目的地：{activeCountryName}</span>
                 <X className="h-3.5 w-3.5" />
               </button>
             )}
 
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="filter-scroll flex items-center gap-0.5 overflow-x-auto whitespace-nowrap px-1 py-1.5">
+              <span className="mr-1.5 inline-flex shrink-0 items-center gap-1 text-[10px] font-medium tracking-[0.18em] text-[#9A9082]">
+                <HandDrawnCalendarIcon className="h-3.5 w-3.5" />
+                年份
+              </span>
               <button
                 type="button"
+                aria-pressed={selectedYear === 'ALL'}
                 onClick={() => setSelectedYear('ALL')}
-                className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
+                className={`relative shrink-0 px-2.5 py-1 font-serif-editorial text-[13px] transition ${
                   selectedYear === 'ALL'
-                    ? 'bg-[#1E1B18] text-[#F6F3EC]'
-                    : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
+                    ? 'font-semibold text-[#1E1B18]'
+                    : 'text-[#8E8579] hover:text-[#3A3530]'
                 }`}
               >
-                全部年份
+                <span className="relative">全部年份</span>
+                {selectedYear === 'ALL' && (
+                  <HandDrawnNavCircle className="pointer-events-none absolute -inset-x-1 -inset-y-0.5 h-[calc(100%+4px)] w-[calc(100%+8px)]" />
+                )}
               </button>
-              {years.map((year) => (
-                <button
-                  key={year}
-                  type="button"
-                  onClick={() => setSelectedYear(year)}
-                  className={`tabular-nums rounded-full px-3.5 py-1 text-xs font-medium transition ${
-                    selectedYear === year
-                      ? 'bg-[#1E1B18] text-[#F6F3EC]'
-                      : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
-                  }`}
-                >
-                  {year}
-                </button>
-              ))}
+              {years.map((year) => {
+                const active = selectedYear === year
+                return (
+                  <button
+                    key={year}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setSelectedYear(year)}
+                    className={`relative shrink-0 px-2.5 py-1 font-serif-editorial text-[13px] tabular-nums transition ${
+                      active
+                        ? 'font-semibold text-[#1E1B18]'
+                        : 'text-[#8E8579] hover:text-[#3A3530]'
+                    }`}
+                  >
+                    <span className="relative">{year}</span>
+                    {active && (
+                      <HandDrawnNavCircle className="pointer-events-none absolute -inset-x-1 -inset-y-0.5 h-[calc(100%+4px)] w-[calc(100%+8px)]" />
+                    )}
+                  </button>
+                )
+              })}
             </div>
 
-            <HandDrawnFilterSep className="hidden h-4 w-2 text-[#C8BFB0] sm:inline-block" />
+            <HandDrawnFilterSep className="hidden h-4 w-2 shrink-0 text-[#C8BFB0] lg:inline-block" />
 
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="filter-scroll flex items-center gap-0.5 overflow-x-auto whitespace-nowrap px-1 py-1.5">
+              <span className="mr-1.5 inline-flex shrink-0 items-center gap-1 text-[10px] font-medium tracking-[0.18em] text-[#9A9082]">
+                <HandDrawnNavCompassIcon className="h-3.5 w-3.5" />
+                大洲
+              </span>
               <button
                 type="button"
+                aria-pressed={selectedContinent === 'ALL'}
                 onClick={() => setSelectedContinent('ALL')}
-                className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
+                className={`relative shrink-0 px-2.5 py-1 font-serif-editorial text-[13px] transition ${
                   selectedContinent === 'ALL'
-                    ? 'bg-[#C65B3B] text-white'
-                    : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
+                    ? 'font-semibold text-[#1E1B18]'
+                    : 'text-[#8E8579] hover:text-[#3A3530]'
                 }`}
               >
-                全部大洲
+                <span className="relative">全部大洲</span>
+                {selectedContinent === 'ALL' && (
+                  <HandDrawnNavCircle className="pointer-events-none absolute -inset-x-1 -inset-y-0.5 h-[calc(100%+4px)] w-[calc(100%+8px)]" />
+                )}
               </button>
-              {availableContinents.map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  onClick={() => setSelectedContinent(c.id)}
-                  className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
-                    selectedContinent === c.id
-                      ? 'bg-[#C65B3B] text-white'
-                      : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
-                  }`}
-                >
-                  {c.nameZh}
-                </button>
-              ))}
+              {availableContinents.map((c) => {
+                const active = selectedContinent === c.id
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setSelectedContinent(c.id)}
+                    className={`relative shrink-0 px-2.5 py-1 font-serif-editorial text-[13px] transition ${
+                      active
+                        ? 'font-semibold text-[#1E1B18]'
+                        : 'text-[#8E8579] hover:text-[#3A3530]'
+                    }`}
+                  >
+                    <span className="relative">{c.nameZh}</span>
+                    {active && (
+                      <HandDrawnNavCircle className="pointer-events-none absolute -inset-x-1 -inset-y-0.5 h-[calc(100%+4px)] w-[calc(100%+8px)]" />
+                    )}
+                  </button>
+                )
+              })}
             </div>
           </div>
         </div>
+
+        <HandDrawnDashedRule className="mt-4 h-2 w-full" />
 
         {filteredTrips.length === 0 ? (
           <div className="mt-6 rounded-2xl border border-dashed border-[#D8D0C2] bg-[#FBF9F4]/60 px-6 py-10 text-center text-sm text-[#6E665C]">

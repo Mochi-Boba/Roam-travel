@@ -964,3 +964,27 @@ export function HandDrawnResetIcon({ className = 'h-3.5 w-3.5' }: { className?: 
     </svg>
   )
 }
+
+export function HandDrawnCalendarIcon({ className = 'h-3.5 w-3.5 shrink-0' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 18 18" className={className} fill="none" aria-hidden="true">
+      <rect
+        x="2.4"
+        y="4.2"
+        width="13.2"
+        height="11.2"
+        rx="2"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M5.8 2.6v2.8M12.2 2.6v2.8M2.8 7.5h12.4"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
+      <circle cx="11.8" cy="11.4" r="1.2" fill="#C65B3B" />
+    </svg>
+  )
+}
