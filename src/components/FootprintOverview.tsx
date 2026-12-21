@@ -1,11 +1,12 @@
 import { useCallback, useMemo, useState } from 'react'
-import { Calendar, X } from 'lucide-react'
+import { X } from 'lucide-react'
 import { prefetchTripById } from '../content/trips'
 import { CONTINENTS, COUNTRY_BY_CODE } from '../data/countries'
 import type { ContinentId, CountryInfo, TripMeta } from '../types/travel'
 import { getThumbSrc, preloadHeroImage } from '../utils/imageUrl'
 import type { TravelStats } from '../utils/travelStats'
 import {
+  HandDrawnArrow,
   HandDrawnBrushBar,
   HandDrawnCalendarIcon,
   HandDrawnContinentIcon,
@@ -14,12 +15,21 @@ import {
   HandDrawnNavCircle,
   HandDrawnNavCompassIcon,
   HandDrawnNumberHighlight,
+  HandDrawnPinIcon,
   HandDrawnWorldStamp,
 } from './HandDrawnAccents'
 import { SmartImage } from './SmartImage'
 import { WorldMapCard } from './WorldMapCard'
 
 const ARCHIVE_ILLUSTRATION = './illustrations/archive-journals.webp'
+
+const CARD_COUNTRY_SHORT_ZH: Record<string, string> = {
+  AE: '阿联酋',
+}
+
+function formatCardTitle(title: string): string {
+  return title.replace(/\s+(\d+)\s*日$/, '\u00A0$1\u00A0日')
+}
 
 interface FootprintOverviewProps {
   stats: TravelStats
@@ -352,7 +362,7 @@ export function FootprintOverview({
           <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {filteredTrips.map((trip, idx) => {
               const countriesText = trip.countryCodes
-                .map((c) => COUNTRY_BY_CODE[c]?.nameZh ?? c)
+                .map((c) => CARD_COUNTRY_SHORT_ZH[c] ?? COUNTRY_BY_CODE[c]?.nameZh ?? c)
                 .join(' · ')
 
               return (
@@ -364,34 +374,47 @@ export function FootprintOverview({
                   onClick={() => onOpenTrip(trip.id)}
                   className="card-editorial group flex flex-col overflow-hidden rounded-2xl text-left transition duration-300 hover:-translate-y-0.5 hover:border-[#C65B3B]/45"
                 >
-                  <div className="relative h-52 w-full overflow-hidden bg-[#EAE3D7]">
-                    <SmartImage
-                      src={trip.cardCover ?? getThumbSrc(trip.cover)}
-                      fallbackSrc={getThumbSrc(trip.cover)}
-                      alt={trip.title}
-                      loading={idx < 3 ? 'eager' : 'lazy'}
-                      fetchPriority={idx < 3 ? 'high' : undefined}
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
-                    <div className="absolute left-4 top-4 rounded-full bg-black/45 px-2.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm">
-                      {trip.seasonLabel} · {trip.daysCount} 天
-                    </div>
-                    <div className="absolute inset-x-4 bottom-3.5 text-xs font-medium text-white/90">
-                      {countriesText}
+                  <div className="p-2.5 pb-0">
+                    <div className="relative h-48 w-full overflow-hidden rounded-xl bg-[#EAE3D7] sm:h-52">
+                      <SmartImage
+                        src={trip.cardCover ?? getThumbSrc(trip.cover)}
+                        fallbackSrc={getThumbSrc(trip.cover)}
+                        alt={trip.title}
+                        loading={idx < 3 ? 'eager' : 'lazy'}
+                        fetchPriority={idx < 3 ? 'high' : undefined}
+                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute left-3 top-3 rounded-full border border-[#E5DFD3]/90 bg-[#FBF9F4]/92 px-2.5 py-0.5 text-[11px] font-medium text-[#3A3530] shadow-xs backdrop-blur-sm">
+                        {trip.seasonLabel} · {trip.daysCount} 天
+                      </div>
                     </div>
                   </div>
 
-                  <div className="p-5">
-                    <div className="flex items-center gap-1.5 tabular-nums text-[11px] text-[#8E8579]">
-                      <Calendar className="h-3 w-3" />
-                      <span>
-                        {trip.startDate} — {trip.endDate}
-                      </span>
+                  <div className="flex flex-1 flex-col justify-between px-4 pb-4 pt-3.5 sm:px-5 sm:pb-5">
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px]">
+                        <span className="inline-flex items-center gap-1.5 tabular-nums text-[#8E8579]">
+                          <HandDrawnCalendarIcon className="h-3.5 w-3.5 shrink-0" />
+                          <span>
+                            {trip.startDate} — {trip.endDate}
+                          </span>
+                        </span>
+                        <span className="inline-flex min-w-0 items-center gap-1 font-medium text-[#9A4026]">
+                          <HandDrawnPinIcon className="h-3 w-3 shrink-0" />
+                          <span className="truncate">{countriesText}</span>
+                        </span>
+                      </div>
+
+                      <div className="mt-2 flex items-start justify-between gap-2">
+                        <h3 className="font-serif-editorial text-[18px] font-bold leading-snug text-[#1E1B18] [text-wrap:balance] transition group-hover:text-[#C65B3B] sm:text-[19px]">
+                          {formatCardTitle(trip.title)}
+                        </h3>
+                        <HandDrawnArrow
+                          direction="right"
+                          className="mt-1 h-4 w-4 shrink-0 text-[#C65B3B] opacity-0 transition duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
+                        />
+                      </div>
                     </div>
-                    <h3 className="mt-1.5 font-serif-editorial text-xl font-bold text-[#1E1B18] transition group-hover:text-[#C65B3B]">
-                      {trip.title}
-                    </h3>
                   </div>
                 </button>
               )
