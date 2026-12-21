@@ -19,11 +19,8 @@ import {
 } from '../utils/imageUrl'
 import { buildTripSightPhotoIndex } from '../utils/sightPhotoMatch'
 import { EditorialPhotoGrid } from './EditorialPhotoGrid'
-import {
-  HandDrawnArrow,
-  HandDrawnDivider,
-  HandDrawnTransportIcon,
-} from './HandDrawnAccents'
+import { HandDrawnArrow } from './HandDrawnAccents'
+import { HandDrawnDivider, HandDrawnTransportIcon } from './TripHandDrawnIcons'
 import { HotelBadge } from './HotelBadge'
 import type { LightboxInput } from './PhotoLightbox'
 import { SmartImage } from './SmartImage'
@@ -346,6 +343,7 @@ export function TripDetailView({
         : null
 
   const heroSmSrc = getHeroSmSrc(trip.heroCover)
+  const tripIllustrationSrc = getTripIllustrationSrc(trip.id)
 
   return (
     <div className="mx-auto max-w-[1360px] px-5 pb-24 pt-6 sm:px-8">
@@ -602,10 +600,10 @@ export function TripDetailView({
             trip.mapData && isDesktop ? 'lg:col-span-7' : 'lg:col-span-12'
           }`}
         >
-          {getTripIllustrationSrc(trip.id) && (
+          {tripIllustrationSrc && (
             <div className="flex justify-center px-2 pt-1">
               <img
-                src={getTripIllustrationSrc(trip.id)!}
+                src={tripIllustrationSrc}
                 alt=""
                 aria-hidden="true"
                 loading="eager"

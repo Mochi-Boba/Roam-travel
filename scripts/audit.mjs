@@ -247,8 +247,34 @@ for (const d of fs.readdirSync(PUB_PHOTOS).sort()) {
   }
 }
 
+// 5. Audit public/illustrations references & orphan check
+const PUB_ILLUSTRATIONS = 'public/illustrations'
+let illustrationCount = 0
+if (fs.existsSync(PUB_ILLUSTRATIONS)) {
+  const referencedIllustrations = new Set()
+  const allSrcText = srcFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n')
+  for (const m of allSrcText.matchAll(/\.\/illustrations\/([a-z0-9_-]+\.webp)/gi)) {
+    referencedIllustrations.add(m[1])
+    if (!fs.existsSync(path.join(PUB_ILLUSTRATIONS, m[1]))) {
+      errors.push(`Broken illustration reference: ${m[1]}`)
+    }
+  }
+  for (const id of manifestIds) {
+    if (fs.existsSync(path.join(PUB_ILLUSTRATIONS, `trip-${id}.webp`))) {
+      referencedIllustrations.add(`trip-${id}.webp`)
+    }
+  }
+  for (const file of fs.readdirSync(PUB_ILLUSTRATIONS)) {
+    if (!file.endsWith('.webp')) continue
+    illustrationCount++
+    if (!referencedIllustrations.has(file)) {
+      errors.push(`Orphan illustration: public/illustrations/${file}`)
+    }
+  }
+}
+
 console.log(
-  `Audit: ${tripFiles.length} trips | ${dayPhotos} day photos | ${fullCount + thumbCount} WebP (full: ${fullCount}, thumbs: ${thumbCount}) | ${(totalBytes / 1024 / 1024).toFixed(2)} MB`
+  `Audit: ${tripFiles.length} trips | ${dayPhotos} day photos | ${fullCount + thumbCount} WebP (full: ${fullCount}, thumbs: ${thumbCount}) | ${illustrationCount} illustrations | ${(totalBytes / 1024 / 1024).toFixed(2)} MB`
 )
 
 if (errors.length > 0) {
