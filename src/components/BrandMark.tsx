@@ -2,7 +2,7 @@ function TangyuanMascotIcon() {
   return (
     <svg
       viewBox="0 0 32 32"
-      className="inline-block h-[1.3em] w-[1.3em] shrink-0 align-[-0.24em]"
+      className="inline-block h-[1.5em] w-[1.5em] shrink-0 align-[-0.28em]"
       aria-hidden="true"
     >
       {/* Plump round white rice ball body */}
@@ -72,7 +72,7 @@ function ZongziMascotIcon() {
   return (
     <svg
       viewBox="0 0 32 32"
-      className="inline-block h-[1.3em] w-[1.3em] shrink-0 align-[-0.24em]"
+      className="inline-block h-[1.5em] w-[1.5em] shrink-0 align-[-0.28em]"
       aria-hidden="true"
     >
       {/* Plump softly rounded triangular bamboo-leaf body */}
@@ -163,11 +163,9 @@ function ZongziMascotIcon() {
 
 export function BrandMark() {
   return (
-    <span className="inline-flex items-center gap-0.5">
-      <span>汤圆</span>
+    <span className="inline-flex items-center gap-1.5">
+      <span className="sr-only">汤圆&amp;粽</span>
       <TangyuanMascotIcon />
-      <span className="mx-0.5">&amp;</span>
-      <span>粽</span>
       <ZongziMascotIcon />
     </span>
   )
