@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin, RotateCcw, X } from 'lucide-react'
+import { ArrowUpRight, RotateCcw, X } from 'lucide-react'
 import {
   isImageDecoded,
   markImageDecoded,
   preloadImage,
 } from '../utils/imageUrl'
+import { HandDrawnArrow, HandDrawnPinIcon } from './HandDrawnAccents'
 
 export interface LightboxPhoto {
   src: string
@@ -342,10 +343,10 @@ export function PhotoLightbox({
                   (i) => (i - 1 + input.photos.length) % input.photos.length
                 )
               }
-              className="absolute left-2 z-10 rounded-full bg-black/50 p-2.5 text-white transition hover:bg-black/75 sm:left-4"
+              className="absolute left-2 z-10 rounded-full border border-[#F6F3EC]/15 bg-black/50 p-2.5 text-[#FBF9F4] transition hover:border-[#F6F3EC]/35 hover:bg-black/75 sm:left-4"
               aria-label="上一张"
             >
-              <ChevronLeft className="h-5 w-5" />
+              <HandDrawnArrow direction="left" className="h-5 w-5" />
             </button>
           )}
 
@@ -373,7 +374,7 @@ export function PhotoLightbox({
                   src={current.thumbSrc}
                   alt={current.caption}
                   draggable={false}
-                  className="max-h-[70vh] w-auto max-w-full select-none rounded-xl object-contain shadow-2xl"
+                  className="max-h-[70vh] w-auto max-w-full select-none rounded-xl object-contain shadow-2xl ring-1 ring-[#F6F3EC]/15"
                 />
               )}
               <img
@@ -386,7 +387,7 @@ export function PhotoLightbox({
                   markImageDecoded(current.src)
                   setFullLoaded(true)
                 }}
-                className={`max-h-[70vh] w-auto max-w-full select-none rounded-xl object-contain shadow-2xl ${
+                className={`max-h-[70vh] w-auto max-w-full select-none rounded-xl object-contain shadow-2xl ring-1 ring-[#F6F3EC]/15 ${
                   current.thumbSrc && !fullLoaded
                     ? 'pointer-events-none absolute inset-0 m-auto opacity-0'
                     : 'opacity-100'
@@ -399,21 +400,23 @@ export function PhotoLightbox({
             <button
               type="button"
               onClick={() => goToIndex((i) => (i + 1) % input.photos.length)}
-              className="absolute right-2 z-10 rounded-full bg-black/50 p-2.5 text-white transition hover:bg-black/75 sm:right-4"
+              className="absolute right-2 z-10 rounded-full border border-[#F6F3EC]/15 bg-black/50 p-2.5 text-[#FBF9F4] transition hover:border-[#F6F3EC]/35 hover:bg-black/75 sm:right-4"
               aria-label="下一张"
             >
-              <ChevronRight className="h-5 w-5" />
+              <HandDrawnArrow direction="right" className="h-5 w-5" />
             </button>
           )}
         </div>
 
-        <div className="mt-4 flex w-full max-w-3xl flex-wrap items-center justify-between gap-3 px-2 text-white">
+        <div className="mt-4 flex w-full max-w-3xl flex-wrap items-center justify-between gap-3 px-2 text-[#FBF9F4]">
           <div>
-            <p className="text-sm font-medium text-white/95">{current.caption}</p>
-            <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-white/65">
+            <p className="font-serif-editorial text-[15px] font-medium leading-relaxed text-[#FBF9F4]">
+              {current.caption}
+            </p>
+            <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#F6F3EC]/65">
               {current.location && (
-                <span className="inline-flex items-center gap-1">
-                  <MapPin className="h-3 w-3 text-[#E38366]" />
+                <span className="inline-flex items-center gap-1 text-[#F6F3EC]/85">
+                  <HandDrawnPinIcon className="h-3.5 w-3.5 text-[#E38366]" />
                   {current.location}
                 </span>
               )}
@@ -435,7 +438,7 @@ export function PhotoLightbox({
                 onClose()
                 onOpenTrip(tripId, dayNumber)
               }}
-              className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-white/20"
+              className="inline-flex items-center gap-1 rounded-full border border-[#F6F3EC]/20 bg-white/10 px-3.5 py-1.5 font-serif-editorial text-xs font-medium text-[#FBF9F4] transition hover:border-[#F6F3EC]/40 hover:bg-white/20"
             >
               <span>{current.tripTitle}</span>
               <ArrowUpRight className="h-3.5 w-3.5" />

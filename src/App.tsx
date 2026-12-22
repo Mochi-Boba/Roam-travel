@@ -11,6 +11,7 @@ import {
 import { BackToTopButton } from './components/BackToTopButton'
 import { BrandMark } from './components/BrandMark'
 import { FootprintOverview } from './components/FootprintOverview'
+import { HandDrawnDashedRule } from './components/HandDrawnAccents'
 import { Navbar, type NavRoute } from './components/Navbar'
 import type { LightboxInput } from './components/PhotoLightbox'
 import { SITE_CONFIG } from './content/site'
@@ -61,6 +62,25 @@ function parseHashRoute(hash: string): AppRoute {
     return { view: 'trip', tripId, initialDay }
   }
   return { view: 'footprint' }
+}
+
+function EditorialSkeleton() {
+  return (
+    <div
+      className="mx-auto max-w-[1240px] animate-pulse px-5 py-9 sm:px-8"
+      aria-busy="true"
+      aria-label="页面加载中"
+    >
+      <div className="h-56 w-full rounded-3xl bg-[#EAE3D7]/75 sm:h-72" />
+      <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div className="h-64 rounded-2xl bg-[#EAE3D7]/60 lg:col-span-5" />
+        <div className="space-y-4 lg:col-span-7">
+          <div className="h-40 rounded-2xl bg-[#EAE3D7]/65" />
+          <div className="h-40 rounded-2xl bg-[#EAE3D7]/55" />
+        </div>
+      </div>
+    </div>
+  )
 }
 
 export function App() {
@@ -213,13 +233,7 @@ export function App() {
       />
 
       <main className="flex-1">
-        <Suspense
-          fallback={
-            <div className="mx-auto max-w-[1240px] px-5 py-20 text-center text-xs text-[#8E8579]">
-              加载中…
-            </div>
-          }
-        >
+        <Suspense fallback={<EditorialSkeleton />}>
           {route.view === 'footprint' && (
             <FootprintOverview
               stats={stats}
@@ -234,9 +248,7 @@ export function App() {
 
           {route.view === 'trip' &&
             (isTripLoading ? (
-              <div className="mx-auto max-w-[1240px] px-5 py-20 text-center text-xs text-[#8E8579]">
-                加载中…
-              </div>
+              <EditorialSkeleton />
             ) : (
               <TripDetailView
                 key={activeTrip?.id ?? 'not-found'}
@@ -254,7 +266,8 @@ export function App() {
         </Suspense>
       </main>
 
-      <footer className="border-t border-[#E5DFD3] px-5 pb-10 pt-8 text-center text-xs text-[#6E665C]">
+      <footer className="px-5 pb-10 pt-2 text-center text-xs text-[#6E665C] sm:px-8">
+        <HandDrawnDashedRule className="mx-auto mb-7 h-2 w-full max-w-[1240px]" />
         <img
           src="./illustrations/footer-companions.webp"
           alt=""
@@ -263,7 +276,11 @@ export function App() {
           decoding="async"
           className="mx-auto mb-3 h-20 w-auto select-none mix-blend-multiply sm:h-24"
         />
-        <BrandMark /> · {TAGLINE}
+        <span className="inline-flex items-center gap-1.5 font-serif-editorial">
+          <BrandMark />
+          <span className="text-[#C8BFB0]">·</span>
+          <span>{TAGLINE}</span>
+        </span>
       </footer>
 
       {lightboxInput && (

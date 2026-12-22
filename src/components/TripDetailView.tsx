@@ -662,10 +662,10 @@ export function TripDetailView({
                 >
                   <div className="flex flex-wrap items-center gap-2.5 text-xs">
                     <span
-                      className={`tabular-nums rounded-full px-3 py-0.5 font-semibold transition ${
+                      className={`tabular-nums rounded-full border border-dashed px-3 py-0.5 font-serif-editorial transition ${
                         isActiveDay
-                          ? 'bg-[#C65B3B] text-white'
-                          : 'bg-[#EFEAE0] text-[#6E665C]'
+                          ? 'border-[#C65B3B]/75 bg-[#C65B3B]/10 font-semibold text-[#9A4026]'
+                          : 'border-[#D8D0C2] bg-[#F6F3EC] font-medium text-[#6E665C]'
                       }`}
                     >
                       Day {String(day.day).padStart(2, '0')}
@@ -748,13 +748,23 @@ export function TripDetailView({
                 preloadHeroImage(nextTrip.heroCover, nextTrip.cover)
               }}
               onClick={() => onOpenTrip(nextTrip.id)}
-              className="card-editorial group flex items-center gap-3 rounded-2xl p-5 text-left transition hover:-translate-y-0.5 hover:border-[#C65B3B]/45"
+              className="card-editorial group flex items-center gap-3.5 rounded-2xl p-3.5 text-left transition hover:-translate-y-0.5 hover:border-[#C65B3B]/45 sm:p-4"
             >
               <HandDrawnArrow
                 direction="left"
                 className="h-5 w-5 shrink-0 text-[#8E8579] transition group-hover:-translate-x-0.5 group-hover:text-[#C65B3B]"
               />
-              <div className="min-w-0">
+              <div className="h-14 w-20 shrink-0 overflow-hidden rounded-xl border border-[#E5DFD3] bg-[#EAE3D7]">
+                <img
+                  src={nextTrip.cardCover ?? getThumbSrc(nextTrip.cover)}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="min-w-0 flex-1">
                 <div className="text-[11px] font-medium text-[#8E8579]">
                   上一趟 · {nextTrip.seasonLabel}
                 </div>
@@ -779,15 +789,25 @@ export function TripDetailView({
                 preloadHeroImage(prevTrip.heroCover, prevTrip.cover)
               }}
               onClick={() => onOpenTrip(prevTrip.id)}
-              className="card-editorial group flex items-center justify-end gap-3 rounded-2xl p-5 text-right transition hover:-translate-y-0.5 hover:border-[#C65B3B]/45"
+              className="card-editorial group flex items-center justify-end gap-3.5 rounded-2xl p-3.5 text-right transition hover:-translate-y-0.5 hover:border-[#C65B3B]/45 sm:p-4"
             >
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <div className="text-[11px] font-medium text-[#8E8579]">
                   下一趟 · {prevTrip.seasonLabel}
                 </div>
                 <div className="mt-1 truncate font-serif-editorial text-base font-bold text-[#1E1B18] transition group-hover:text-[#C65B3B]">
                   {prevTrip.title}
                 </div>
+              </div>
+              <div className="h-14 w-20 shrink-0 overflow-hidden rounded-xl border border-[#E5DFD3] bg-[#EAE3D7]">
+                <img
+                  src={prevTrip.cardCover ?? getThumbSrc(prevTrip.cover)}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
               </div>
               <HandDrawnArrow
                 direction="right"

@@ -191,8 +191,24 @@ export function MomentsGalleryView({ onOpenLightbox }: MomentsGalleryViewProps) 
       <HandDrawnDashedRule className="mt-5 h-2 w-full" />
 
       {photos === null ? (
-        <div className="mx-auto max-w-[1240px] px-5 py-20 text-center text-xs text-[#8E8579]">
-          加载中…
+        <div
+          className="mt-8 grid animate-pulse grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          aria-busy="true"
+          aria-label="照片加载中"
+        >
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className="card-editorial overflow-hidden rounded-2xl p-2.5">
+              <div
+                className={`w-full rounded-xl bg-[#EAE3D7]/75 ${
+                  i % 2 === 0 ? 'aspect-[4/3]' : 'aspect-[3/4]'
+                }`}
+              />
+              <div className="space-y-2 px-1.5 pb-1.5 pt-3">
+                <div className="h-3 w-1/2 rounded bg-[#EAE3D7]/70" />
+                <div className="h-3.5 w-4/5 rounded bg-[#EAE3D7]/60" />
+              </div>
+            </div>
+          ))}
         </div>
       ) : shuffledPhotos.length === 0 ? (
         <div className="mt-10 rounded-2xl border border-dashed border-[#D8D0C2] bg-[#FBF9F4]/60 px-6 py-12 text-center text-sm text-[#6E665C]">
