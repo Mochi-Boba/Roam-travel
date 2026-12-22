@@ -2,7 +2,11 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { getCachedAllTrips, loadAllTrips } from '../content/trips'
 import { getThumbSrc, preloadImage } from '../utils/imageUrl'
 import { collectMomentPhotos, type MomentPhotoItem } from '../utils/travelStats'
-import { HandDrawnPinIcon, HandDrawnShuffleIcon } from './HandDrawnAccents'
+import {
+  HandDrawnDashedRule,
+  HandDrawnPinIcon,
+  HandDrawnShuffleIcon,
+} from './HandDrawnAccents'
 import type { LightboxInput } from './PhotoLightbox'
 import { SmartImage } from './SmartImage'
 
@@ -139,27 +143,34 @@ export function MomentsGalleryView({ onOpenLightbox }: MomentsGalleryViewProps) 
 
   return (
     <div className="mx-auto max-w-[1240px] px-5 pb-20 pt-9 sm:px-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5DFD3] pb-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#6E665C]">
             Visual Moments
           </div>
-          <h1 className="mt-1.5 font-serif-editorial text-3xl font-bold text-[#1E1B18] sm:text-4xl">
-            旅途瞬间
-          </h1>
+          <div className="mt-1.5 flex items-baseline">
+            <h1 className="font-serif-editorial text-3xl font-bold text-[#1E1B18] sm:text-4xl">
+              旅途瞬间
+            </h1>
+            {shuffledPhotos.length > 0 && (
+              <span className="ml-2.5 tabular-nums text-sm text-[#8E8579]">
+                {shuffledPhotos.length} 张
+              </span>
+            )}
+          </div>
           <p className="mt-2 text-sm text-[#6E665C]">
             跨过年份与国界，把那些不想忘记的光线与风景铺成一面墙。
           </p>
         </div>
 
-        <div className="flex items-end gap-4">
+        <div className="flex items-end gap-3 sm:gap-4">
           <img
             src="./illustrations/moments-camera.webp"
             alt=""
             aria-hidden="true"
             loading="eager"
             decoding="async"
-            className="hidden h-20 w-auto select-none mix-blend-multiply sm:block sm:h-24"
+            className="h-14 w-auto select-none mix-blend-multiply sm:h-24"
           />
           {shuffledPhotos.length > 1 && (
             <button
@@ -168,14 +179,16 @@ export function MomentsGalleryView({ onOpenLightbox }: MomentsGalleryViewProps) 
                 setShuffleSeed((s) => s + 1)
                 setVisibleCount(INITIAL_BATCH)
               }}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E5DFD3] bg-[#FBF9F4] px-3.5 py-1.5 text-xs font-medium text-[#6E665C] transition hover:border-[#C65B3B]/45 hover:text-[#C65B3B]"
+              className="group inline-flex items-center gap-1.5 rounded-full border border-dashed border-[#D8D0C2] bg-[#FBF9F4] px-3.5 py-1.5 font-serif-editorial text-[13px] font-medium text-[#6E665C] transition hover:border-[#C65B3B]/60 hover:text-[#C65B3B]"
             >
-              <HandDrawnShuffleIcon className="h-3.5 w-3.5" />
+              <HandDrawnShuffleIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-12" />
               <span>换个顺序</span>
             </button>
           )}
         </div>
       </div>
+
+      <HandDrawnDashedRule className="mt-5 h-2 w-full" />
 
       {photos === null ? (
         <div className="mx-auto max-w-[1240px] px-5 py-20 text-center text-xs text-[#8E8579]">
@@ -226,38 +239,40 @@ export function MomentsGalleryView({ onOpenLightbox }: MomentsGalleryViewProps) 
                     }
                     className="card-editorial moment-card-cv group block w-full overflow-hidden rounded-2xl text-left transition duration-300 hover:-translate-y-0.5 hover:border-[#C65B3B]/45"
                   >
-                    <div
-                      className={`relative w-full overflow-hidden bg-[#EAE3D7] ${
-                        item.aspect === 'portrait'
-                          ? 'aspect-[3/4]'
-                          : item.aspect === 'square'
-                            ? 'aspect-square'
-                            : 'aspect-[4/3]'
-                      }`}
-                    >
-                      <SmartImage
-                        src={getThumbSrc(item.src)}
-                        fallbackSrc={item.src}
-                        alt={item.caption}
-                        loading={originalIndex < 6 ? 'eager' : 'lazy'}
-                        fetchPriority={originalIndex < 3 ? 'high' : undefined}
-                        className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
-                      <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center text-[11px] text-white opacity-0 transition duration-300 group-hover:opacity-100">
-                        <span className="truncate font-medium">{item.tripTitle}</span>
+                    <div className="p-2.5 pb-0">
+                      <div
+                        className={`relative w-full overflow-hidden rounded-xl bg-[#EAE3D7] ${
+                          item.aspect === 'portrait'
+                            ? 'aspect-[3/4]'
+                            : item.aspect === 'square'
+                              ? 'aspect-square'
+                              : 'aspect-[4/3]'
+                        }`}
+                      >
+                        <SmartImage
+                          src={getThumbSrc(item.src)}
+                          fallbackSrc={item.src}
+                          alt={item.caption}
+                          loading={originalIndex < 6 ? 'eager' : 'lazy'}
+                          fetchPriority={originalIndex < 3 ? 'high' : undefined}
+                          className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
+                        <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center text-[11px] text-white opacity-0 transition duration-300 group-hover:opacity-100">
+                          <span className="truncate font-medium">{item.tripTitle}</span>
+                        </div>
                       </div>
                     </div>
 
-                    <div className="p-4">
+                    <div className="px-3.5 pb-3.5 pt-3 sm:px-4 sm:pb-4">
                       <div className="flex items-center justify-between gap-2 text-[11px] text-[#8E8579]">
-                        <span className="inline-flex items-center gap-1 font-medium text-[#9A4026]">
+                        <span className="inline-flex min-w-0 items-center gap-1 font-medium text-[#9A4026]">
                           <HandDrawnPinIcon className="h-3.5 w-3.5 shrink-0" />
-                          {item.location}
+                          <span className="truncate">{item.location}</span>
                         </span>
-                        <span className="tabular-nums">{item.date}</span>
+                        <span className="shrink-0 tabular-nums">{item.date}</span>
                       </div>
-                      <p className="mt-1.5 line-clamp-1 text-sm font-medium text-[#1E1B18]">
+                      <p className="mt-1.5 line-clamp-2 font-serif-editorial text-[14px] font-medium leading-relaxed text-[#1E1B18]">
                         {item.caption}
                       </p>
                     </div>
