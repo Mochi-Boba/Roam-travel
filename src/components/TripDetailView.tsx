@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  ArrowLeft,
-  Calendar,
-  ChevronLeft,
-  ChevronRight,
   List,
   Map as MapIcon,
   X,
@@ -19,7 +15,13 @@ import {
 } from '../utils/imageUrl'
 import { buildTripSightPhotoIndex } from '../utils/sightPhotoMatch'
 import { EditorialPhotoGrid } from './EditorialPhotoGrid'
-import { HandDrawnArrow } from './HandDrawnAccents'
+import {
+  HandDrawnArrow,
+  HandDrawnCalendarIcon,
+  HandDrawnHeaderRule,
+  HandDrawnNavCircle,
+  HandDrawnZoomFrame,
+} from './HandDrawnAccents'
 import { HandDrawnDivider, HandDrawnTransportIcon } from './TripHandDrawnIcons'
 import { HotelBadge } from './HotelBadge'
 import type { LightboxInput } from './PhotoLightbox'
@@ -318,7 +320,7 @@ export function TripDetailView({
           onClick={onBack}
           className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#1E1B18] px-4 py-2 text-xs font-medium text-[#F6F3EC]"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
+          <HandDrawnArrow direction="left" className="h-3.5 w-3.5" />
           返回足迹
         </button>
       </div>
@@ -350,9 +352,12 @@ export function TripDetailView({
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6E665C] transition hover:text-[#1E1B18]"
+        className="group inline-flex items-center gap-1.5 font-serif-editorial text-xs font-medium text-[#6E665C] transition hover:text-[#C65B3B]"
       >
-        <ArrowLeft className="h-3.5 w-3.5" />
+        <HandDrawnArrow
+          direction="left"
+          className="h-4 w-4 transition group-hover:-translate-x-0.5"
+        />
         <span>返回足迹</span>
       </button>
 
@@ -375,20 +380,20 @@ export function TripDetailView({
           fetchPriority="high"
           className="h-full w-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/28 to-transparent" />
 
         <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-white/85">
-            <span className="rounded-full bg-[#C65B3B] px-3 py-0.5 font-medium text-white">
+          <div className="flex flex-wrap items-center gap-2.5 text-xs text-white/95 [text-shadow:0_1px_6px_rgba(0,0,0,0.65)]">
+            <span className="rounded-full bg-[#C65B3B] px-3 py-0.5 font-medium text-white shadow-xs">
               {countriesText}
             </span>
-            <span className="inline-flex items-center gap-1 tabular-nums">
-              <Calendar className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1.5 tabular-nums font-medium">
+              <HandDrawnCalendarIcon className="h-3.5 w-3.5" />
               {trip.startDate} — {trip.endDate} · {trip.daysCount} 天
             </span>
           </div>
 
-          <h1 className="mt-2.5 font-serif-editorial text-2xl font-bold text-white sm:text-3xl lg:text-[34px]">
+          <h1 className="mt-2.5 font-serif-editorial text-2xl font-bold text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.48)] sm:text-3xl lg:text-[34px]">
             {trip.title}
           </h1>
         </div>
@@ -397,42 +402,52 @@ export function TripDetailView({
       {/* Single Unified Sticky Day Switcher Bar + Itinerary Outline Popover */}
       <div
         ref={outlineRef}
-        className="sticky top-16 z-20 -mx-5 mt-5 border-b border-[#E5DFD3] bg-[#F6F3EC]/92 px-5 py-3 backdrop-blur-md sm:-mx-8 sm:px-8"
+        className="sticky top-16 z-20 -mx-5 mt-5 bg-[#F6F3EC]/92 px-5 py-2.5 backdrop-blur-md sm:-mx-8 sm:px-8"
       >
         <div className="flex items-center justify-between gap-2.5 sm:gap-3">
-          <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto pb-0.5">
+          <div className="filter-scroll flex min-w-0 flex-1 items-center gap-1 overflow-x-auto whitespace-nowrap px-1 py-1.5">
             {trip.mapData && (
               <button
                 type="button"
+                aria-pressed={selectedDay === null}
                 onClick={handleOverviewMode}
-                className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                className={`relative shrink-0 px-2.5 py-1 font-serif-editorial text-[13px] transition ${
                   selectedDay === null
-                    ? 'bg-[#1E1B18] text-[#F6F3EC]'
-                    : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:text-[#1E1B18]'
+                    ? 'font-semibold text-[#1E1B18]'
+                    : 'text-[#8E8579] hover:text-[#3A3530]'
                 }`}
               >
-                全景
+                <span className="relative">全景</span>
+                {selectedDay === null && (
+                  <HandDrawnNavCircle className="pointer-events-none absolute -inset-x-1 -inset-y-0.5 h-[calc(100%+4px)] w-[calc(100%+8px)]" />
+                )}
               </button>
             )}
 
             {trip.days.map((d) => {
               const isSelected = selectedDay === d.day
-  return (
+              return (
                 <button
                   key={d.day}
                   ref={(el) => {
                     dayBarRefs.current[d.day] = el
                   }}
                   type="button"
+                  aria-pressed={isSelected}
                   title={`${d.date} · ${d.title}`}
                   onClick={() => handleJumpToDay(d.day)}
-                  className={`tabular-nums shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                  className={`relative shrink-0 px-2.5 py-1 font-serif-editorial text-[13px] tabular-nums transition ${
                     isSelected
-                      ? 'bg-[#C65B3B] text-white shadow-sm'
-                      : 'border border-[#E5DFD3] bg-[#FBF9F4] text-[#6E665C] hover:border-[#C65B3B]/40 hover:text-[#1E1B18]'
+                      ? 'font-semibold text-[#1E1B18]'
+                      : 'text-[#8E8579] hover:text-[#3A3530]'
                   }`}
                 >
-                  Day {String(d.day).padStart(2, '0')}
+                  <span className="relative">
+                    Day {String(d.day).padStart(2, '0')}
+                  </span>
+                  {isSelected && (
+                    <HandDrawnNavCircle className="pointer-events-none absolute -inset-x-1 -inset-y-0.5 h-[calc(100%+4px)] w-[calc(100%+8px)]" />
+                  )}
                 </button>
               )
             })}
@@ -444,13 +459,16 @@ export function TripDetailView({
             aria-expanded={outlineOpen}
             aria-label="打开行程目录"
             title="行程目录"
-            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition ${
+            className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition ${
               outlineOpen
-                ? 'border-[#C65B3B] bg-[#C65B3B] text-white'
-                : 'border-[#E5DFD3] bg-[#FBF9F4] text-[#3A3530] hover:border-[#C65B3B]/50 hover:text-[#C65B3B]'
+                ? 'bg-[#C65B3B] text-white'
+                : 'bg-[#FBF9F4]/92 text-[#3A3530] hover:bg-[#F6F3EC] hover:text-[#C65B3B]'
             }`}
           >
-            <List className="h-4 w-4" />
+            {!outlineOpen && (
+              <HandDrawnZoomFrame className="pointer-events-none absolute inset-0 h-full w-full" />
+            )}
+            <List className="relative h-4 w-4" />
           </button>
 
           {trip.mapData && (
@@ -465,29 +483,33 @@ export function TripDetailView({
             </button>
           )}
 
-          <div className="hidden shrink-0 items-center gap-1 sm:flex">
+          <div className="hidden shrink-0 items-center gap-1.5 sm:flex">
             <button
               type="button"
               disabled={prevDay === null}
               onClick={() => prevDay !== null && handleJumpToDay(prevDay)}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5DFD3] bg-[#FBF9F4] text-[#3A3530] transition hover:border-[#C65B3B]/50 hover:text-[#C65B3B] disabled:opacity-35 disabled:hover:border-[#E5DFD3] disabled:hover:text-[#3A3530]"
+              className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-[#FBF9F4]/92 text-[#3A3530] transition hover:bg-[#F6F3EC] hover:text-[#C65B3B] disabled:opacity-35"
               title="上一天"
               aria-label="上一天"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <HandDrawnZoomFrame className="pointer-events-none absolute inset-0 h-full w-full" />
+              <HandDrawnArrow direction="left" className="relative h-4 w-4" />
             </button>
             <button
               type="button"
               disabled={nextDay === null}
               onClick={() => nextDay !== null && handleJumpToDay(nextDay)}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5DFD3] bg-[#FBF9F4] text-[#3A3530] transition hover:border-[#C65B3B]/50 hover:text-[#C65B3B] disabled:opacity-35 disabled:hover:border-[#E5DFD3] disabled:hover:text-[#3A3530]"
+              className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-[#FBF9F4]/92 text-[#3A3530] transition hover:bg-[#F6F3EC] hover:text-[#C65B3B] disabled:opacity-35"
               title="下一天"
               aria-label="下一天"
             >
-              <ChevronRight className="h-4 w-4" />
+              <HandDrawnZoomFrame className="pointer-events-none absolute inset-0 h-full w-full" />
+              <HandDrawnArrow direction="right" className="relative h-4 w-4" />
             </button>
           </div>
         </div>
+
+        <HandDrawnHeaderRule className="pointer-events-none absolute inset-x-0 bottom-0 h-[5px] w-full" />
 
         {outlineOpen && (
           <div
@@ -601,14 +623,14 @@ export function TripDetailView({
           }`}
         >
           {tripIllustrationSrc && (
-            <div className="flex justify-center px-2 pt-1">
+            <div className="flex justify-center px-2 pt-0.5 -mb-3">
               <img
                 src={tripIllustrationSrc}
                 alt=""
                 aria-hidden="true"
                 loading="eager"
                 decoding="async"
-                className="max-h-[168px] w-auto max-w-full select-none object-contain mix-blend-multiply sm:max-h-[192px]"
+                className="max-h-[186px] w-auto max-w-full select-none object-contain mix-blend-multiply sm:max-h-[214px]"
               />
             </div>
           )}

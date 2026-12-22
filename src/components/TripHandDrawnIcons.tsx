@@ -53,6 +53,7 @@ function detectTransportKind(transport: string): TransportKind {
     return 'rail'
   }
   if (/(游船|轮渡|渡轮|天星小轮|帆船|船)/.test(transport)) return 'ferry'
+  if (/(大巴|巴士|公交|长途车)/.test(transport)) return 'bus'
   if (/(包车|自驾|租车|驾车|打车|出租车)/.test(transport)) return 'drive'
   if (/(步行|徒步|citywalk|漫步)/i.test(transport)) return 'walk'
   return 'bus'

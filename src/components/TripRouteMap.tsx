@@ -1,7 +1,7 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
-import { Compass, Expand, Maximize2, Minus, Plus, X } from 'lucide-react'
+import { Expand, X } from 'lucide-react'
 import type { TravelTrip, TripDay } from '../types/travel'
 import { getThumbSrc } from '../utils/imageUrl'
 import type { SightPhotoMatch } from '../utils/sightPhotoMatch'
@@ -14,6 +14,13 @@ import {
   type LabelPos,
   type ScreenRect,
 } from '../utils/tripMapHelpers'
+import {
+  HandDrawnMinusIcon,
+  HandDrawnNavCompassIcon,
+  HandDrawnPlusIcon,
+  HandDrawnResetIcon,
+  HandDrawnZoomFrame,
+} from './HandDrawnAccents'
 
 interface TripRouteMapProps {
   trip: TravelTrip
@@ -160,6 +167,8 @@ export const TripRouteMap = memo(function TripRouteMap({
       zoomControl: false,
       scrollWheelZoom: true,
       attributionControl: true,
+      zoomSnap: 0.25,
+      zoomDelta: 0.5,
     })
 
     const esriLayer = L.tileLayer(ESRI_TILE_URL, {
@@ -337,17 +346,18 @@ export const TripRouteMap = memo(function TripRouteMap({
 
     const target = computeFocusTarget()
     if (target) {
+      const fitOpts: L.FitBoundsOptions = {
+        paddingTopLeft: [44, 54],
+        paddingBottomRight: [44, 34],
+        maxZoom: target.maxZoom,
+      }
       if (!hasFittedInitialRef.current) {
-        map.fitBounds(target.bounds, {
-          padding: [46, 46],
-          maxZoom: target.maxZoom,
-        })
+        map.fitBounds(target.bounds, fitOpts)
         hasFittedInitialRef.current = true
         setZoomLevel(map.getZoom())
       } else {
         map.flyToBounds(target.bounds, {
-          padding: [46, 46],
-          maxZoom: target.maxZoom,
+          ...fitOpts,
           duration: 0.65,
         })
       }
@@ -629,7 +639,8 @@ export const TripRouteMap = memo(function TripRouteMap({
     const coords = primaryWaypoints.map((w) => w.coords)
     if (coords.length > 0) {
       map.flyToBounds(L.latLngBounds(coords), {
-        padding: [46, 46],
+        paddingTopLeft: [44, 54],
+        paddingBottomRight: [44, 34],
         maxZoom: OVERVIEW_MAX_ZOOM,
         duration: 0.65,
       })
@@ -644,8 +655,8 @@ export const TripRouteMap = memo(function TripRouteMap({
       <div ref={containerRef} className="roam-leaflet-map z-0 h-full w-full" />
 
       {/* Floating top-left synced status badge */}
-      <div className="pointer-events-none absolute left-3.5 top-3.5 z-[450] inline-flex items-center gap-1.5 rounded-full border border-[#E5DFD3] bg-[#FBF9F4]/92 px-3 py-1.5 text-xs font-medium text-[#1E1B18] shadow-sm backdrop-blur-sm">
-        <Compass className="h-3.5 w-3.5 text-[#C65B3B]" />
+      <div className="pointer-events-none absolute left-3.5 top-3.5 z-[450] inline-flex items-center gap-1.5 rounded-full border border-[#E5DFD3] bg-[#FBF9F4]/92 px-3 py-1.5 font-serif-editorial text-xs font-medium text-[#1E1B18] shadow-sm backdrop-blur-sm">
+        <HandDrawnNavCompassIcon className="h-3.5 w-3.5 text-[#C65B3B]" />
         {activeDayObj ? (
           <span className="tabular-nums">
             Day {String(activeDayObj.day).padStart(2, '0')} · {activeDayObj.date}
@@ -655,34 +666,37 @@ export const TripRouteMap = memo(function TripRouteMap({
         )}
       </div>
 
-      {/* Floating top-right zoom & reset controls */}
+      {/* Floating top-right hand-drawn zoom & reset controls */}
       <div className="absolute right-3.5 top-3.5 z-[450] flex flex-col gap-1.5">
         <button
           type="button"
           onClick={() => mapRef.current?.zoomIn()}
-          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DFD3] bg-[#FBF9F4]/95 text-[#1E1B18] shadow-sm transition hover:bg-white"
+          className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-[#FBF9F4]/92 text-[#3A3530] shadow-xs transition hover:bg-[#F6F3EC] hover:text-[#C65B3B]"
           title="放大"
           aria-label="放大地图"
         >
-          <Plus className="h-4 w-4" />
+          <HandDrawnZoomFrame className="pointer-events-none absolute inset-0 h-full w-full" />
+          <HandDrawnPlusIcon className="relative h-3.5 w-3.5" />
         </button>
         <button
           type="button"
           onClick={() => mapRef.current?.zoomOut()}
-          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DFD3] bg-[#FBF9F4]/95 text-[#1E1B18] shadow-sm transition hover:bg-white"
+          className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-[#FBF9F4]/92 text-[#3A3530] shadow-xs transition hover:bg-[#F6F3EC] hover:text-[#C65B3B]"
           title="缩小"
           aria-label="缩小地图"
         >
-          <Minus className="h-4 w-4" />
+          <HandDrawnZoomFrame className="pointer-events-none absolute inset-0 h-full w-full" />
+          <HandDrawnMinusIcon className="relative h-3.5 w-3.5" />
         </button>
         <button
           type="button"
           onClick={handleResetView}
-          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DFD3] bg-[#FBF9F4]/95 text-[#C65B3B] shadow-sm transition hover:bg-white"
+          className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-[#FBF9F4]/92 text-[#C65B3B] shadow-xs transition hover:bg-[#F6F3EC]"
           title="回到全景"
           aria-label="回到全景路线"
         >
-          <Maximize2 className="h-3.5 w-3.5" />
+          <HandDrawnZoomFrame className="pointer-events-none absolute inset-0 h-full w-full" />
+          <HandDrawnResetIcon className="relative h-3.5 w-3.5" />
         </button>
       </div>
 
